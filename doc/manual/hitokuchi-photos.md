@@ -31,33 +31,38 @@
 
 ## 3. 配置と命名
 
-ファイルは `keiba-blog/public/images/hitokuchi/{bamei}/` に置く。`{bamei}` は記事フォルダ名（英名 kebab-case。URL の `{bamei}`）と一致させる。
+ファイルは `keiba-blog/public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/` に置く。並びは記事 `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/` と揃える。`{出生年度}` は `birthDate` の年、`{clubId}` は所属クラブ ID、`{bamei}` は英名 kebab-case（URL の `{bamei}`）である。
 
 ```text
-keiba-blog/public/images/hitokuchi/{bamei}/
+keiba-blog/public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/
   body.jpg                          # 紹介: 馬体
   paddock.jpg                       # 紹介: パドック
   portrait.jpg                      # 紹介: 顔（任意）
   {YYYY-MM-DD}-{slug}-{scene}.jpg   # 日記
 ```
 
-日記の `{scene}` は次で揃える。
+日記の `{scene}` は次の順で揃える。
 
-| scene | 意味 |
-| ----- | ---- |
-| `paddock` | パドック |
-| `track` | 本馬場入場・返し馬 |
-| `race` | レース中 |
-| `win` | 優勝・口取り |
-| `stable` | 厩舎・放牧 |
+| 順 | scene | 意味 |
+| -- | ----- | ---- |
+| 1 | `paddock` | パドック |
+| 2 | `paddock2` | パドック2 |
+| 3 | `entering` | 馬場入場 |
+| 4 | `warm-up` | 返し馬 |
+| 5 | `racing` | レース |
+| 6 | `goal` | ゴール |
 
 例（フラッシングルビー / `flashing-ruby`）:
 
 ```text
-public/images/hitokuchi/flashing-ruby/body.jpg
-public/images/hitokuchi/flashing-ruby/paddock.jpg
-public/images/hitokuchi/flashing-ruby/2026-07-11-makedebut-paddock.jpg
-public/images/hitokuchi/flashing-ruby/2026-07-11-makedebut-track.jpg
+public/images/hitokuchi/2024/dmm/flashing-ruby/body.jpg
+public/images/hitokuchi/2024/dmm/flashing-ruby/paddock.jpg
+public/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-paddock.jpg
+public/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-paddock2.jpg
+public/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-entering.jpg
+public/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-warm-up.jpg
+public/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-racing.jpg
+public/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-goal.jpg
 ```
 
 Front Matter の `src` はサイトルートからのパス（`public` は書かない）。
@@ -66,7 +71,7 @@ Front Matter の `src` はサイトルートからのパス（`public` は書か
 photos:
   - alt: "フラッシングルビーの馬体"
     caption: "黒鹿毛の牝馬"
-    src: "/images/hitokuchi/flashing-ruby/body.jpg"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/body.jpg"
 ```
 
 - `alt`: 必須。馬名と場面を入れる
@@ -97,7 +102,7 @@ photos:
 | 用途 | 内容の例 |
 | ---- | -------- |
 | 紹介 | 馬体、パドック、顔、放牧 |
-| 日記 | パドック、本馬場、返し馬、レース後 |
+| 日記 | パドック、パドック2、馬場入場、返し馬、レース、ゴール |
 
 ## 6. 書き出し手順
 
@@ -112,7 +117,7 @@ photos:
 5. 色空間が選べる場合は **sRGB**
 6. **JPEG**、品質 80〜85 で保存する。拡張子は `.jpg`
 7. ファイルサイズを確認する。**150KB を超えたら** 品質を 75 まで下げる
-8. `keiba-blog/public/images/hitokuchi/{bamei}/` に、§3 の名前で置く
+8. `keiba-blog/public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/` に、§3 の名前で置く
 9. 対応する Markdown の `photos` で `src` のコメントを外し、パスを実ファイル名に合わせる
 10. 愛馬日記ページで、切れ・向き・キャプションを確認する
 
@@ -146,22 +151,34 @@ Windows 11 のペイントを使う場合:
 photos:
   - alt: "フラッシングルビーの馬体"
     caption: "黒鹿毛の牝馬"
-    src: "/images/hitokuchi/flashing-ruby/body.jpg"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/body.jpg"
   - alt: "フラッシングルビーのパドック"
     caption: "パドック"
-    src: "/images/hitokuchi/flashing-ruby/paddock.jpg"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/paddock.jpg"
 ```
 
-日記（`{YYYY-MM-DD}-{slug}.md`）:
+日記（`{YYYY-MM-DD}-{slug}.md`）は、次の6枚をこの順で書く。`src` は画像を置いてからコメントを外す。
 
 ```yaml
 photos:
   - alt: "メイクデビュー小倉のパドック"
-    caption: "小倉5R 2歳新馬（2026-07-11）"
-    src: "/images/hitokuchi/flashing-ruby/2026-07-11-makedebut-paddock.jpg"
-  - alt: "メイクデビュー小倉の本馬場入場"
-    caption: "8枠12番"
-    src: "/images/hitokuchi/flashing-ruby/2026-07-11-makedebut-track.jpg"
+    caption: "パドック"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-paddock.jpg"
+  - alt: "メイクデビュー小倉のパドック2"
+    caption: "パドック2"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-paddock2.jpg"
+  - alt: "メイクデビュー小倉の馬場入場"
+    caption: "馬場入場"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-entering.jpg"
+  - alt: "メイクデビュー小倉の返し馬"
+    caption: "返し馬"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-warm-up.jpg"
+  - alt: "メイクデビュー小倉のレース"
+    caption: "レース"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-racing.jpg"
+  - alt: "メイクデビュー小倉のゴール"
+    caption: "ゴール"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-goal.jpg"
 ```
 
 パスを間違えると画像が出ず、プレースホルダになる。`public` を `src` に含めない。
@@ -170,7 +187,7 @@ photos:
 
 ## 8. 公開前の確認
 
-- [ ] ファイルが `public/images/hitokuchi/{bamei}/` にある
+- [ ] ファイルが `public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/` にある
 - [ ] ファイル名と `src` が一致している
 - [ ] 拡張子は `.jpg`（HEIC ではない）
 - [ ] 画素がおおむね 1200 × 900、比が 4:3
@@ -189,7 +206,7 @@ photos:
 | 頭や蹄が切れる | 16:9 / 縦のまま置いた | 4:3 横にクロップしてから置く |
 | ページが重い | 原寸 JPEG を置いた | 1200 × 900・150KB 以下に書き直す |
 | 画像が出ない | HEIC / 大文字 `.JPG` だけの環境差 | `.jpg` の JPEG にする |
-| 馬名フォルダが見つからない | 記事フォルダ名と不一致 | `{bamei}` と同じ名前にする |
+| 馬名フォルダが見つからない | 記事フォルダと不一致 | `public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/` を記事と同じ並びにする |
 
 `srcset`（画面ごとに小さいファイルを選ぶ仕組み）は使っていない。枚数が少ないうちは 1200 × 900 の 1 ファイルで足りる。
 

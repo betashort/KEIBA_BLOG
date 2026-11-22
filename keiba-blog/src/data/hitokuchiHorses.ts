@@ -1,4 +1,4 @@
-/** 一口馬主ポートフォリオ・愛馬日記。馬データは `src/articles/hitokuchi/{bamei}/index.md`、日記は同フォルダの `{YYYY-MM-DD}-{slug}.md` */
+/** 一口馬主ポートフォリオ・愛馬日記。馬データは `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md`、日記は同フォルダの `{YYYY-MM-DD}-{slug}.md`。出生年度は `birthDate` の年。雛形 `template/` は読込対象外 */
 
 import { marked } from "marked";
 import { parseFrontMatter } from "../utils/frontMatter";
@@ -35,7 +35,7 @@ export interface Club {
 export interface AibaDiaryPhoto {
   alt: string;
   caption?: string;
-  /** `public/` からのサイトルートパス（例: `/images/hitokuchi/flashing-ruby/body.jpg`） */
+  /** `public/` からのサイトルートパス（例: `/images/hitokuchi/2024/dmm/flashing-ruby/body.jpg`） */
   src?: string;
 }
 
@@ -86,7 +86,7 @@ export interface HorsePedigree {
 }
 
 export interface HitokuchiHorse {
-  /** URL パラメータ `{bamei}`（英名 kebab-case の記事フォルダ名） */
+  /** URL パラメータ `{bamei}`（英名 kebab-case。記事フォルダは `{出生年度}/{clubId}/{bamei}`） */
   bamei: string;
   name: string;
   /** 英名（任意） */
@@ -144,15 +144,19 @@ export const CLUBS: Club[] = [
   },
 ];
 
-const horseArticleModules = import.meta.glob("../articles/hitokuchi/*/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
+const horseArticleModules = import.meta.glob(
+  "../articles/hitokuchi/*/*/*/*.md",
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  },
+) as Record<string, string>;
 
-const INDEX_PATH_RE = /articles\/hitokuchi\/([^/]+)\/index\.md$/;
+const INDEX_PATH_RE =
+  /articles\/hitokuchi\/(\d{4})\/([^/]+)\/([^/]+)\/index\.md$/;
 const DIARY_PATH_RE =
-  /articles\/hitokuchi\/([^/]+)\/(\d{4}-\d{2}-\d{2}-[^/]+)\.md$/;
+  /articles\/hitokuchi\/(\d{4})\/([^/]+)\/([^/]+)\/(\d{4}-\d{2}-\d{2}-[^/]+)\.md$/;
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
@@ -325,6 +329,25 @@ function parseDiary(slug: string, filenameDate: string, raw: string): AibaDiaryE
   };
 }
 
+function assertPlacement(
+  path: string,
+  birthYear: string,
+  clubId: string,
+  horse: HitokuchiHorse,
+): void {
+  const birthYearFromDate = horse.birthDate?.slice(0, 4);
+  if (birthYearFromDate && birthYearFromDate !== birthYear) {
+    throw new Error(
+      `${path}: フォルダの年 ${birthYear} が birthDate ${horse.birthDate} の出生年度と一致しません`,
+    );
+  }
+  if (horse.clubId !== clubId) {
+    throw new Error(
+      `${path}: フォルダのクラブ ${clubId} が clubId ${horse.clubId} と一致しません`,
+    );
+  }
+}
+
 function loadHorses(): HitokuchiHorse[] {
   const horses = new Map<string, HitokuchiHorse>();
   const diariesByBamei = new Map<string, AibaDiaryEntry[]>();
@@ -332,18 +355,22 @@ function loadHorses(): HitokuchiHorse[] {
   for (const [path, raw] of Object.entries(horseArticleModules)) {
     const indexMatch = path.match(INDEX_PATH_RE);
     if (indexMatch) {
-      const bamei = indexMatch[1];
+      const birthYear = indexMatch[1];
+      const clubId = indexMatch[2];
+      const bamei = indexMatch[3];
       if (bamei === "template") continue;
       const horse = parseHorse(bamei, raw);
-      if (horse) horses.set(bamei, horse);
+      if (!horse) continue;
+      assertPlacement(path, birthYear, clubId, horse);
+      horses.set(bamei, horse);
       continue;
     }
 
     const diaryMatch = path.match(DIARY_PATH_RE);
     if (!diaryMatch) continue;
-    const bamei = diaryMatch[1];
+    const bamei = diaryMatch[3];
     if (bamei === "template") continue;
-    const slug = diaryMatch[2];
+    const slug = diaryMatch[4];
     const filenameDate = slug.slice(0, 10);
     const entry = parseDiary(slug, filenameDate, raw);
     if (!entry) continue;

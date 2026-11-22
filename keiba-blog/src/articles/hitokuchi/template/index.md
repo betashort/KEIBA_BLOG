@@ -171,15 +171,15 @@ pedigree:
           dam:
             name: "サンプル母母母母母"
 photos:
-  # 画像は public/images/hitokuchi/{bamei}/ に配置し、src にはサイトルートからのパスを書く。
-  # 例: ファイル public/images/hitokuchi/sample-horse/body.jpg
-  #     src: "/images/hitokuchi/sample-horse/body.jpg"
+  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に配置し、src にはサイトルートからのパスを書く。
+  # 例: ファイル public/images/hitokuchi/2025/shadai/sample-horse/body.jpg
+  #     src: "/images/hitokuchi/2025/shadai/sample-horse/body.jpg"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
   # 書き出し手順: doc/manual/hitokuchi-photos.md（4:3・1200x900・JPEG・150KB以下）
   - alt: "写真の説明"
     caption: "キャプション（任意）"
-    # src: "/images/hitokuchi/sample-horse/body.jpg"
+    # src: "/images/hitokuchi/2025/shadai/sample-horse/body.jpg"
   - alt: "2枚目の写真の説明"
     caption: "キャプション（任意）"
-    # src: "/images/hitokuchi/sample-horse/paddock.jpg"
+    # src: "/images/hitokuchi/2025/shadai/sample-horse/paddock.jpg"
 ---

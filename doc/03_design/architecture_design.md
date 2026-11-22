@@ -264,7 +264,7 @@ tsc -b
 | 固定ページ | `/`, `/blog`, `/study`, `/analysis`, `/race-predict`, `/profile`, `/profile/hitokuchi-portfolio`, `/profile/baken-portfolio` | ルート定義 |
 | 記事詳細 | `/blog/{article_name}` 等（blog / study / analysis）。レース予想詳細は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `src/articles/{blog,study,analysis}/**/index.md` と `src/articles/predict/{YYYY-MM-DD}/{venueSlug}-{number}R/index.md`（`template` 除外） |
 | レース予想の開催日 | `/race-predict/{YYYYMMDD}` | `src/articles/predict/{YYYY-MM-DD}/index.md`（`template` 除外） |
-| 愛馬日記 | `/profile/hitokuchi-portfolio/{bamei}` | `src/articles/hitokuchi/{bamei}/index.md` と `{YYYY-MM-DD}-{slug}.md`（`template` 除外）。日記は個別 URL にしない |
+| 愛馬日記 | `/profile/hitokuchi-portfolio/{bamei}` | `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md` と `{YYYY-MM-DD}-{slug}.md`（`template` 除外）。日記は個別 URL にしない |
 | 月次馬券成績 | `/profile/baken-portfolio/{YYYY-MM}` | `src/articles/baken/{YYYY-MM}/index.md`（`template` 除外） |
 
 対象外:
@@ -375,7 +375,7 @@ stop
 ### 4.1 データ管理方針
 
 - 記事データは Markdown ファイルで管理
-- 一口馬主の出資馬データは Markdown（`src/articles/hitokuchi/{bamei}/index.md`）で管理する。愛馬日記の各投稿は同フォルダの `{YYYY-MM-DD}-{slug}.md`。所属クラブ定義のみ `src/data/hitokuchiHorses.ts` に置く。表示は愛馬日記1ページに埋め込む
+- 一口馬主の出資馬データは Markdown（`src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md`）で管理する。`{出生年度}` は `birthDate` の年、`{clubId}` は所属クラブ ID。愛馬日記の各投稿は同フォルダの `{YYYY-MM-DD}-{slug}.md`。所属クラブ定義のみ `src/data/hitokuchiHorses.ts` に置く。表示は愛馬日記1ページに埋め込む
 - 馬券成績は月次 Markdown（`src/articles/baken/{YYYY-MM}/index.md`）で管理する。ポートフォリオ画面はこれを集計する
 - レース予想の開催データは Markdown（`src/articles/predict/{YYYY-MM-DD}/index.md`）で日ごとに管理する。公開 URL は `/race-predict/{YYYYMMDD}`。注目レースの詳細記事は同日付フォルダ直下の `{venueSlug}-{number}R/index.md`。型と読込は `src/data/predictMeetings.ts`
 - 画像は記事フォルダ配下または `public/images/` に配置
@@ -398,7 +398,7 @@ noindex: false                  # 任意。true で meta robots=noindex、sitema
 ---
 ```
 
-愛馬日記の馬データ（`src/articles/hitokuchi/{bamei}/index.md`）は上記に加え、馬属性を Front Matter に持つ。`category` は付けない（ブログ等の4カテゴリ一覧には出さない）。フォルダ名 `{bamei}` は英名の kebab-case（例: `flashing-ruby`）で、URL パラメータになる。紹介は Front Matter の項目を表で表示する。観戦記は同フォルダの個別ファイル。
+愛馬日記の馬データ（`src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md`）は上記に加え、馬属性を Front Matter に持つ。`category` は付けない（ブログ等の4カテゴリ一覧には出さない）。`{出生年度}` は `birthDate` の年（例: `2024`）、`{clubId}` は `CLUBS` の id（例: `dmm`）。フォルダ名 `{bamei}` は英名の kebab-case（例: `flashing-ruby`）で、URL パラメータになる。紹介は Front Matter の項目を表で表示する。観戦記は同フォルダの個別ファイル。
 
 ```yaml
 ---
@@ -431,11 +431,11 @@ pedigree:                       # 任意。5代血統表（sire/dam を入れ子
 photos:                         # 任意。紹介タブ先頭の写真
   - alt: "パドックの様子"       # 必須（各写真）
     caption: "重賞前のパドック" # 任意
-    src: "/images/hitokuchi/flashing-ruby/body.jpg"  # 任意。public/images/... に配置
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/body.jpg"  # 任意。public/images/... に配置
 ---
 ```
 
-日記エントリ（`src/articles/hitokuchi/{bamei}/{YYYY-MM-DD}-{slug}.md`）は個別 URL にせず、愛馬日記ページへ日付降順で埋め込む。`race` があるエントリはレース成績表の行になる。
+日記エントリ（`src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/{YYYY-MM-DD}-{slug}.md`）は個別 URL にせず、愛馬日記ページへ日付降順で埋め込む。`race` があるエントリはレース成績表の行になる。
 
 ```yaml
 ---
@@ -456,7 +456,7 @@ race:                           # 任意。あるとレース成績表に載る
 photos:                         # 任意。日記タブの各観戦記に表示
   - alt: "パドック"             # 必須（各写真）
     caption: "小倉新馬戦"       # 任意
-    src: "/images/hitokuchi/flashing-ruby/2026-07-11-makedebut.jpg"  # 任意
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut.jpg"  # 任意
 ---
 ```
 
@@ -824,3 +824,4 @@ RewriteRule ^(.*)$ /$1/index.html [L]
 | 2026-08-22 | 2.13 | 愛馬日記のフォルダ名 `{bamei}` を英名 kebab-case に変更 | βshort |
 | 2026-10-24 | 2.14 | レース予想の公開 URL を `/race-predict` 配下の一覧・開催日・詳細に変更。詳細フォルダを `{venueSlug}-{number}R` に変更 | βshort |
 | 2026-10-29 | 2.15 | レース予想詳細の Front Matter に印・買い目、注目馬、出馬表を追加 | βshort |
+| 2026-11-23 | 2.16 | 出資馬・愛馬日記の配置を `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/` に変更 | βshort |

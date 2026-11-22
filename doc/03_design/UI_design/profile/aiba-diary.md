@@ -23,7 +23,7 @@
   * 血統
   * 分析
 * 紹介タブ
-  * 写真（`index.md` Front Matter の `photos`。先頭に表示。複数枚はスライドショー。`src` は `/images/hitokuchi/{bamei}/...`。書き出しは [hitokuchi-photos.md](../../manual/hitokuchi-photos.md)）
+  * 写真（`index.md` Front Matter の `photos`。先頭に表示。複数枚はスライドショー。`src` は `/images/hitokuchi/{出生年度}/{clubId}/{bamei}/...`。書き出しは [hitokuchi-photos.md](../../manual/hitokuchi-photos.md)）
   * 紹介表（誕生日・毛色・生産牧場・育成牧場・募集価格。`index.md` Front Matter）
   * レース成績表（日記 Front Matter の `race` から集計。レース名クリックで日記タブへ）
 * 日記タブ

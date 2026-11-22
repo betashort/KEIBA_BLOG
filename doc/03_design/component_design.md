@@ -150,7 +150,7 @@
 #### 2.2.7 一口馬主ポートフォリオ表示
 
 - 概要：出資馬の保有状況をクラス別マトリクスと分析タブで表示する
-- 入力：`src/articles/hitokuchi/{bamei}/index.md`（馬データ）と `src/data/hitokuchiHorses.ts`（クラブ定義）
+- 入力：`src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md`（馬データ）と `src/data/hitokuchiHorses.ts`（クラブ定義）
 - 出力：一口馬主ポートフォリオ画面
 - 処理内容：
   1. タブ（出資馬 / 分析）を切替
@@ -161,7 +161,7 @@
 #### 2.2.8 愛馬日記表示
 
 - 概要：出資馬ごとの紹介・日記・観戦記、5代血統、出走成績の簡易分析をタブで表示する
-- 入力：URL の `{bamei}` と `src/articles/hitokuchi/{bamei}/`（`index.md` と `{YYYY-MM-DD}-{slug}.md`）
+- 入力：URL の `{bamei}` と `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/`（`index.md` と `{YYYY-MM-DD}-{slug}.md`）
 - 出力：愛馬日記画面（日記は個別 URL にせず1ページへ埋め込み）
 - 処理内容：
   1. `bamei` で馬を特定。未存在時は `NotFound`
@@ -360,3 +360,4 @@ App
 | 2026-08-18 | 2.16 | Google Analytics 4（`GoogleAnalytics`）を追加 | βshort |
 | 2026-08-22 | 2.17 | 愛馬日記ヘッダーに英名（`englishName`）を表示 | βshort |
 | 2026-10-24 | 2.18 | レース予想を一覧・開催日（`PredictDay`）・詳細の3画面にし、URL を `/race-predict` 配下に変更 | βshort |
+| 2026-11-23 | 2.19 | 出資馬・愛馬日記の入力パスを `{出生年度}/{clubId}/{bamei}` に変更 | βshort |

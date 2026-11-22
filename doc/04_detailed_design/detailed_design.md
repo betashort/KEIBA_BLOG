@@ -116,8 +116,9 @@ keiba-blog/
 │  │  ├─ study/{slug}/index.md
 │  │  ├─ analysis/{slug}/index.md
 │  │  ├─ predict/{slug}/index.md
-│  │  ├─ hitokuchi/{bamei}/index.md  # 出資馬データ + 紹介（表）
-│  │  ├─ hitokuchi/{bamei}/{YYYY-MM-DD}-{slug}.md  # 日記（埋め込み）
+│  │  ├─ hitokuchi/{birthYear}/{clubId}/{bamei}/index.md  # 出資馬データ + 紹介（表）
+│  │  ├─ hitokuchi/{birthYear}/{clubId}/{bamei}/{YYYY-MM-DD}-{slug}.md  # 日記（埋め込み）
+│  │  ├─ hitokuchi/template/  # 雛形（読込対象外）
 │  │  ├─ baken/{YYYY-MM}/index.md    # 月次馬券成績
 │  │  └─ template/index.md  # 雛形（一覧非表示）
 │  ├─ pages/                # 画面コンポーネント（設計書の画面一覧）
@@ -144,7 +145,9 @@ keiba-blog/
 
 | 項目 | 規則 |
 | ---- | ---- |
-| パス | `src/articles/hitokuchi/{bamei}/index.md`（馬データ）と `{YYYY-MM-DD}-{slug}.md`（日記） |
+| パス | `src/articles/hitokuchi/{birthYear}/{clubId}/{bamei}/index.md`（馬データ）と `{YYYY-MM-DD}-{slug}.md`（日記） |
+| birthYear | 出生年度（`birthDate` の年。例: `2024`） |
+| clubId | 所属クラブ ID（`CLUBS` の id。例: `dmm`） |
 | bamei | URL パラメータ（英名 kebab-case のフォルダ名。例: `flashing-ruby`） |
 | URL | `/profile/hitokuchi-portfolio/{bamei}`（日記ファイルは個別 URL にしない） |
 | 読込 | `src/data/hitokuchiHorses.ts`（`template` 除外）。ブログ等の一覧には出さない |
@@ -595,3 +598,4 @@ docker compose exec node sh -c "cd keiba-blog && npm run build"
 | 2026-08-23 | 1.7 | プロフィールに肩書き・スタンス・好み・免責を追加 | βshort |
 | 2026-10-24 | 1.8 | 基本設計のレース予想 URL 変更を差分として記録（実装は未変更） | βshort |
 | 2026-10-24 | 1.9 | レース予想を `/race-predict` の一覧・開催日・詳細として実装 | βshort |
+| 2026-11-23 | 1.10 | 出資馬・愛馬日記の配置を `{birthYear}/{clubId}/{bamei}` に変更 | βshort |
