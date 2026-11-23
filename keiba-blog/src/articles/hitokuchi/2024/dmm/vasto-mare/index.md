@@ -170,14 +170,17 @@ pedigree:
           dam:
             name: "Mellay Vite"
 photos:
-  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。紹介は profile/、日記は {YYYY-MM-DD}/。src はサイトルートからのパス。
-  # 例: ファイル public/images/hitokuchi/2024/dmm/vasto-mare/profile/body.webp
-  #     src: "/images/hitokuchi/2024/dmm/vasto-mare/profile/body.webp"
+  # 画像は media-master/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。公開パスはビルドが書く WebP。
+  # 例: ファイル media-master/hitokuchi/2024/dmm/vasto-mare/profile/profile1.jpg
+  #     src: "/images/hitokuchi/2024/dmm/vasto-mare/profile/profile1.webp"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
+  - alt: "ヴァストマーレのゴール"
+    caption: "ゴール"
+    src: "/images/hitokuchi/2024/dmm/vasto-mare/profile/profile1.webp"
   - alt: "ヴァストマーレのパドック"
-    caption: "メイクデビュー東京のパドック"
-    src: "/images/hitokuchi/2024/dmm/vasto-mare/2026-11-22/paddock.webp"
-  - alt: "ヴァストマーレの馬場入場"
-    caption: "6枠7番"
-    src: "/images/hitokuchi/2024/dmm/vasto-mare/2026-11-22/entering.webp"
+    caption: "パドック"
+    src: "/images/hitokuchi/2024/dmm/vasto-mare/profile/profile2.webp"
+  - alt: "ヴァストマーレの返し馬"
+    caption: "返し馬"
+    src: "/images/hitokuchi/2024/dmm/vasto-mare/profile/profile3.webp"
 ---

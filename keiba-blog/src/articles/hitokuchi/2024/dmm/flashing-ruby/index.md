@@ -171,14 +171,14 @@ pedigree:
           dam:
             name: "Push a Button"
 photos:
-  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。紹介は profile/、日記は {YYYY-MM-DD}/。src はサイトルートからのパス。
-  # 例: ファイル public/images/hitokuchi/2024/dmm/flashing-ruby/profile/body.jpg
-  #     src: "/images/hitokuchi/2024/dmm/flashing-ruby/profile/body.jpg"
+  # 画像は media-master/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。公開パスはビルドが書く WebP。
+  # 例: ファイル media-master/hitokuchi/2024/dmm/flashing-ruby/profile/profile1.jpg
+  #     src: "/images/hitokuchi/2024/dmm/flashing-ruby/profile/profile1.webp"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
-  - alt: "フラッシングルビーの馬体"
-    caption: "黒鹿毛の牝馬（Flashing Ruby）"
-    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/profile/body.jpg"
+  - alt: "フラッシングルビーの返し馬"
+    caption: "返し馬"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/profile/profile1.webp"
   - alt: "フラッシングルビーのパドック"
     caption: "パドック"
-    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/profile/paddock.jpg"
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/profile/profile2.webp"
 ---
