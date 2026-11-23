@@ -20,11 +20,13 @@
 
 `npm run build` に転送は混ぜない。コンテナへ SSH 鍵を渡さない。
 
+愛馬日記の写真は、ビルドの先頭で `keiba-blog/media-master/hitokuchi/` から WebP に変換される。手順は [愛馬日記の写真書き出し](./hitokuchi-photos.md)。マスターは `dist/` に含まれない。
+
 ```text
 [ローカル]
   release.ps1
     ├─ docker compose で npm run build
-    │     tsc → vite build → prerender → sitemap
+    │     写真変換 → tsc → vite build → prerender → sitemap
     │     → keiba-blog/dist/
     └─ ホストの scp + ssh
           → 隣のフォルダへ転送し、公開ディレクトリと入れ替え

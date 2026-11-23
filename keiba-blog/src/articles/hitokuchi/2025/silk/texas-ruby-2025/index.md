@@ -171,14 +171,14 @@ pedigree:
           dam:
             name: "Qui Silent"
 photos:
-  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に配置し、src にはサイトルートからのパスを書く。
-  # 例: ファイル public/images/hitokuchi/2025/silk/texas-ruby-2025/body.jpg
-  #     src: "/images/hitokuchi/2025/silk/texas-ruby-2025/body.jpg"
+  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。紹介は profile/、日記は {YYYY-MM-DD}/。src はサイトルートからのパス。
+  # 例: ファイル public/images/hitokuchi/2025/silk/texas-ruby-2025/profile/body.jpg
+  #     src: "/images/hitokuchi/2025/silk/texas-ruby-2025/profile/body.jpg"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
   - alt: "テキサスルビーの2025の馬体"
     caption: "栗毛の牡馬（Texas Ruby 2025）"
-    # src: "/images/hitokuchi/2025/silk/texas-ruby-2025/body.jpg"
+    # src: "/images/hitokuchi/2025/silk/texas-ruby-2025/profile/body.jpg"
   - alt: "テキサスルビーの2025の放牧"
     caption: "ノーザンファーム空港"
-    # src: "/images/hitokuchi/2025/silk/texas-ruby-2025/paddock.jpg"
+    # src: "/images/hitokuchi/2025/silk/texas-ruby-2025/profile/paddock.jpg"
 ---

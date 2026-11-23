@@ -23,6 +23,7 @@
    1. [4.1 データ管理方針](#41-データ管理方針)
    2. [4.2 Front Matter定義](#42-front-matter定義)
    3. [4.3 フォルダ構成](#43-フォルダ構成)
+   4. [4.4 愛馬日記の写真](#44-愛馬日記の写真)
 5. [5. API設計](#5-api設計)
 6. [6. 非機能設計](#6-非機能設計)
    1. [6.1 性能](#61-性能)
@@ -111,6 +112,8 @@ actor "一般閲覧者\n(スマートフォン / PC)" as Visitor
 package "開発環境" as DevEnv {
   component "React + Vite + TypeScript\nTailwind CSS / react-router-dom" as App
   artifact "Markdown記事\n(Front Matter + 本文)" as Md
+  artifact "愛馬日記マスター\n(media-master/)" as Masters
+  component "写真変換\n(sharp)" as ImgOpt
   artifact "画像等静的アセット\n(public/images 等)" as Assets
   component "プリレンダー\n+ sitemap 生成スクリプト" as Prerender
 }
@@ -130,6 +133,9 @@ node "Xserver\n(公開Webサーバー)" as Xserver {
 }
 
 Admin --> Md : Markdown作成・編集
+Admin --> Masters : マスターを配置
+Masters --> ImgOpt : npm run build / dev の前
+ImgOpt --> Assets : WebP
 Md --> App
 Assets --> App
 App --> Prerender : npm run build\n(Vite CSR ビルド)
@@ -159,6 +165,7 @@ end note
 ### 2.3 処理概要
 
 - Markdownで記事を作成
+- 愛馬日記の写真は、ビルド前にマスター（`media-master/`）から公開用 WebP（`public/images/hitokuchi/`）へ変換する。表示コンポーネントは変換しない
 - ビルド時に Markdown を HTML へ変換し、記事データとしてバンドルする
 - 続けて公開 URL ごとに HTML をプリレンダーし、`sitemap.xml` を生成する
 - 閲覧者はプリレンダー済み HTML を受け取り、クライアント JS でハイドレーションする
@@ -195,6 +202,7 @@ end note
 | メタ情報       | react-helmet-async |
 | プリレンダー   | React `renderToString`（ビルド後 Node スクリプト） |
 | sitemap 生成   | ビルド後 Node スクリプト（公開 URL 一覧から XML 出力） |
+| 画像変換       | sharp（愛馬日記のマスター → WebP。§4.4） |
 | デプロイ先     | Xserver         |
 
 ### 3.3 命名規則
@@ -378,7 +386,7 @@ stop
 - 一口馬主の出資馬データは Markdown（`src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md`）で管理する。`{出生年度}` は `birthDate` の年、`{clubId}` は所属クラブ ID。愛馬日記の各投稿は同フォルダの `{YYYY-MM-DD}-{slug}.md`。所属クラブ定義のみ `src/data/hitokuchiHorses.ts` に置く。表示は愛馬日記1ページに埋め込む
 - 馬券成績は月次 Markdown（`src/articles/baken/{YYYY-MM}/index.md`）で管理する。ポートフォリオ画面はこれを集計する
 - レース予想の開催データは Markdown（`src/articles/predict/{YYYY-MM-DD}/index.md`）で日ごとに管理する。公開 URL は `/race-predict/{YYYYMMDD}`。注目レースの詳細記事は同日付フォルダ直下の `{venueSlug}-{number}R/index.md`。型と読込は `src/data/predictMeetings.ts`
-- 画像は記事フォルダ配下または `public/images/` に配置
+- 記事画像は `public/images/` に置く。愛馬日記の写真はマスターを `media-master/hitokuchi/` に置き、ビルドが公開用 WebP を `public/images/hitokuchi/` に書く（§4.4）
 - ビルド時にファイルを読み込み、ランタイムでは静的データとして扱う
 - 公開ドメインは `SITE_ORIGIN`（`src/utils/site.ts`）に定数として持ち、OGP・sitemap・robots.txt の絶対 URL に使う。`window.location.origin` には依存しない
 - GA4 の測定IDは `VITE_GA_MEASUREMENT_ID`。ビルド時に埋め込む。未設定なら計測しない
@@ -431,7 +439,7 @@ pedigree:                       # 任意。5代血統表（sire/dam を入れ子
 photos:                         # 任意。紹介タブ先頭の写真
   - alt: "パドックの様子"       # 必須（各写真）
     caption: "重賞前のパドック" # 任意
-    src: "/images/hitokuchi/2024/dmm/flashing-ruby/body.jpg"  # 任意。public/images/... に配置
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/profile/body.webp"  # 任意。ビルドが書いた公開用 WebP
 ---
 ```
 
@@ -456,11 +464,11 @@ race:                           # 任意。あるとレース成績表に載る
 photos:                         # 任意。日記タブの各観戦記に表示
   - alt: "パドック"             # 必須（各写真）
     caption: "小倉新馬戦"       # 任意
-    src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut.jpg"  # 任意
+    src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/paddock.webp"  # 任意。日記は日付フォルダの公開用 WebP
 ---
 ```
 
-`photos` の画素・形式・命名・書き出し手順は [愛馬日記の写真書き出し](../manual/hitokuchi-photos.md) に従う。
+`photos` の画素・形式・命名は [愛馬日記の写真書き出し](../manual/hitokuchi-photos.md) に従う。
 
 `hitokuchi/template/` は読み込み対象外。
 
@@ -576,13 +584,20 @@ entries:                        # 任意。出馬表
 
 ```txt
 keiba-blog/
+├─ media-master/           # 愛馬日記のマスター（JPEG / PNG は Git 対象外。馬フォルダは .gitkeep）
+│  └─ hitokuchi/
+│     └─ {出生年度}/{clubId}/{bamei}/
+│        ├─ profile/       # 紹介
+│        └─ {YYYY-MM-DD}/  # 日記
 ├─ public/
 │  ├─ images/              # 記事画像・OGPデフォルト画像
+│  │  └─ hitokuchi/        # ビルドが書いた愛馬日記の公開用 WebP
 │  ├─ robots.txt
 │  └─ ...
 ├─ scripts/
-│  ├─ prerender.ts         # 公開URLのHTML生成
-│  └─ sitemap.ts           # sitemap.xml 生成（prerender と同一の URL 一覧を利用）
+│  ├─ optimize-hitokuchi.ts  # 愛馬日記マスター → WebP（§4.4）
+│  ├─ prerender.ts           # 公開URLのHTML生成
+│  └─ sitemap.ts             # sitemap.xml 生成（prerender と同一の URL 一覧を利用）
 ├─ src/
 │  ├─ articles/
 │  │  ├─ blog/
@@ -604,7 +619,7 @@ keiba-blog/
 │  │  │        ├─ index.md
 │  │  │        └─ hero.png
 │  │  ├─ hitokuchi/
-│  │  │  └─ {bamei}/
+│  │  │  └─ {出生年度}/{clubId}/{bamei}/
 │  │  │     ├─ index.md                      # 出資馬データ + 紹介（表）
 │  │  │     └─ {YYYY-MM-DD}-{slug}.md        # 日記（愛馬日記ページへ埋め込み）
 │  │  └─ baken/
@@ -630,6 +645,36 @@ keiba-blog/
 └─ vite.config.ts
 ```
 
+### 4.4 愛馬日記の写真
+
+表示コンポーネント（`HorsePhotos`）は画像を変換しない。マスターを置き、ビルドが公開用 WebP を書く。手順は [愛馬日記の写真書き出し](../manual/hitokuchi-photos.md)。
+
+| 項目 | 内容 |
+| ---- | ---- |
+| マスター | `keiba-blog/media-master/hitokuchi/{出生年度}/{clubId}/{bamei}/`。JPEG または PNG |
+| 公開用 | 同じ相対パスの `keiba-blog/public/images/hitokuchi/**/*.webp` |
+| `photos.src` | 公開用のサイトルートパス（例: `/images/hitokuchi/2024/dmm/flashing-ruby/profile/body.webp`） |
+| 実装 | `scripts/optimize-hitokuchi.ts`（sharp）。`npm run images`。`predev` と `prebuild` から呼ぶ |
+
+Vite は `public/` をそのまま `dist/` にコピーする。マスターを `public/` に置くと原寸ファイルが本番に上がるため、マスターの置き場所は `media-master/` に限る。
+
+変換規則:
+
+- EXIF の向きを適用し、位置情報を含むメタデータは書き出さない
+- 縦横比を保ったまま 2400×1600 の箱に収める。元がそれより小さいときは拡大しない
+- 3:2 への切り抜きはしない。端を切るのは表示側の `object-cover`
+- WebP quality 85、effort 4
+- 1 枚が 1MB を超えたら失敗する
+- マスターが公開用 WebP より新しいときだけ再変換する
+- 公開用 WebP を消すのは、対応するマスターのディレクトリが存在し、同じ名前のマスターが無いときに限る。`media-master/hitokuchi/` が無い、または空のときは、既存の WebP を消さない（マスターは Git に含まれないため）
+- 変換のあと、愛馬日記の `photos.src` が指すファイルが無ければビルドを失敗させる
+
+Git:
+
+- `keiba-blog/.gitignore` の `*.jpg` と `*.png` により、マスターはコミットしない
+- 馬フォルダは `public/images/hitokuchi/` と同じ相対パスの `.gitkeep` で Git に残す。`profile/` と `{YYYY-MM-DD}/` はマスターを置いたときに作る
+- 生成した `.webp` も `*.webp` で除外する。デプロイ対象はビルドが書いた `dist/images/hitokuchi/**/*.webp`
+
 <div style="page-break-after: always;"></div>
 
 ## 5. API設計
@@ -646,7 +691,7 @@ keiba-blog/
 
 | 項目     | 設計内容                                       |
 | -------- | ---------------------------------------------- |
-| LCP      | 2.5秒以内を目標。プリレンダー HTML で初回本文を返し、画像は適切なサイズ・形式を使用 |
+| LCP      | 2.5秒以内を目標。プリレンダー HTML で初回本文を返し、画像は適切なサイズ・形式を使用。愛馬日記は WebP（2400×1600 以内、quality 85。§4.4） |
 | 初回表示 | プリレンダー + Vite のコード分割・静的配信で高速化 |
 | 一覧表示 | モバイル環境での高速表示を優先。プリレンダー対象は1ページ目 |
 
@@ -662,6 +707,7 @@ keiba-blog/
 - `dangerouslySetInnerHTML` の入力元は管理者作成 Markdown のみ
 - 外部スクリプトは Google Ads / Google Analytics 等、信頼されたもののみ利用
 - CMS・認証機能は対象外
+- 愛馬日記の公開画像は EXIF の位置情報を除去する（§4.4）
 
 ### 6.4 保守性・拡張性
 
@@ -716,6 +762,7 @@ keiba-blog/
 - URLスラッグと記事フォルダ名の対応
 - 公開 URL 一覧（固定ページ + 記事 + 愛馬日記 + 月次馬券）の収集漏れがないこと
 - sitemap.xml が公開 URL を含み、`noindex` / template を含まないこと
+- 愛馬日記の写真変換（2400×1600 以内、WebP quality 85、拡大しない、1MB 超で失敗、マスターの無い環境では既存 WebP を消さない）
 - `loc` が `SITE_ORIGIN` 付きの絶対 URL であること
 
 ### 7.2 結合テスト観点
@@ -746,10 +793,11 @@ keiba-blog/
 ### 8.2 ビルド・デプロイ手順
 
 1. `npm run build` で次を一括実行する
-   1. TypeScript 型チェック（`tsc -b`）
-   2. `vite build`（クライアントバンドル）
-   3. 公開 URL のプリレンダー（`dist{path}/index.html`）
-   4. `dist/sitemap.xml` 生成
+   1. 愛馬日記写真の変換（`prebuild` が `npm run images`。§4.4）
+   2. TypeScript 型チェック（`tsc -b`）
+   3. `vite build`（クライアントバンドル。`public/` の WebP を `dist/` へコピー）
+   4. 公開 URL のプリレンダー（`dist{path}/index.html`）
+   5. `dist/sitemap.xml` 生成
 2. `dist/` 配下を Xserver の公開ディレクトリへアップロード（運用手順は [デプロイマニュアル](../manual/deploy.md)）
 3. 次が含まれることを確認する
    - 各公開 URL に対応する HTML
@@ -757,7 +805,7 @@ keiba-blog/
 4. ブラウザで主要ページの表示・OGP を確認する
 5. 必要に応じて Google Search Console の sitemap を再送信する
 
-開発時は `npm run dev` の CSR のみでよい。プリレンダーは本番ビルド専用とする。
+開発時は `npm run dev` の CSR のみでよい。プリレンダーは本番ビルド専用とする。`npm run dev` の前にも写真変換を走らせる（`predev`）。開発サーバーは `public/` をそのまま配信する。
 
 ### 8.3 サーバー設定
 
@@ -794,7 +842,7 @@ RewriteRule ^(.*)$ /$1/index.html [L]
 | `dist/assets/*` | Vite が出力する JS / CSS |
 | `dist/sitemap.xml` | ビルド時生成。手置きしない |
 | `dist/robots.txt` | `public/robots.txt` のコピー |
-| `dist/images/*` | 静的画像 |
+| `dist/images/*` | 静的画像。愛馬日記は `dist/images/hitokuchi/**/*.webp`。マスターは含めない |
 
 `dist/` 以外（`src/`, `scripts/` 等）はデプロイしない。
 
@@ -825,3 +873,6 @@ RewriteRule ^(.*)$ /$1/index.html [L]
 | 2026-10-24 | 2.14 | レース予想の公開 URL を `/race-predict` 配下の一覧・開催日・詳細に変更。詳細フォルダを `{venueSlug}-{number}R` に変更 | βshort |
 | 2026-10-29 | 2.15 | レース予想詳細の Front Matter に印・買い目、注目馬、出馬表を追加 | βshort |
 | 2026-11-23 | 2.16 | 出資馬・愛馬日記の配置を `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/` に変更 | βshort |
+| 2026-11-23 | 2.17 | 愛馬日記の写真は `media-master/hitokuchi/` のマスターを、ビルド時に WebP（2400×1600 以内、quality 85）へ変換する | βshort |
+| 2026-11-23 | 2.18 | `media-master/hitokuchi/` の馬フォルダを、公開側と同じ相対パスの `.gitkeep` で維持する | βshort |
+| 2026-11-23 | 2.19 | 公開用 WebP を Git 管理外にする | βshort |

@@ -22,31 +22,31 @@ race:
   passing: "8-8-6-4"
   burdenKg: 55
 photos:
-  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に配置し、src にはサイトルートからのパスを書く。
-  # 例: ファイル public/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut.jpg
-  #     src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut.jpg"
+  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。紹介は profile/、日記は {YYYY-MM-DD}/。src はサイトルートからのパス。
+  # 例: ファイル public/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/paddock.jpg
+  #     src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/paddock.jpg"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
   # 並び: パドック / パドック2 / 馬場入場 / 返し馬 / レース / ゴール
   # 本文に直接埋め込む場合は:
-  # ![パドック](/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-paddock.jpg)
+  # ![パドック](/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/paddock.jpg)
   - alt: "メイクデビュー小倉のパドック"
     caption: "小倉5R 2歳新馬（2026-07-11）"
-    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-paddock.jpg"
+    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/paddock.jpg"
   - alt: "メイクデビュー小倉のパドック2"
     caption: "パドック2"
-    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-paddock2.jpg"
+    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/paddock2.jpg"
   - alt: "メイクデビュー小倉の馬場入場"
     caption: "8枠12番"
-    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-entering.jpg"
+    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/entering.jpg"
   - alt: "メイクデビュー小倉の返し馬"
     caption: "返し馬"
-    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-warm-up.jpg"
+    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/warm-up.jpg"
   - alt: "メイクデビュー小倉のレース"
     caption: "レース"
-    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-racing.jpg"
+    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/racing.jpg"
   - alt: "メイクデビュー小倉のゴール"
     caption: "ゴール"
-    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11-makedebut-goal.jpg"
+    # src: "/images/hitokuchi/2024/dmm/flashing-ruby/2026-07-11/goal.jpg"
 ---
 
 小倉5Rの2歳新馬（牝馬限定・芝1800m・良馬場）でデビュー。8枠12番、単勝5人気（15.9倍）、鞍上は高杉吏麒騎手、馬体重468kg。

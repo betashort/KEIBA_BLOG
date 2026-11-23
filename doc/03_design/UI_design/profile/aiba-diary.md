@@ -2,7 +2,7 @@
 
 上位文書: [画面設計書 §3.6.1.1](../../screen_design.md#3611-愛馬日記) / [本ディレクトリ README](../README.md)  
 共通: [common.md](../common.md)  
-関連: [一口馬主ポートフォリオ](./hitokuchi-portfolio.md) / [写真の書き出し](../../manual/hitokuchi-photos.md)
+関連: [一口馬主ポートフォリオ](./hitokuchi-portfolio.md) / [写真の書き出し](../../../manual/hitokuchi-photos.md)
 
 ## 1. 基本情報
 
@@ -23,13 +23,14 @@
   * 血統
   * 分析
 * 紹介タブ
-  * 写真（`index.md` Front Matter の `photos`。先頭に表示。複数枚はスライドショー。`src` は `/images/hitokuchi/{出生年度}/{clubId}/{bamei}/...`。書き出しは [hitokuchi-photos.md](../../manual/hitokuchi-photos.md)）
+  * 写真（`index.md` Front Matter の `photos`。先頭に表示。複数枚はスライドショー。`src` はビルドが `media-master/hitokuchi/` から書いた WebP。紹介は `/images/hitokuchi/{出生年度}/{clubId}/{bamei}/profile/`、日記は `.../{YYYY-MM-DD}/`。書き出しは [hitokuchi-photos.md](../../../manual/hitokuchi-photos.md)）
   * 紹介表（誕生日・毛色・生産牧場・育成牧場・募集価格。`index.md` Front Matter）
   * レース成績表（日記 Front Matter の `race` から集計。レース名クリックで日記タブへ）
 * 日記タブ
   * 目次（各日記の日付・見出し。クリックで該当観戦記へ）
   * 日記・観戦記（`{YYYY-MM-DD}-{slug}.md` を埋め込み。個別 URL にはしない）
   * 各日記の写真（日記 Front Matter の `photos`。見出しの直後。複数枚はスライドショー）
+  * 追尾の目次（ページ上部の目次が画面外のあいだ、画面下中央に「目次」を出す。押すと同じ一覧が開く。選ぶと該当観戦記へ移動する。上部の目次が画面内にあるあいだは出さない）
 * 血統タブ
   * 5代血統表（`index.md` Front Matter の `pedigree`。父系は青・母系は赤）
 * 分析タブ
@@ -62,6 +63,7 @@
 |  |  目次（日付・見出し）                         |      |
 |  |  日記・観戦記（日付順に埋め込み）               |      |
 |  |  [ 写真スライドショー ]                       |      |
+|  |                    [ 目次 ]（下中央に追尾）  |      |
 |  +---------------------------------------------+      |
 |                                                        |
 |  --- タブ: 血統 ---                                    |
@@ -110,3 +112,6 @@
 | 2026-08-22 | 1.14 | 写真書き出しマニュアルへのリンクを追加 | βshort |
 | 2026-08-22 | 1.15 | 見出し下に英名（`englishName`）を表示 | βshort |
 | 2026-08-22 | 1.16 | URL の `{bamei}` を英名 kebab-case に変更 | βshort |
+| 2026-11-23 | 1.17 | 写真の `src` を、`media-master/hitokuchi/` からビルドが書く WebP にした | βshort |
+| 2026-11-23 | 1.18 | 各観戦記の末尾に、目次へ戻るリンクを追加 | βshort |
+| 2026-11-23 | 1.19 | 末尾の目次へをやめ、上部の目次が画面外のとき画面下中央に追尾する目次を追加 | βshort |

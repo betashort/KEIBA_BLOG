@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "images": "tsx scripts/optimize-hitokuchi.ts",
+    "predev": "npm run images",
+    "prebuild": "npm run images",
     "dev": "vite",
     "build": "tsc -b && vite build && npm run prerender",
     "prerender": "tsx scripts/prerender.ts",
@@ -45,6 +48,7 @@
     "eslint-plugin-storybook": "^10.5.7",
     "globals": "^16.3.0",
     "playwright": "latest",
+    "sharp": "^0.35.5",
     "storybook": "^10.5.7",
     "tsx": "latest",
     "typescript": "~5.8.3",

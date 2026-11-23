@@ -171,14 +171,14 @@ pedigree:
           dam:
             name: "Sweet Mimosa"
 photos:
-  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に配置し、src にはサイトルートからのパスを書く。
-  # 例: ファイル public/images/hitokuchi/2025/dmm/final-dream-2025/body.jpg
-  #     src: "/images/hitokuchi/2025/dmm/final-dream-2025/body.jpg"
+  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。紹介は profile/、日記は {YYYY-MM-DD}/。src はサイトルートからのパス。
+  # 例: ファイル public/images/hitokuchi/2025/dmm/final-dream-2025/profile/body.jpg
+  #     src: "/images/hitokuchi/2025/dmm/final-dream-2025/profile/body.jpg"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
   - alt: "ファイナルドリームの2025の馬体"
     caption: "鹿毛の牡馬（Final Dream 2025）"
-    # src: "/images/hitokuchi/2025/dmm/final-dream-2025/body.jpg"
+    # src: "/images/hitokuchi/2025/dmm/final-dream-2025/profile/body.jpg"
   - alt: "ファイナルドリームの2025の放牧"
     caption: "吉澤ステーブル"
-    # src: "/images/hitokuchi/2025/dmm/final-dream-2025/paddock.jpg"
+    # src: "/images/hitokuchi/2025/dmm/final-dream-2025/profile/paddock.jpg"
 ---

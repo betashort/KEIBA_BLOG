@@ -35,7 +35,7 @@ export interface Club {
 export interface AibaDiaryPhoto {
   alt: string;
   caption?: string;
-  /** `public/` からのサイトルートパス（例: `/images/hitokuchi/2024/dmm/flashing-ruby/body.jpg`） */
+  /** `public/` からのサイトルートパス（例: `/images/hitokuchi/2024/dmm/flashing-ruby/profile/body.webp`） */
   src?: string;
 }
 

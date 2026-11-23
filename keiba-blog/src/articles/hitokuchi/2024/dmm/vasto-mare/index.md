@@ -1,14 +1,14 @@
 ---
 title: "ヴァストマーレ"
 englishName: "Vasto Mare"
-date: "2026-08-17"
-description: "DMMバヌーシーの2歳牡馬。父ロードカナロア、母は豪G1勝ち馬アンフィトリテII。美浦・木村哲也厩舎。未出走。"
+date: "2026-11-22"
+description: "DMMバヌーシーの2歳牡馬。父ロードカナロア、母は豪G1勝ち馬アンフィトリテII。美浦・木村哲也厩舎。1戦0勝。2026年11月の東京新馬（芝2000m）は2着。"
 sex: "牡"
 clubId: "dmm"
 stable: "美浦・木村哲也厩舎"
-prizeMan: 0
-className: "新馬戦"
-record: "0戦0勝"
+prizeMan: 310
+className: "未勝利"
+record: "1戦0勝"
 birthDate: "2024-03-18"
 breeder: "ノーザンファーム"
 rearingFarm: "ノーザンファーム"
@@ -170,14 +170,14 @@ pedigree:
           dam:
             name: "Mellay Vite"
 photos:
-  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に配置し、src にはサイトルートからのパスを書く。
-  # 例: ファイル public/images/hitokuchi/2024/dmm/vasto-mare/body.jpg
-  #     src: "/images/hitokuchi/2024/dmm/vasto-mare/body.jpg"
+  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。紹介は profile/、日記は {YYYY-MM-DD}/。src はサイトルートからのパス。
+  # 例: ファイル public/images/hitokuchi/2024/dmm/vasto-mare/profile/body.webp
+  #     src: "/images/hitokuchi/2024/dmm/vasto-mare/profile/body.webp"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
-  - alt: "ヴァストマーレの馬体"
-    caption: "黒鹿毛の牡馬（Vasto Mare）"
-    # src: "/images/hitokuchi/2024/dmm/vasto-mare/body.jpg"
   - alt: "ヴァストマーレのパドック"
-    caption: "パドック"
-    # src: "/images/hitokuchi/2024/dmm/vasto-mare/paddock.jpg"
+    caption: "メイクデビュー東京のパドック"
+    src: "/images/hitokuchi/2024/dmm/vasto-mare/2026-11-22/paddock.webp"
+  - alt: "ヴァストマーレの馬場入場"
+    caption: "6枠7番"
+    src: "/images/hitokuchi/2024/dmm/vasto-mare/2026-11-22/entering.webp"
 ---

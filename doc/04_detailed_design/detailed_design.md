@@ -108,7 +108,10 @@ KEIBA_BLOG/
 
 ```txt
 keiba-blog/
+├─ media-master/            # 愛馬日記のマスター（JPEG / PNG は Git 対象外。馬フォルダは .gitkeep）
+│  └─ hitokuchi/{birthYear}/{clubId}/{bamei}/
 ├─ public/
+│  ├─ images/hitokuchi/     # ビルドが書く公開用 WebP（仕様はアーキテクチャ設計書 §4.4）
 │  └─ robots.txt
 ├─ src/
 │  ├─ articles/             # 記事 Markdown（カテゴリ別）
@@ -599,3 +602,5 @@ docker compose exec node sh -c "cd keiba-blog && npm run build"
 | 2026-10-24 | 1.8 | 基本設計のレース予想 URL 変更を差分として記録（実装は未変更） | βshort |
 | 2026-10-24 | 1.9 | レース予想を `/race-predict` の一覧・開催日・詳細として実装 | βshort |
 | 2026-11-23 | 1.10 | 出資馬・愛馬日記の配置を `{birthYear}/{clubId}/{bamei}` に変更 | βshort |
+| 2026-11-23 | 1.11 | 愛馬日記のマスター置き場 `media-master/hitokuchi/` と公開用 WebP のパスを追記 | βshort |
+| 2026-11-23 | 1.12 | `media-master/hitokuchi/` の馬フォルダを `.gitkeep` で維持する | βshort |

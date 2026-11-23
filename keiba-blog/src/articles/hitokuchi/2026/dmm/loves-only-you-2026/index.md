@@ -171,14 +171,14 @@ pedigree:
           dam:
             name: "Pasadoble"
 photos:
-  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に配置し、src にはサイトルートからのパスを書く。
-  # 例: ファイル public/images/hitokuchi/2026/dmm/loves-only-you-2026/body.jpg
-  #     src: "/images/hitokuchi/2026/dmm/loves-only-you-2026/body.jpg"
+  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。紹介は profile/、日記は {YYYY-MM-DD}/。src はサイトルートからのパス。
+  # 例: ファイル public/images/hitokuchi/2026/dmm/loves-only-you-2026/profile/body.jpg
+  #     src: "/images/hitokuchi/2026/dmm/loves-only-you-2026/profile/body.jpg"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
   - alt: "ラヴズオンリーユーの2026の馬体"
     caption: "鹿毛の牝馬（Loves Only You 2026）"
-    # src: "/images/hitokuchi/2026/dmm/loves-only-you-2026/body.jpg"
+    # src: "/images/hitokuchi/2026/dmm/loves-only-you-2026/profile/body.jpg"
   - alt: "ラヴズオンリーユーの2026の放牧"
     caption: "ノーザンファーム"
-    # src: "/images/hitokuchi/2026/dmm/loves-only-you-2026/paddock.jpg"
+    # src: "/images/hitokuchi/2026/dmm/loves-only-you-2026/profile/paddock.jpg"
 ---

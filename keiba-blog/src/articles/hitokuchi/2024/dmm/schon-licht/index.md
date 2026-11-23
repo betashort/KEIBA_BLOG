@@ -171,14 +171,14 @@ pedigree:
           dam:
             name: "Sea Symphony"
 photos:
-  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に配置し、src にはサイトルートからのパスを書く。
-  # 例: ファイル public/images/hitokuchi/2024/dmm/schon-licht/body.jpg
-  #     src: "/images/hitokuchi/2024/dmm/schon-licht/body.jpg"
+  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。紹介は profile/、日記は {YYYY-MM-DD}/。src はサイトルートからのパス。
+  # 例: ファイル public/images/hitokuchi/2024/dmm/schon-licht/profile/body.webp
+  #     src: "/images/hitokuchi/2024/dmm/schon-licht/profile/body.webp"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
   - alt: "シェーンリヒトの返し馬"
     caption: "メイクデビュー新潟の返し馬"
-    src: /images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-warm-up.jpg
+    src: /images/hitokuchi/2024/dmm/schon-licht/2026-08-01/warm-up.webp
   - alt: "シェーンリヒトのパドック"
     caption: "メイクデビュー新潟のパドック"
-    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-paddock.jpg"
+    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/paddock.webp"
 ---

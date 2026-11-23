@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import Breadcrumb from "../component/Breadcrumb";
 import ClubMark from "../component/ClubMark";
@@ -29,6 +29,7 @@ const TABS: { id: DiaryTab; label: string }[] = [
 ];
 
 const PHOTO_SLIDE_INTERVAL_MS = 5000;
+const DIARY_TOC_ID = "diary-toc";
 
 function dash(value: string | number | undefined): string {
   if (value === undefined || value === "") return "—";
@@ -192,16 +193,20 @@ function HorsePhotos({ photos }: { photos: HitokuchiHorse["photos"] }) {
   const showControls = photos.length > 1;
 
   return (
-    <section aria-label="写真" aria-roledescription={showControls ? "carousel" : undefined}>
-      <div className="relative max-w-xl overflow-hidden">
+    <section
+      className="mx-auto max-w-xl"
+      aria-label="写真"
+      aria-roledescription={showControls ? "carousel" : undefined}
+    >
+      <div className="relative overflow-hidden">
         {photo.src ? (
           <img
             src={photo.src}
             alt={photo.alt}
-            className="aspect-[4/3] w-full bg-gray-200 object-cover"
+            className="aspect-[3/2] w-full bg-gray-200 object-cover"
           />
         ) : (
-          <div className="flex aspect-[4/3] items-center justify-center bg-gray-200 text-sm text-gray-500">
+          <div className="flex aspect-[3/2] items-center justify-center bg-gray-200 text-sm text-gray-500">
             {photo.alt}
           </div>
         )}
@@ -229,10 +234,10 @@ function HorsePhotos({ photos }: { photos: HitokuchiHorse["photos"] }) {
         ) : null}
       </div>
       {photo.caption ? (
-        <p className="mt-1 max-w-xl text-xs text-gray-600">{photo.caption}</p>
+        <p className="mt-1 text-center text-xs text-gray-600">{photo.caption}</p>
       ) : null}
       {showControls ? (
-        <div className="mt-3 flex max-w-xl justify-center gap-2">
+        <div className="mt-3 flex justify-center gap-2">
           {photos.map((item, itemIndex) => (
             <button
               key={`${item.src ?? item.alt}-${itemIndex}`}
@@ -281,22 +286,103 @@ function ProfilePanel({
   );
 }
 
+function DiaryTocList({
+  diaries,
+  onSelect,
+}: {
+  diaries: HitokuchiHorse["diaries"];
+  onSelect?: () => void;
+}) {
+  return (
+    <ol className="list-decimal space-y-1 pl-5 text-sm">
+      {diaries.map((entry) => (
+        <li key={entry.slug}>
+          <a
+            href={`#${entry.slug}`}
+            className="text-blue-600 hover:underline"
+            onClick={onSelect}
+          >
+            <time dateTime={entry.date}>{formatDate(entry.date)}</time>
+            {"　"}
+            {entry.title}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function DiaryToc({ diaries }: { diaries: HitokuchiHorse["diaries"] }) {
   return (
-    <nav aria-label="目次">
+    <nav id={DIARY_TOC_ID} aria-label="目次" className="scroll-mt-20">
       <h2 className="mb-3 text-lg font-semibold text-gray-900">目次</h2>
-      <ol className="list-decimal space-y-1 pl-5 text-sm">
-        {diaries.map((entry) => (
-          <li key={entry.slug}>
-            <a href={`#${entry.slug}`} className="text-blue-600 hover:underline">
-              <time dateTime={entry.date}>{formatDate(entry.date)}</time>
-              {"　"}
-              {entry.title}
-            </a>
-          </li>
-        ))}
-      </ol>
+      <DiaryTocList diaries={diaries} />
     </nav>
+  );
+}
+
+/** 上部の目次が画面外のあいだ、画面下中央に同じ一覧を出す */
+function DiaryTocFollow({ diaries }: { diaries: HitokuchiHorse["diaries"] }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [tocInView, setTocInView] = useState(true);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const toc = document.getElementById(DIARY_TOC_ID);
+    if (!toc) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setTocInView(entry.isIntersecting);
+    });
+    observer.observe(toc);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (tocInView) setOpen(false);
+  }, [tocInView]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  if (tocInView) return null;
+
+  return (
+    <div
+      ref={rootRef}
+      className="fixed bottom-4 left-1/2 z-30 flex w-72 max-w-[calc(100%-2rem)] -translate-x-1/2 flex-col items-center gap-2"
+    >
+      {open ? (
+        <nav
+          id="diary-toc-follow"
+          aria-label="目次"
+          className="max-h-64 w-full overflow-y-auto border border-gray-200 bg-white p-3 shadow-md"
+        >
+          <DiaryTocList diaries={diaries} onSelect={() => setOpen(false)} />
+        </nav>
+      ) : null}
+      <button
+        type="button"
+        className="border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-900 shadow-md"
+        aria-expanded={open}
+        aria-controls={open ? "diary-toc-follow" : undefined}
+        onClick={() => setOpen((current) => !current)}
+      >
+        目次
+      </button>
+    </div>
   );
 }
 
@@ -336,6 +422,7 @@ function DiaryPanel({ horse }: { horse: HitokuchiHorse }) {
           ))}
         </div>
       </section>
+      <DiaryTocFollow diaries={horse.diaries} />
     </div>
   );
 }

@@ -22,36 +22,36 @@ race:
   passing: "3-3"
   burdenKg: 55
 photos:
-  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に配置し、src にはサイトルートからのパスを書く。
-  # 例: ファイル public/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut.jpg
-  #     src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut.jpg"
+  # 画像は public/images/hitokuchi/{出生年度}/{clubId}/{bamei}/ に置く。紹介は profile/、日記は {YYYY-MM-DD}/。src はサイトルートからのパス。
+  # 例: ファイル public/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/paddock.webp
+  #     src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/paddock.webp"
   # src 未設定時はプレースホルダ（alt）を表示する。複数枚はスライドショーになる。
   # 本文に直接埋め込む場合は:
-  # ![パドック](/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut.jpg)
+  # ![パドック](/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/paddock.webp)
   - alt: "メイクデビュー新潟のパドック"
     caption: "新潟2R 2歳新馬（2026-08-01）"
-    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-paddock.jpg"
+    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/paddock.webp"
   - alt: "メイクデビュー新潟のパドック"
     caption: "パドック"
-    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-paddock2.jpg"
+    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/paddock2.webp"
   - alt: "メイクデビュー新潟のパドック"
     caption: "パドック"
-    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-paddock3.jpg"
+    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/paddock3.webp"
   - alt: "メイクデビュー新潟のパドック"
     caption: "パドック"
-    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-paddock4.jpg"
+    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/paddock4.webp"
   - alt: "メイクデビュー新潟の本馬場入場"
     caption: "2枠2番"
-    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-entering.jpg"
+    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/entering.webp"
   - alt: "メイクデビュー新潟の返し馬"
     caption: "返し馬"
-    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-warm-up.jpg"
+    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/warm-up.webp"
   - alt: "メイクデビュー新潟のレース"
     caption: "レース中"
-    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-racing.jpg"
+    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/racing.webp"
   - alt: "メイクデビュー新潟のゴール"
     caption: "ゴール"
-    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01-makedebut-goal.jpg"
+    src: "/images/hitokuchi/2024/dmm/schon-licht/2026-08-01/goal.webp"
 ---
 
 新潟2Rの2歳新馬（芝1800m・外回り・曇・良馬場）でデビュー。2枠2番、単勝2人気（3.4倍）、鞍上は津村明秀騎手、馬体重442kg。

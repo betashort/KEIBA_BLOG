@@ -18,7 +18,8 @@ export default defineConfig({
     port: 5173,
     watch: {
       usePolling: true,
-      interval: 1000
+      interval: 1000,
+      ignored: ["**/media-master/**"],
     }
   },
   test: {
