@@ -30,6 +30,8 @@ const TABS: { id: DiaryTab; label: string }[] = [
 
 const PHOTO_SLIDE_INTERVAL_MS = 5000;
 const DIARY_TOC_ID = "diary-toc";
+const PHOTO_NAV_BUTTON_CLASS =
+  "absolute inset-y-0 z-10 flex w-[12%] cursor-pointer items-center border-0 bg-transparent text-3xl leading-none text-white/80 transition-colors hover:bg-black/15 hover:text-white focus-visible:bg-black/15 focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white";
 
 function dash(value: string | number | undefined): string {
   if (value === undefined || value === "") return "—";
@@ -211,26 +213,30 @@ function HorsePhotos({ photos }: { photos: HitokuchiHorse["photos"] }) {
           </div>
         )}
         {showControls ? (
-          <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between px-2">
+          <>
             <button
               type="button"
-              className="rounded bg-white/90 px-2 py-1 text-sm text-gray-700 shadow"
+              className={`${PHOTO_NAV_BUTTON_CLASS} left-0 justify-start pl-2`}
               aria-label="前の写真"
               onClick={() =>
                 setIndex((current) => (current - 1 + photos.length) % photos.length)
               }
             >
-              &lt;
+              <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]" aria-hidden="true">
+                ‹
+              </span>
             </button>
             <button
               type="button"
-              className="rounded bg-white/90 px-2 py-1 text-sm text-gray-700 shadow"
+              className={`${PHOTO_NAV_BUTTON_CLASS} right-0 justify-end pr-2`}
               aria-label="次の写真"
               onClick={() => setIndex((current) => (current + 1) % photos.length)}
             >
-              &gt;
+              <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]" aria-hidden="true">
+                ›
+              </span>
             </button>
-          </div>
+          </>
         ) : null}
       </div>
       {photo.caption ? (
