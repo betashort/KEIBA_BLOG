@@ -68,15 +68,17 @@
 #### 2.2.1 記事表示
 
 - 概要：MarkdownをHTMLへ変換し表示する
-- 入力：Markdownファイル（`src/articles/{category}/{article_name}/index.md`。predict の注目レースは `src/articles/predict/{YYYY-MM-DD}/{venueSlug}-{number}R/index.md`）
+- 入力：blog / study / analysis は Markdown（`src/articles/{category}/{article_name}/index.md`）。predict の詳細は `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` の `article` 付きレース
 - 出力：記事詳細画面
 - 処理内容：
-  1. `import.meta.glob` でビルド時にMarkdownファイルを収集
-  2. `parseFrontMatter`（`js-yaml`）で Front Matter を解析
-  3. marked で Markdown 本文を HTML に変換
+  1. `import.meta.glob` でビルド時に Markdown と predict YAML を収集
+  2. Markdown は `parseFrontMatter`（`js-yaml`）、predict は YAML 全体を解析
+  3. marked で本文を HTML に変換
   4. React コンポーネントで `dangerouslySetInnerHTML` により本文を描画
 - 画面実装：
-  - **blog / study / predict**：`BlogPost` / `StudyPost` / `PredictPost` が共通の `ArticlePost` に委譲。predict の URL は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`
+  - **blog / study**：`BlogPost` / `StudyPost` が共通の `ArticlePost` に委譲
+  - **predict**：`PredictPost`。URL は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`
+  - **predict の詳細**（`PredictPost`）：開催日データの該当レースから予想ステータス（事前 / 直前）を読み、タイトルの上に表示する。出馬表（`PredictEntryTable`）は出走全馬を表示し、馬名の左に予想印を置き、列見出しでソートする（初期は馬番昇順）
   - **analysis**：`AnalysisPost` が独自実装。ヘッダーに `raceName`（未設定時は title）と `raceInfo`（未設定時は description）を表示
 - セキュリティ：入力元は管理者作成の Markdown のみ。ユーザー入力は受け付けない
 - 例外処理：記事未存在時・slug 欠落時は `NotFound` を表示
@@ -84,7 +86,7 @@
 #### 2.2.2 記事一覧表示
 
 - 概要：カテゴリ別に記事・開催日を一覧表示する
-- 入力：該当カテゴリ（blog / study / analysis）配下の Markdown 一覧。predict の開催データは `src/articles/predict/{YYYY-MM-DD}/index.md`（読込は `src/data/predictMeetings.ts`）
+- 入力：該当カテゴリ（blog / study / analysis）配下の Markdown 一覧。predict の開催データは `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`（読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`）
 - 出力：一覧画面
 - 処理内容：
   - **blog / study / analysis**（カード一覧）
@@ -99,8 +101,8 @@
     3. 開催データが 0 件のときは「開催データはまだありません。」を表示
   - **predict の開催日ページ**（`PredictDay`）
     1. URL の `YYYYMMDD` に対応する開催データを読む
-    2. 競馬場タブで場を切り替え、レース行に番号・クラス・レース名・コース・頭数・予想印・買い目を表示する
-    3. 同じ日付の詳細記事で `venue` と `raceNumber` が一致するレースだけ、`/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` へリンクする
+    2. 競馬場タブで場を切り替え、レース行にステータス（事前 / 直前）・番号・クラス・レース名・コース・頭数・予想印・買い目を表示する。ステータスはレース名の上に出す
+    3. 同じ YAML で `article` があるレースだけ、`/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` へリンクする
     4. 該当日が無いときは `NotFound` を表示する
 
 #### 2.2.3 カテゴリ・タグ管理
@@ -270,11 +272,11 @@ App
 | StudyList | 研究記事一覧（`ArticleList` へ委譲） | 競馬研究一覧、記事一覧表示 |
 | AnalysisList | レース分析記事一覧（`ArticleList` へ委譲） | レース分析一覧、記事一覧表示 |
 | PredictList | 開催日カードのレース予想一覧 | レース予想一覧、記事一覧表示 |
-| PredictDay | 指定日の競馬場・レースの予想印と買い目 | レース予想ページ |
+| PredictDay | 指定日の競馬場・レースのステータス（事前 / 直前）と予想印・買い目 | レース予想ページ |
 | BlogPost | ブログ記事詳細（`ArticlePost` へ委譲） | ブログ記事、記事表示、OGP表示 |
 | StudyPost | 研究記事詳細（`ArticlePost` へ委譲） | 競馬研究記事、記事表示、OGP表示 |
 | AnalysisPost | レース分析記事詳細（レース名・レース情報） | レース分析記事、記事表示、OGP表示 |
-| PredictPost | レース予想詳細（`ArticlePost` へ委譲） | レース予想詳細、記事表示、OGP表示 |
+| PredictPost | レース予想詳細（ステータス・印・買い目・出馬表・本文） | レース予想詳細、記事表示、OGP表示 |
 | Profile | プロフィール本文とポートフォリオへの導線 | プロフィール |
 | HitokuchiPortfolio | 出資馬マトリクス・分析タブ | 一口馬主ポートフォリオ |
 | AibaDiary | 出資馬ごとの紹介／日記／血統／分析タブ | 愛馬日記 |
@@ -296,6 +298,8 @@ App
 | ClubMark | 所属クラブの文字プレースホルダ | 一口馬主ポートフォリオ、愛馬日記 |
 | PedigreeTable | 5代血統表 | 愛馬日記 |
 | DummyBadge | ダミーデータであることを示すラベル | 予想一覧、ポートフォリオ、愛馬日記 |
+| PredictStatusBadge | 予想ステータス（事前 / 直前） | レース予想ページ、レース予想詳細 |
+| PredictEntryTable | 出馬表（全馬・印・列ソート） | レース予想詳細 |
 
 **ユーティリティ・データ**
 
@@ -305,7 +309,8 @@ App
 | frontMatter（utils） | YAML Front Matter 解析（`js-yaml`） | 記事表示、記事一覧表示 |
 | site（utils） | サイト名・説明・カテゴリ設定・絶対URL | OGP表示、全画面 |
 | routes（utils） | 公開ルート一覧（プリレンダー・sitemap 用） | ビルド、SEO |
-| predictMeetings（data） | レース予想の開催データ（`articles/predict/{YYYY-MM-DD}` から読込） | レース予想一覧、レース予想ページ |
+| predictYaml（data） | レース予想 YAML（`articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）の読込 | レース予想一覧、開催日、詳細 |
+| predictMeetings（data） | YAML から開催日カード用データを組み立てる | レース予想一覧、レース予想ページ |
 | hitokuchiHorses（data） | クラブ定義と出資馬記事の読込 | 一口馬主ポートフォリオ、愛馬日記 |
 | bakenPortfolio（data） | 月次 article の読込・集計 | 馬券ポートフォリオ、月次馬券成績 |
 
@@ -362,4 +367,9 @@ App
 | 2026-10-24 | 2.18 | レース予想を一覧・開催日（`PredictDay`）・詳細の3画面にし、URL を `/race-predict` 配下に変更 | βshort |
 | 2026-11-23 | 2.19 | 出資馬・愛馬日記の入力パスを `{出生年度}/{clubId}/{bamei}` に変更 | βshort |
 | 2026-11-23 | 2.20 | 愛馬日記の各観戦記末尾に、目次へ戻るリンクを追加 | βshort |
+| 2026-12-06 | 2.22 | レース予想ページ（`PredictDay`）に予想ステータス（事前 / 直前）を追加 | βshort |
+| 2026-12-06 | 2.23 | レース予想詳細（`PredictPost`）に予想ステータス（事前 / 直前）を追加 | βshort |
+| 2026-12-06 | 2.24 | 出馬表（`PredictEntryTable`）を出走全馬表示・印・列ソートに更新 | βshort |
+| 2026-12-06 | 2.25 | レース予想の入力を `{YYYY-MM-DD}.yaml` に変更。ビルドが直接読む | βshort |
+| 2026-12-06 | 2.26 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
 | 2026-11-23 | 2.21 | 愛馬日記の末尾の目次へをやめ、画面外では下中央に追尾する目次を出す | βshort |

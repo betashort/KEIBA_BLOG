@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "パンくず、印・買い目、注目馬、出馬表、本文（UI_design/predict/article.md）。",
+          "パンくず、予想ステータス（事前 / 直前）、印・買い目、注目馬、出馬表（全馬・印・列ソート）、本文（UI_design/predict/article.md）。",
       },
     },
   },

@@ -118,7 +118,7 @@ keiba-blog/
 │  │  ├─ blog/{slug}/index.md
 │  │  ├─ study/{slug}/index.md
 │  │  ├─ analysis/{slug}/index.md
-│  │  ├─ predict/{slug}/index.md
+│  │  ├─ predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml  # 開催日＋任意の詳細（article）
 │  │  ├─ hitokuchi/{birthYear}/{clubId}/{bamei}/index.md  # 出資馬データ + 紹介（表）
 │  │  ├─ hitokuchi/{birthYear}/{clubId}/{bamei}/{YYYY-MM-DD}-{slug}.md  # 日記（埋め込み）
 │  │  ├─ hitokuchi/template/  # 雛形（読込対象外）
@@ -140,9 +140,18 @@ keiba-blog/
 | 項目 | 規則 |
 | ---- | ---- |
 | パス | `src/articles/{category}/{slug}/index.md` |
-| category | `blog` \| `study` \| `analysis` \| `predict` |
+| category | `blog` \| `study` \| `analysis` |
 | slug | kebab-case（例: `howtobet-baken`） |
 | URL | `/{category}/{slug}`（例: `/blog/howtobet-baken`） |
+
+レース予想は YAML を正本とする。
+
+| 項目 | 規則 |
+| ---- | ---- |
+| パス | `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` |
+| 読込 | `src/data/predictYaml.ts`（`template.yaml` 除外。年・月フォルダは `date` と一致） |
+| 開催日 URL | `/race-predict/{YYYYMMDD}` |
+| 詳細 URL | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`（`article` があるレースだけ） |
 
 愛馬日記は4カテゴリとは別系統とする。
 
@@ -209,7 +218,7 @@ BlogList  → ArticleList(category="blog")
 BlogPost  → ArticlePost(category="blog")
 StudyList → ArticleList(category="study")
 AnalysisList → ArticleList(category="analysis")
-PredictList は開催日カードの独自実装。PredictDay はその日の予想印。PredictPost は日付と `{venueSlug}-{number}R` で記事を引く。
+PredictList は開催日カードの独自実装。PredictDay はその日の予想印。PredictPost は YAML の `article` 付きレースを日付と `{venueSlug}-{number}R` で引く。
 ```
 
 <div style="page-break-after: always;"></div>
@@ -283,7 +292,7 @@ interface Article {
 
 | ステップ | 処理 |
 | -------- | ---- |
-| 1 | `import.meta.glob` で `blog` / `study` / `analysis` / `predict` 配下の `index.md` を読込 |
+| 1 | `import.meta.glob` で `blog` / `study` / `analysis` の `index.md` と `predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読込 |
 | 2 | パスから `category`・`slug` を正規表現抽出 |
 | 3 | `parseFrontMatter` でメタ情報と本文分離 |
 | 4 | `normalizeFrontMatter` で必須項目補完 |
@@ -604,3 +613,5 @@ docker compose exec node sh -c "cd keiba-blog && npm run build"
 | 2026-11-23 | 1.10 | 出資馬・愛馬日記の配置を `{birthYear}/{clubId}/{bamei}` に変更 | βshort |
 | 2026-11-23 | 1.11 | 愛馬日記のマスター置き場 `media-master/hitokuchi/` と公開用 WebP のパスを追記 | βshort |
 | 2026-11-23 | 1.12 | `media-master/hitokuchi/` の馬フォルダを `.gitkeep` で維持する | βshort |
+| 2026-12-06 | 1.13 | レース予想の正本を `{YYYY-MM-DD}.yaml` に変更。ビルドが直接読む | βshort |
+| 2026-12-06 | 1.14 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |

@@ -5,7 +5,7 @@ import { withAppLayout } from "../storybook/decorators";
 
 /**
  * UI設計: predict/day.md — レース予想ページ `/race-predict/{YYYYMMDD}`
- * その日の競馬場タブと、レースごとの予想印・買い目
+ * その日の競馬場タブと、レースごとのステータス（事前 / 直前）・予想印・買い目
  */
 const meta = {
   title: "Pages/Predict/Day",
@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "指定した開催日の競馬場・レースごとの予想印と買い目（UI_design/predict/day.md）。",
+          "指定した開催日の競馬場・レースごとのステータス（事前 / 直前）と予想印・買い目（UI_design/predict/day.md）。",
       },
     },
   },

@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/betashort/KEIBA_BLOG/doc/reference/keiba-predict-format/schema.json",
+  "title": "Keiba predict format",
+  "description": "予想プロジェクトが開催日単位で出力する YAML（schema version 2）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "date", "meetings"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 2
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "generatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "meetings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/meeting"
+      }
+    }
+  },
+  "definitions": {
+    "meeting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["venue", "races"],
+      "properties": {
+        "venue": {
+          "type": "string",
+          "enum": [
+            "札幌",
+            "函館",
+            "福島",
+            "新潟",
+            "東京",
+            "中山",
+            "中京",
+            "京都",
+            "阪神",
+            "小倉"
+          ]
+        },
+        "races": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/race"
+          }
+        }
+      }
+    },
+    "race": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "status",
+        "className",
+        "name",
+        "course",
+        "runners",
+        "horses",
+        "marks",
+        "bets"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["事前", "直前"]
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "course": {
+          "type": "string",
+          "pattern": "^(芝|ダート|障害)\\d+m$"
+        },
+        "runners": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "horses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/horse"
+          }
+        },
+        "marks": {
+          "$ref": "#/definitions/marks"
+        },
+        "bets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "article": {
+          "$ref": "#/definitions/article"
+        }
+      },
+      "if": {
+        "required": ["article"]
+      },
+      "then": {
+        "properties": {
+          "horses": {
+            "items": {
+              "required": [
+                "number",
+                "name",
+                "finishRank",
+                "placeProb",
+                "speed",
+                "stamina",
+                "power",
+                "guts",
+                "intelligence",
+                "rating"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "horse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "name", "finishRank", "placeProb"],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finishRank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "placeProb": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "speed": {
+          "type": "number"
+        },
+        "stamina": {
+          "type": "number"
+        },
+        "power": {
+          "type": "number"
+        },
+        "guts": {
+          "type": "number"
+        },
+        "intelligence": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        }
+      }
+    },
+    "marks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "◎": { "type": "string", "minLength": 1 },
+        "〇": { "type": "string", "minLength": 1 },
+        "▲": { "type": "string", "minLength": 1 },
+        "★": { "type": "string", "minLength": 1 },
+        "△": { "type": "string", "minLength": 1 }
+      }
+    },
+    "article": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "body"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "featured": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/featuredHorse"
+          }
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "featuredHorse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "name", "note"],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

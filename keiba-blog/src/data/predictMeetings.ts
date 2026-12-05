@@ -1,19 +1,19 @@
-/** レース予想一覧。開催データは `src/articles/predict/{YYYY-MM-DD}/index.md` */
+/** レース予想一覧。開催データは `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` */
 
-import { parseFrontMatter } from "../utils/frontMatter";
 import {
-  compactDate,
-  displaySlashDate,
-  predictRacePath,
-  raceSegment,
-} from "../utils/predictUrl";
+  PREDICT_YAML_DAYS,
+  predictDetailPath,
+  type PredictMark,
+  type PredictStatus,
+} from "./predictYaml";
+import { compactDate, displaySlashDate } from "../utils/predictUrl";
 
-export type PredictMark = "◎" | "〇" | "▲" | "△" | "★";
-
-const PREDICT_MARKS: PredictMark[] = ["◎", "〇", "▲", "△", "★"];
+export type { PredictMark, PredictStatus };
 
 export interface PredictRace {
   number: number;
+  /** 予想の時点。開催日ページでレース名の上に表示する */
+  status: PredictStatus;
   className: string;
   name: string;
   course: string;
@@ -41,145 +41,33 @@ export interface PredictDaySummary {
   venues: string[];
 }
 
-const meetingModules = import.meta.glob("../articles/predict/*/index.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
-
-const raceArticleModules = import.meta.glob(
-  "../articles/predict/*/*/index.md",
-  {
-    query: "?raw",
-    import: "default",
-    eager: true,
-  },
-) as Record<string, string>;
-
-const DATE_FOLDER_RE = /articles\/predict\/(\d{4}-\d{2}-\d{2})\/index\.md$/;
-const RACE_ARTICLE_RE =
-  /articles\/predict\/(\d{4}-\d{2}-\d{2})\/([^/]+)\/index\.md$/;
-
-function asRecord(value: unknown): Record<string, unknown> | null {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  return value as Record<string, unknown>;
-}
-
-function toPositiveInt(value: unknown): number | null {
-  const n = typeof value === "number" ? value : Number(value);
-  if (!Number.isInteger(n) || n <= 0) return null;
-  return n;
-}
-
-function raceArticleKey(isoDate: string, venue: string, raceNumber: number): string {
-  return `${isoDate}\0${venue}\0${raceNumber}`;
-}
-
-function loadRaceDetailPaths(): Map<string, string> {
-  const paths = new Map<string, string>();
-  for (const [path, raw] of Object.entries(raceArticleModules)) {
-    if (path.includes("/template/")) continue;
-    const match = path.match(RACE_ARTICLE_RE);
-    if (!match) continue;
-    const { data } = parseFrontMatter(raw);
-    if (typeof data.venue !== "string") continue;
-    const raceNumber = toPositiveInt(data.raceNumber);
-    if (raceNumber === null) continue;
-    const segment = raceSegment(data.venue, raceNumber);
-    const compact = compactDate(match[1]);
-    if (!segment || !compact) continue;
-    paths.set(
-      raceArticleKey(match[1], data.venue, raceNumber),
-      predictRacePath(compact, segment),
-    );
-  }
-  return paths;
-}
-
-function parseMarks(value: unknown): Partial<Record<PredictMark, string>> {
-  const rec = asRecord(value);
-  if (!rec) return {};
-  const marks: Partial<Record<PredictMark, string>> = {};
-  for (const mark of PREDICT_MARKS) {
-    const horse = rec[mark];
-    if (typeof horse === "string" && horse.trim()) {
-      marks[mark] = horse;
-    }
-  }
-  return marks;
-}
-
-function parseBets(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter((bet): bet is string => typeof bet === "string");
-}
-
-function parseRace(
-  value: unknown,
-  isoDate: string,
-  venue: string,
-  detailPaths: Map<string, string>,
-): PredictRace | null {
-  const rec = asRecord(value);
-  if (!rec) return null;
-  const number = toPositiveInt(rec.number);
-  const runners = toPositiveInt(rec.runners);
-  if (
-    number === null ||
-    runners === null ||
-    typeof rec.className !== "string" ||
-    typeof rec.name !== "string" ||
-    typeof rec.course !== "string"
-  ) {
-    return null;
-  }
-
-  return {
-    number,
-    className: rec.className,
-    name: rec.name,
-    course: rec.course,
-    runners,
-    marks: parseMarks(rec.marks),
-    bets: parseBets(rec.bets),
-    detailPath: detailPaths.get(raceArticleKey(isoDate, venue, number)),
-  };
-}
-
-function parseMeetingFile(
-  path: string,
-  raw: string,
-  detailPaths: Map<string, string>,
-): PredictMeeting[] {
-  const isoDate = path.match(DATE_FOLDER_RE)?.[1];
-  const compact = isoDate ? compactDate(isoDate) : undefined;
-  if (!isoDate || !compact) return [];
-
-  const { data } = parseFrontMatter(raw);
-  const year = Number(isoDate.slice(0, 4));
-  const label = displaySlashDate(isoDate);
-  if (!Array.isArray(data.meetings)) return [];
-
-  return data.meetings.flatMap((item) => {
-    const rec = asRecord(item);
-    if (!rec || typeof rec.venue !== "string") return [];
-    const venue = rec.venue;
-    const races = Array.isArray(rec.races)
-      ? rec.races
-          .map((race) => parseRace(race, isoDate, venue, detailPaths))
-          .filter((race): race is PredictRace => race !== null)
-          .sort((a, b) => a.number - b.number)
-      : [];
-    return [{ year, isoDate, compactDate: compact, label, venue, races }];
-  });
-}
-
 function loadMeetings(): PredictMeeting[] {
-  const detailPaths = loadRaceDetailPaths();
-  return Object.entries(meetingModules)
-    .filter(([path]) => !path.includes("/template/"))
-    .flatMap(([path, raw]) => parseMeetingFile(path, raw, detailPaths))
-    .sort((a, b) => b.compactDate.localeCompare(a.compactDate));
+  return PREDICT_YAML_DAYS.flatMap((day) => {
+    const compact = compactDate(day.isoDate);
+    if (!compact) return [];
+    const year = Number(day.isoDate.slice(0, 4));
+    const label = displaySlashDate(day.isoDate);
+    return day.meetings.map((meeting) => ({
+      year,
+      isoDate: day.isoDate,
+      compactDate: compact,
+      label,
+      venue: meeting.venue,
+      races: meeting.races.map((race) => ({
+        number: race.number,
+        status: race.status,
+        className: race.className,
+        name: race.name,
+        course: race.course,
+        runners: race.runners,
+        marks: race.marks,
+        bets: race.bets,
+        detailPath: race.article
+          ? predictDetailPath(day.isoDate, meeting.venue, race.number)
+          : undefined,
+      })),
+    }));
+  }).sort((a, b) => b.compactDate.localeCompare(a.compactDate));
 }
 
 export const PREDICT_MEETINGS: PredictMeeting[] = loadMeetings();
@@ -219,4 +107,15 @@ export function getPredictDay(
     isoDate: dayMeetings[0].isoDate,
     meetings: dayMeetings,
   };
+}
+
+export function getPredictRace(
+  compact: string,
+  venue: string,
+  raceNumber: number,
+  meetings = PREDICT_MEETINGS,
+): PredictRace | undefined {
+  const day = getPredictDay(compact, meetings);
+  const meeting = day?.meetings.find((item) => item.venue === venue);
+  return meeting?.races.find((race) => race.number === raceNumber);
 }

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import Breadcrumb from "../component/Breadcrumb";
 import MetaTags from "../component/MetaTags";
 import NotFound from "./NotFound";
+import PredictStatusBadge from "../component/PredictStatusBadge";
 import { getPredictDay, type PredictMark } from "../data/predictMeetings";
 import { predictDayPath } from "../utils/predictUrl";
 import { CATEGORY_CONFIG, SITE_DESCRIPTION } from "../utils/site";
@@ -76,6 +77,9 @@ export default function PredictDay() {
                 key={`${meeting.venue}-${race.number}`}
                 className="border border-gray-200 p-4"
               >
+                <p className="mb-1">
+                  <PredictStatusBadge status={race.status} />
+                </p>
                 <p className="font-semibold text-gray-900">
                   R{race.number} {race.name}{" "}
                   <span className="font-normal text-gray-600">

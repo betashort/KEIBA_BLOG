@@ -2,7 +2,7 @@ import { access } from "node:fs/promises";
 import { constants as fsConstants } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { chromium, type Browser } from "playwright";
+import { chromium, type Browser, type Page } from "playwright";
 import {
   DEFAULT_VIEWPORT,
   SCREENSHOT_TARGETS,
@@ -59,10 +59,34 @@ function screenshotPath(repoRoot: string, docPath: string, filename: string): st
   return path.join(repoRoot, UI_DESIGN_ROOT, path.dirname(docPath), filename);
 }
 
+/** ページ画面は Header / Footer を除き、main 直下の対象コンテンツだけ撮る */
+const PAGE_CONTENT_SELECTOR = "main > div, main > article";
+
 function collectEntries(): ScreenshotEntry[] {
   return SCREENSHOT_TARGETS.flatMap((target) =>
     target.kind === "page" ? [target.entry] : target.entries,
   );
+}
+
+function isPageStory(entry: ScreenshotEntry): boolean {
+  return SCREENSHOT_TARGETS.some(
+    (target) => target.kind === "page" && target.entry.storyId === entry.storyId,
+  );
+}
+
+async function captureEntry(
+  page: Page,
+  entry: ScreenshotEntry,
+  outputPath: string,
+): Promise<void> {
+  if (isPageStory(entry)) {
+    const content = page.locator(PAGE_CONTENT_SELECTOR).first();
+    await content.waitFor({ state: "visible", timeout: 30_000 });
+    await content.screenshot({ path: outputPath });
+    return;
+  }
+
+  await page.screenshot({ path: outputPath, fullPage: true });
 }
 
 export async function captureScreenshots({
@@ -95,7 +119,7 @@ export async function captureScreenshots({
         waitUntil: "networkidle",
       });
       await page.waitForSelector("#storybook-root", { timeout: 30_000 });
-      await page.screenshot({ path: outputPath, fullPage: true });
+      await captureEntry(page, entry, outputPath);
       console.log(`  captured: ${path.relative(repoRoot, outputPath)}`);
     }
   } finally {

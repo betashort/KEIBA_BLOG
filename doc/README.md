@@ -8,13 +8,14 @@
 * [デプロイ（Xserver）](manual/deploy.md)
 * [愛馬日記の写真書き出し](manual/hitokuchi-photos.md)
 
-## レース予想の外部出力
+## 競馬予想フォーマット
 
-別プロジェクトが生成する開催日 YAML の契約。ブログの `predict/{YYYY-MM-DD}/index.md` へ反映する。
+予想プロジェクトがブログへ渡す YAML の公開契約。1 開催日 = `{YYYY-MM-DD}.yaml` 1 本を `keiba-blog/src/articles/predict/{YYYY}/{MM}/` に置く。ビルドが直接読む。Markdown は出さない。
 
-* [仕様](predict-output/README.md)
-* [テンプレート](predict-output/template.yaml)
-* [サンプル](predict-output/sample.yaml)
+* [競馬予想フォーマット定義書](reference/keiba-predict-format/README.md)
+* [テンプレート](reference/keiba-predict-format/template.yaml)
+* [サンプル](reference/keiba-predict-format/sample.yaml)
+* [JSON Schema](reference/keiba-predict-format/schema.json)
 
 ## 用語集
 

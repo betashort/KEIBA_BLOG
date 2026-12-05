@@ -2,12 +2,14 @@ import { Link, useParams } from "react-router-dom";
 import AdUnit from "../component/AdUnit";
 import Breadcrumb from "../component/Breadcrumb";
 import MetaTags from "../component/MetaTags";
+import PredictEntryTable from "../component/PredictEntryTable";
+import PredictStatusBadge from "../component/PredictStatusBadge";
 import NotFound from "./NotFound";
+import { getPredictRace } from "../data/predictMeetings";
 import {
   formatDate,
   getPredictArticle,
   type PredictArticleMark,
-  type PredictEntry,
   type PredictFeaturedHorse,
 } from "../utils/markdown";
 import {
@@ -23,17 +25,6 @@ import {
 } from "../utils/site";
 
 const MARK_ORDER: PredictArticleMark[] = ["◎", "〇", "▲", "△", "★"];
-
-const ENTRY_PARAMS: {
-  key: "speed" | "stamina" | "power" | "guts" | "intelligence";
-  label: string;
-}[] = [
-  { key: "speed", label: "スピード" },
-  { key: "stamina", label: "スタミナ" },
-  { key: "power", label: "パワー" },
-  { key: "guts", label: "根性" },
-  { key: "intelligence", label: "賢さ" },
-];
 
 function PredictMarks({
   marks,
@@ -96,70 +87,6 @@ function FeaturedHorses({ horses }: { horses?: PredictFeaturedHorse[] }) {
   );
 }
 
-function EntryTable({ entries }: { entries?: PredictEntry[] }) {
-  if (!entries?.length) return null;
-
-  const head =
-    "border border-gray-300 bg-gray-50 px-2 py-1 text-center font-semibold whitespace-nowrap";
-  const cell =
-    "border border-gray-300 px-2 py-1 text-center tabular-nums whitespace-nowrap";
-
-  return (
-    <section className="mb-8">
-      <h2 className="mb-3 text-xl font-semibold text-gray-900">出馬表</h2>
-      <div className="overflow-x-auto">
-        <table className="w-max border-collapse text-xs">
-          <thead>
-            <tr>
-              <th className={head} rowSpan={2}>
-                馬番
-              </th>
-              <th className={head} rowSpan={2}>
-                馬名
-              </th>
-              <th className={head} colSpan={ENTRY_PARAMS.length}>
-                馬パラメータ
-              </th>
-              <th className={head} rowSpan={2}>
-                タイム指数
-              </th>
-              <th className={head} rowSpan={2}>
-                対戦指数
-              </th>
-              <th className={head} rowSpan={2}>
-                レーティング
-              </th>
-            </tr>
-            <tr>
-              {ENTRY_PARAMS.map((param) => (
-                <th key={param.key} className={head}>
-                  {param.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {entries.map((entry) => (
-              <tr key={entry.number}>
-                <td className={cell}>{entry.number}</td>
-                <td className={`${cell} text-left`}>{entry.name}</td>
-                {ENTRY_PARAMS.map((param) => (
-                  <td key={param.key} className={cell}>
-                    {entry[param.key]}
-                  </td>
-                ))}
-                <td className={cell}>{entry.timeIndex}</td>
-                <td className={cell}>{entry.matchIndex}</td>
-                <td className={cell}>{entry.rating}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}
-
 export default function PredictPost() {
   const { date, race } = useParams<{ date: string; race: string }>();
   const config = CATEGORY_CONFIG.predict;
@@ -174,6 +101,10 @@ export default function PredictPost() {
   const articlePath = predictRacePath(date, race);
   const ogImage = frontMatter.ogImage ?? DEFAULT_OG_IMAGE;
   const dayLabel = displaySlashDate(isoDate);
+  const predictRace =
+    frontMatter.venue && frontMatter.raceNumber
+      ? getPredictRace(date, frontMatter.venue, frontMatter.raceNumber)
+      : undefined;
 
   return (
     <>
@@ -195,6 +126,11 @@ export default function PredictPost() {
           ]}
         />
         <header className="mb-6 border-b border-gray-200 pb-4">
+          {predictRace && (
+            <p className="mb-1">
+              <PredictStatusBadge status={predictRace.status} />
+            </p>
+          )}
           <h1 className="text-2xl font-bold text-gray-900">
             {frontMatter.title}
           </h1>
@@ -223,7 +159,10 @@ export default function PredictPost() {
         <AdUnit />
         <PredictMarks marks={frontMatter.marks} bets={frontMatter.bets} />
         <FeaturedHorses horses={frontMatter.featured} />
-        <EntryTable entries={frontMatter.entries} />
+        <PredictEntryTable
+          entries={frontMatter.entries}
+          marks={frontMatter.marks}
+        />
         <div
           className="article-body prose prose-gray max-w-none"
           dangerouslySetInnerHTML={{ __html: contentHtml }}

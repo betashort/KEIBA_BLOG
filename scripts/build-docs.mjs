@@ -27,7 +27,6 @@ const TOP_ORDER = [
   'reference',
   'design-image-catalog',
   'design-emblem',
-  'predict-output',
 ];
 
 const FOLDER_LABELS = {
@@ -40,10 +39,9 @@ const FOLDER_LABELS = {
   reference: 'リファレンス',
   'design-image-catalog': 'デザインカタログ',
   'design-emblem': 'エンブレム',
-  'predict-output': '予想出力',
   UI_design: 'UI設計',
   assets: '素材',
-  'baken-predict-format': '馬券予想フォーマット',
+  'keiba-predict-format': '競馬予想フォーマット',
 };
 
 function toPosix(value) {

@@ -270,8 +270,8 @@ tsc -b
 | 種別 | 対象 | 生成元 |
 | ---- | ---- | ------ |
 | 固定ページ | `/`, `/blog`, `/study`, `/analysis`, `/race-predict`, `/profile`, `/profile/hitokuchi-portfolio`, `/profile/baken-portfolio` | ルート定義 |
-| 記事詳細 | `/blog/{article_name}` 等（blog / study / analysis）。レース予想詳細は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `src/articles/{blog,study,analysis}/**/index.md` と `src/articles/predict/{YYYY-MM-DD}/{venueSlug}-{number}R/index.md`（`template` 除外） |
-| レース予想の開催日 | `/race-predict/{YYYYMMDD}` | `src/articles/predict/{YYYY-MM-DD}/index.md`（`template` 除外） |
+| 記事詳細 | `/blog/{article_name}` 等（blog / study / analysis）。レース予想詳細は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `src/articles/{blog,study,analysis}/**/index.md` と `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` の `article` 付きレース（`template.yaml` 除外） |
+| レース予想の開催日 | `/race-predict/{YYYYMMDD}` | `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`（`template.yaml` 除外） |
 | 愛馬日記 | `/profile/hitokuchi-portfolio/{bamei}` | `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md` と `{YYYY-MM-DD}-{slug}.md`（`template` 除外）。日記は個別 URL にしない |
 | 月次馬券成績 | `/profile/baken-portfolio/{YYYY-MM}` | `src/articles/baken/{YYYY-MM}/index.md`（`template` 除外） |
 
@@ -385,7 +385,7 @@ stop
 - 記事データは Markdown ファイルで管理
 - 一口馬主の出資馬データは Markdown（`src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md`）で管理する。`{出生年度}` は `birthDate` の年、`{clubId}` は所属クラブ ID。愛馬日記の各投稿は同フォルダの `{YYYY-MM-DD}-{slug}.md`。所属クラブ定義のみ `src/data/hitokuchiHorses.ts` に置く。表示は愛馬日記1ページに埋め込む
 - 馬券成績は月次 Markdown（`src/articles/baken/{YYYY-MM}/index.md`）で管理する。ポートフォリオ画面はこれを集計する
-- レース予想の開催データは Markdown（`src/articles/predict/{YYYY-MM-DD}/index.md`）で日ごとに管理する。公開 URL は `/race-predict/{YYYYMMDD}`。注目レースの詳細記事は同日付フォルダ直下の `{venueSlug}-{number}R/index.md`。型と読込は `src/data/predictMeetings.ts`
+- レース予想は YAML（`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）で日ごとに管理する。公開 URL は `/race-predict/{YYYYMMDD}`。注目レースの詳細は同じ YAML の `article`。型と読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`。フォーマットは [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)
 - 記事画像は `public/images/` に置く。愛馬日記の写真はマスターを `media-master/hitokuchi/` に置き、ビルドが公開用 WebP を `public/images/hitokuchi/` に書く（§4.4）
 - ビルド時にファイルを読み込み、ランタイムでは静的データとして扱う
 - 公開ドメインは `SITE_ORIGIN`（`src/utils/site.ts`）に定数として持ち、OGP・sitemap・robots.txt の絶対 URL に使う。`window.location.origin` には依存しない
@@ -501,7 +501,7 @@ noindex: false                  # 任意
 
 本文は当月の振り返り（Markdown）。`baken/template/` は読み込み対象外。
 
-レース予想の開催日ファイル（`src/articles/predict/{YYYY-MM-DD}/index.md`）は、その日のレース予想ページ（`/race-predict/{YYYYMMDD}`）の元データである。記事詳細 URL にはしない。`predict/template/` は読み込み対象外。
+レース予想の正本は YAML（`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）である。開催日ページ（`/race-predict/{YYYYMMDD}`）と、`article` があるレースの詳細（`/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`）を同じファイルから作る。Markdown は置かない。`template.yaml` は `predict/` 直下に置き、読み込み対象外。年・月フォルダは `date` と一致させる（月は 2 桁）。フィールド定義は [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。
 
 #### レース予想の URL
 
@@ -511,9 +511,9 @@ noindex: false                  # 任意
 | 開催日 | `/race-predict/{YYYYMMDD}` | `/race-predict/20261025` |
 | 詳細 | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `/race-predict/20261025/kyoto-11R` |
 
-ファイル上の日付フォルダは `{YYYY-MM-DD}` のままとする。公開 URL の日付セグメントはハイフンを除いた `YYYYMMDD`。
+ファイル名の日付は `{YYYY-MM-DD}`。公開 URL の日付セグメントはハイフンを除いた `YYYYMMDD`。
 
-`venueSlug` は次の英名（小文字）で固定する。詳細記事のフォルダ名は `{venueSlug}-{number}R`（例: `kyoto-11R`）とし、自由な `articleSlug` は使わない。
+`venueSlug` は次の英名（小文字）で固定する。YAML には書かない。詳細の URL セグメントは `{venueSlug}-{number}R`（例: `kyoto-11R`）。
 
 | 競馬場 | venueSlug |
 | ------ | --------- |
@@ -529,55 +529,25 @@ noindex: false                  # 任意
 | 小倉 | `kokura` |
 
 ```yaml
----
-date: "2025-07-19"              # 必須。フォルダ名 {YYYY-MM-DD} と一致させる
-category: "predict"
+version: 2
+date: "2025-07-19"              # 必須。パス {YYYY}/{MM}/{YYYY-MM-DD}.yaml と一致
 meetings:
-  - venue: "福島"               # 必須。競馬場タブ
+  - venue: "福島"               # 必須。競馬場タブ。上表の日本語名のみ
     races:
       - number: 1               # 必須。レース番号
+        status: "事前"          # 必須。事前 | 直前
         className: "未勝利"     # 必須
         name: "3歳未勝利"       # 必須
         course: "芝1200m"       # 必須
         runners: 16             # 必須。頭数
-        marks:                  # 任意。◎ 〇 ▲ △ ★
+        horses: []              # 必須。出走全頭
+        marks:                  # 必須。◎ 〇 ▲ △ ★（候補不足は省略可）
           "◎": "1 サンプルホース"
-        bets: ["単勝 1"]        # 任意
----
-```
-
-詳細記事の有無は、同じ日付フォルダに `{venueSlug}-{number}R/index.md` があるかで決める。開催日ファイルに `articleSlug` は書かない。
-
-注目レース記事（`src/articles/predict/{YYYY-MM-DD}/{venueSlug}-{number}R/index.md`）は共通 Front Matter に加え、開催日データとの照合用フィールドを持つ。URL は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`。
-
-```yaml
----
-title: "中京記念 予想"
-date: "2025-07-19"
-description: "2025年7月19日 小倉 R11 中京記念のレース予想"
-category: "predict"
-tags: ["予想", "小倉", "G3"]
-venue: "小倉"                   # 必須。開催日ファイルの venue と一致。フォルダ名は kokura-11R
-raceNumber: 11                  # 必須。開催日ファイルの number と一致
-marks:                          # 任意。印・買い目
-  "◎": "6 サンプルホース"
-bets: ["単勝 6"]                # 任意
-featured:                       # 任意。注目馬
-  - number: 6
-    name: サンプルホース
-    note: 前走好内容
-entries:                        # 任意。出馬表
-  - number: 6
-    name: サンプルホース
-    speed: 80                   # 馬パラメータ: スピード
-    stamina: 72                 # スタミナ
-    power: 70                   # パワー
-    guts: 75                    # 根性
-    intelligence: 78            # 賢さ
-    timeIndex: 92               # タイム指数
-    matchIndex: 88              # 対戦指数
-    rating: 112                 # レーティング
----
+        bets: ["単勝 1"]        # 必須。無ければ []
+        article:                # 任意。あると詳細ページを生成
+          title: "中京記念 予想"
+          body: |
+            展開コメント。
 ```
 
 ### 4.3 フォルダ構成
@@ -613,11 +583,8 @@ keiba-blog/
 │  │  │     ├─ index.md
 │  │  │     └─ hero.png
 │  │  ├─ predict/
-│  │  │  └─ {YYYY-MM-DD}/
-│  │  │     ├─ index.md                 # その日の開催・レース一覧（予想印・買い目）
-│  │  │     └─ {venueSlug}-{number}R/   # 注目レースの詳細記事（例: kyoto-11R）
-│  │  │        ├─ index.md
-│  │  │        └─ hero.png
+│  │  │  ├─ {YYYY}/{MM}/{YYYY-MM-DD}.yaml  # その日の開催・レース（詳細は article）
+│  │  │  └─ template.yaml                  # 雛形（読込対象外）
 │  │  ├─ hitokuchi/
 │  │  │  └─ {出生年度}/{clubId}/{bamei}/
 │  │  │     ├─ index.md                      # 出資馬データ + 紹介（表）
@@ -711,7 +678,7 @@ Git:
 
 ### 6.4 保守性・拡張性
 
-- 記事追加：Markdown ファイルを所定フォルダに配置し、再ビルドでプリレンダーと sitemap に反映
+- 記事追加：blog / study / analysis は Markdown、レース予想は `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を所定フォルダに配置し、再ビルドでプリレンダーと sitemap に反映
 - カテゴリ・タグ：Front Matter の追加・変更で拡張
 - SEO・OGP：記事単位の Front Matter で管理。絶対 URL は `SITE_ORIGIN` を単一ソースとする
 - `noindex` / `nofollow`：Front Matter フラグで制御。`noindex` 記事は HTML に出力し sitemap から除外
@@ -875,4 +842,10 @@ RewriteRule ^(.*)$ /$1/index.html [L]
 | 2026-11-23 | 2.16 | 出資馬・愛馬日記の配置を `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/` に変更 | βshort |
 | 2026-11-23 | 2.17 | 愛馬日記の写真は `media-master/hitokuchi/` のマスターを、ビルド時に WebP（2400×1600 以内、quality 85）へ変換する | βshort |
 | 2026-11-23 | 2.18 | `media-master/hitokuchi/` の馬フォルダを、公開側と同じ相対パスの `.gitkeep` で維持する | βshort |
+| 2026-12-06 | 2.20 | レース予想の開催日データに予想ステータス（事前 / 直前）を追加 | βshort |
+| 2026-12-06 | 2.21 | レース予想詳細の出馬表 Front Matter からタイム指数・対戦指数を削除 | βshort |
+| 2026-12-06 | 2.22 | レース予想詳細は開催日データの予想ステータス（事前 / 直前）をタイトルの上に表示する | βshort |
+| 2026-12-06 | 2.23 | レース予想詳細の出馬表は出走全馬を列挙し、印と列ソートを表示する | βshort |
+| 2026-12-06 | 2.24 | レース予想の正本を `src/articles/predict/{YYYY-MM-DD}.yaml` に変更。ビルドが直接読む | βshort |
+| 2026-12-06 | 2.25 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
 | 2026-11-23 | 2.19 | 公開用 WebP を Git 管理外にする | βshort |

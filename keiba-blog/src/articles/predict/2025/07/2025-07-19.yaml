@@ -1,0 +1,211 @@
+# yaml-language-server: $schema=../../../../../../doc/reference/keiba-predict-format/schema.json
+version: 2
+date: "2025-07-19"
+meetings:
+  - venue: 福島
+    races:
+      - number: 1
+        status: 事前
+        className: 未勝利
+        name: 3歳未勝利
+        course: 芝1200m
+        runners: 16
+        marks:
+          ◎: 1 サンプルホース
+          〇: 5 テストスター
+          ▲: 8 ダミージョッキー
+          △: 12 モックランナー
+          ★: 3 プレースホルダ
+        bets:
+          - 単勝 1
+          - 馬連 1-5
+      - number: 2
+        status: 直前
+        className: 1勝クラス
+        name: いわき特別
+        course: ダート1700m
+        runners: 15
+        marks:
+          ◎: 4 サンプルホース
+          〇: 7 テストスター
+          ▲: 2 ダミージョッキー
+        bets:
+          - 単勝 4
+          - ワイド 4-7
+  - venue: 小倉
+    races:
+      - number: 11
+        status: 直前
+        className: G3
+        name: 中京記念
+        course: 芝1600m
+        runners: 18
+        marks:
+          ◎: 6 サンプルホース
+          〇: 10 テストスター
+          ▲: 1 ダミージョッキー
+          △: 14 モックランナー
+          ★: 9 プレースホルダ
+        bets:
+          - 単勝 6
+          - 3連複 6-10-1
+        horses:
+          - number: 1
+            name: ダミージョッキー
+            speed: 70
+            stamina: 64
+            power: 72
+            guts: 68
+            intelligence: 61
+            rating: 98
+          - number: 2
+            name: ダミーフラワー
+            speed: 62
+            stamina: 71
+            power: 65
+            guts: 70
+            intelligence: 66
+            rating: 96
+          - number: 3
+            name: モックダンサー
+            speed: 74
+            stamina: 60
+            power: 69
+            guts: 63
+            intelligence: 72
+            rating: 100
+          - number: 4
+            name: サンプルキング
+            speed: 78
+            stamina: 75
+            power: 71
+            guts: 69
+            intelligence: 67
+            rating: 105
+          - number: 5
+            name: テストクイーン
+            speed: 69
+            stamina: 73
+            power: 66
+            guts: 72
+            intelligence: 74
+            rating: 103
+          - number: 6
+            name: サンプルホース
+            speed: 80
+            stamina: 72
+            power: 70
+            guts: 75
+            intelligence: 78
+            rating: 112
+          - number: 7
+            name: プレースライト
+            speed: 65
+            stamina: 68
+            power: 74
+            guts: 61
+            intelligence: 70
+            rating: 97
+          - number: 8
+            name: ダミーシルバー
+            speed: 71
+            stamina: 66
+            power: 63
+            guts: 77
+            intelligence: 64
+            rating: 99
+          - number: 9
+            name: プレースホルダ
+            speed: 66
+            stamina: 70
+            power: 63
+            guts: 74
+            intelligence: 69
+            rating: 95
+          - number: 10
+            name: テストスター
+            speed: 84
+            stamina: 68
+            power: 66
+            guts: 71
+            intelligence: 73
+            rating: 108
+          - number: 11
+            name: モックエース
+            speed: 76
+            stamina: 64
+            power: 78
+            guts: 65
+            intelligence: 68
+            rating: 104
+          - number: 12
+            name: サンプルブリーズ
+            speed: 68
+            stamina: 79
+            power: 67
+            guts: 70
+            intelligence: 71
+            rating: 102
+          - number: 13
+            name: テストウィンド
+            speed: 73
+            stamina: 62
+            power: 70
+            guts: 68
+            intelligence: 76
+            rating: 101
+          - number: 14
+            name: モックランナー
+            speed: 73
+            stamina: 77
+            power: 69
+            guts: 64
+            intelligence: 70
+            rating: 101
+          - number: 15
+            name: ダミーゴールド
+            speed: 61
+            stamina: 74
+            power: 72
+            guts: 66
+            intelligence: 63
+            rating: 94
+          - number: 16
+            name: モックシャドウ
+            speed: 77
+            stamina: 67
+            power: 65
+            guts: 73
+            intelligence: 69
+            rating: 106
+          - number: 17
+            name: サンプルサンダー
+            speed: 72
+            stamina: 71
+            power: 76
+            guts: 62
+            intelligence: 65
+            rating: 100
+          - number: 18
+            name: テストレイン
+            speed: 64
+            stamina: 80
+            power: 68
+            guts: 71
+            intelligence: 72
+            rating: 98
+        article:
+          title: 中京記念 予想
+          description: 2025年7月19日 小倉 R11 中京記念のレース予想
+          tags:
+            - 予想
+            - 小倉
+            - G3
+          featured:
+            - number: 6
+              name: サンプルホース
+              note: 前走好内容。今回の枠順も好材料。
+            - number: 10
+              name: テストスター
+              note: 上がりが速く、直線勝負なら上位争い。
+          body: ペースは平均想定。先行力のある内枠を軸に見る。
