@@ -2,6 +2,7 @@ import { marked } from "marked";
 import {
   PREDICT_YAML_DAYS,
   type PredictMark,
+  type PredictYamlRace,
 } from "../data/predictYaml";
 import { parseFrontMatter } from "./frontMatter";
 import {
@@ -22,12 +23,12 @@ export interface PredictFeaturedHorse {
 export interface PredictEntry {
   number: number;
   name: string;
-  speed: number;
-  stamina: number;
-  power: number;
-  guts: number;
-  intelligence: number;
-  rating: number;
+  speed?: number;
+  stamina?: number;
+  power?: number;
+  guts?: number;
+  intelligence?: number;
+  rating?: number;
 }
 
 export interface ArticleFrontMatter {
@@ -43,9 +44,9 @@ export interface ArticleFrontMatter {
   raceName?: string;
   /** レース分析記事向け: レース情報（開催日・場・距離など） */
   raceInfo?: string;
-  /** レース予想（注目レース）向け: 競馬場。開催日データとの紐付けに使用 */
+  /** レース予想詳細: 競馬場。開催日データとの紐付けに使用 */
   venue?: string;
-  /** レース予想（注目レース）向け: レース番号 */
+  /** レース予想詳細: レース番号 */
   raceNumber?: number;
   /** レース予想詳細: 予想印 */
   marks?: Partial<Record<PredictArticleMark, string>>;
@@ -136,64 +137,104 @@ function normalizeFrontMatter(
   };
 }
 
+function japaneseDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-");
+  return `${Number(year)}年${Number(month)}月${Number(day)}日`;
+}
+
+function parseMarkHorse(
+  value: string | undefined,
+): { number: number; name: string } | undefined {
+  if (!value) return undefined;
+  const match = value.trim().match(/^(\d+)\s+(.+)$/);
+  if (!match) return undefined;
+  return { number: Number(match[1]), name: match[2].trim() };
+}
+
+function defaultPredictTags(venue: string, className: string): string[] {
+  const tags = ["予想", venue];
+  if (className && className !== venue) tags.push(className);
+  return tags;
+}
+
+function featuredFromRace(race: PredictYamlRace): PredictFeaturedHorse[] | undefined {
+  if (race.article?.featured && race.article.featured.length > 0) {
+    return race.article.featured.map((horse) => ({
+      number: horse.number,
+      name: horse.name,
+      note: horse.note,
+    }));
+  }
+
+  const horses: PredictFeaturedHorse[] = [];
+  for (const mark of ["◎", "〇"] as const) {
+    const parsed = parseMarkHorse(race.marks[mark]);
+    if (!parsed) continue;
+    const horse = race.horses.find((item) => item.number === parsed.number);
+    const parts: string[] = [];
+    if (horse?.finishRank !== undefined) {
+      parts.push(`着順予想 ${horse.finishRank} 位`);
+    }
+    if (horse?.placeProb !== undefined) {
+      const pct = (horse.placeProb * 100).toFixed(1).replace(/\.0$/, "");
+      parts.push(`3着以内確率 ${pct}%`);
+    }
+    horses.push({
+      number: parsed.number,
+      name: parsed.name,
+      note: parts.length > 0 ? `${parts.join("。")}。` : "",
+    });
+  }
+  return horses.length > 0 ? horses : undefined;
+}
+
+function entriesFromRace(race: PredictYamlRace): PredictEntry[] | undefined {
+  if (race.horses.length === 0) return undefined;
+  return race.horses.map((horse) => ({
+    number: horse.number,
+    name: horse.name,
+    speed: horse.speed,
+    stamina: horse.stamina,
+    power: horse.power,
+    guts: horse.guts,
+    intelligence: horse.intelligence,
+    rating: horse.rating,
+  }));
+}
+
 function articlesFromPredictYaml(): Article[] {
   return PREDICT_YAML_DAYS.flatMap((day) =>
     day.meetings.flatMap((meeting) =>
       meeting.races.flatMap((race) => {
-        if (!race.article) return [];
         const segment = raceSegment(meeting.venue, race.number);
         if (!segment) return [];
         const marks = Object.keys(race.marks).length > 0 ? race.marks : undefined;
         const bets = race.bets.length > 0 ? race.bets : undefined;
-        const featured = race.article.featured?.map((horse) => ({
-          number: horse.number,
-          name: horse.name,
-          note: horse.note,
-        }));
-        const entries = race.horses.flatMap((horse) => {
-          if (
-            horse.speed === undefined ||
-            horse.stamina === undefined ||
-            horse.power === undefined ||
-            horse.guts === undefined ||
-            horse.intelligence === undefined ||
-            horse.rating === undefined
-          ) {
-            return [];
-          }
-          return [
-            {
-              number: horse.number,
-              name: horse.name,
-              speed: horse.speed,
-              stamina: horse.stamina,
-              power: horse.power,
-              guts: horse.guts,
-              intelligence: horse.intelligence,
-              rating: horse.rating,
-            },
-          ];
-        });
+        const featured = featuredFromRace(race);
+        const entries = entriesFromRace(race);
+        const body = race.article?.body?.trim() ?? "";
         return [
           {
             slug: segment,
             category: "predict" as const,
             predictDate: day.isoDate,
-            contentHtml: marked.parse(race.article.body, {
-              async: false,
-            }) as string,
+            contentHtml: body
+              ? (marked.parse(body, { async: false }) as string)
+              : "",
             frontMatter: {
-              title: race.article.title,
+              title: race.article?.title ?? `${race.name} 予想`,
               date: day.isoDate,
-              description: race.article.description,
+              description:
+                race.article?.description ??
+                `${japaneseDate(day.isoDate)} ${meeting.venue} R${race.number} ${race.name}のレース予想`,
               category: "predict" as const,
-              tags: race.article.tags,
+              tags: race.article?.tags ?? defaultPredictTags(meeting.venue, race.className),
               venue: meeting.venue,
               raceNumber: race.number,
               marks,
               bets,
-              featured: featured && featured.length > 0 ? featured : undefined,
-              entries: entries.length > 0 ? entries : undefined,
+              featured,
+              entries,
             },
           },
         ];

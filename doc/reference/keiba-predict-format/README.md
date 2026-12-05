@@ -25,7 +25,9 @@
 | 形式 | **YAML**（拡張子 `.yaml`。`.yml` は使わない） |
 | 単位 | **1 開催日 = 1 ファイル**。その日の全場・全レースを 1 本に入れる |
 | ファイル名 | `{YYYY-MM-DD}.yaml`（中身の `date` と一致。例: `2025-07-19.yaml`） |
-| 置き場 | `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`（例: `2025/07/2025-07-19.yaml`）。`{YYYY}` と `{MM}` は `date` と一致。月は 2 桁。先頭コメントの `$schema` は `{YYYY}/{MM}/` から `../../../../../../doc/reference/keiba-predict-format/schema.json` |
+| 置き場 | `incoming/predict/{YYYY-MM-DD}.yaml`（フラット。年・月フォルダは作らない） |
+| 正本 | 取り込み後 `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`。`{YYYY}` と `{MM}` は `date` と一致。月は 2 桁 |
+| `$schema` | inbox では `../../doc/reference/keiba-predict-format/schema.json`（任意）。取り込みが正本側の `../../../../../../doc/reference/keiba-predict-format/schema.json` に書き換える |
 | 文字コード | UTF-8（BOM なし） |
 | ルートの `version` | 整数 `2`（これ以外は受け付けない） |
 | 時刻 | `generatedAt` は JST（`+09:00`） |
@@ -37,12 +39,12 @@
 - `venueSlug` / `articleSlug`（URL 用スラッグはブログ側で決める）
 - 本スキーマに無いキー
 
-ブログは YAML をビルド時に直接読む。Markdown への変換はしない。`template.yaml` は日付名ではないので読み込まない。
+ブログは inbox の YAML をビルド前に正本へコピーしてから読む。移動はしない。Markdown への変換はしない。`template.yaml` は日付名ではないので読み込まない。手順は [レース予想 YAML の取り込み](../../manual/predict-yaml.md)。
 
 | ブログ成果物 | いつ作るか |
 | ------------ | ---------- |
 | 開催日ページ | YAML があれば必ず |
-| レース詳細ページ | そのレースに `article` があるときだけ |
+| レース詳細ページ | 各レース。URL は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` |
 
 ## 2. 出力の骨格
 
@@ -62,7 +64,7 @@ meetings:
         horses: []             # 出走全頭
         marks: {}              # 印。horses から算出
         bets: []               # 買い目。無ければ []
-        article: {}            # 任意。注目レースだけ付ける
+        article: {}            # 任意。本文・注目馬コメントを足すときだけ
 ```
 
 `meetings` は 1 件以上。場が複数なら配列に並べる。
@@ -92,19 +94,19 @@ meetings:
 
 同一ファイル内でもレースごとに違ってよい。
 
-## 4. 注目レースだけ足すフィールド（`article`）
+## 4. 任意で足すフィールド（`article`）
 
-詳細記事を公開するレースにだけ `article` を付ける。付けたレースは、`horses` の全頭に馬パラメータとレーティングが必須になる。
+詳細ページは **全レース** で作る。タイトル・説明・タグ・注目馬は、レース情報（`name` / `venue` / `className` / `marks`）からブログが決める。
+
+本文や注目馬コメントを足したいレースだけ `article` を付ける。付けた場合の `title` と `body` は必須。馬パラメータは任意（あると出馬表に出す）。
 
 | フィールド | 型 | 必須 | 内容 |
 | ---------- | -- | ---- | ---- |
-| `article.title` | 文字列 | 必須 | `{レース名} 予想` |
+| `article.title` | 文字列 | 付けるなら必須 | `{レース名} 予想`。省略時はブログが同じ形で生成 |
 | `article.description` | 文字列 | 推奨 | `{YYYY年M月D日} {競馬場} R{n} {レース名}のレース予想` |
 | `article.tags` | 文字列配列 | 推奨 | 先頭 `"予想"`、競馬場名、重賞なら `G3` など |
-| `article.featured` | 配列 | 推奨 | 注目馬（◎ と 〇 を推奨）。§11 |
-| `article.body` | 文字列 | 必須 | 本文 Markdown（展開・根拠） |
-
-`article` を付けないレースは開催日ページだけで公開され、「詳細記事なし」になる。
+| `article.featured` | 配列 | 推奨 | 注目馬（◎ と 〇 を推奨）。無ければブログが印から出す。§11 |
+| `article.body` | 文字列 | 付けるなら必須 | 本文 Markdown（展開・根拠）。無ければ本文なし |
 
 ## 5. 競馬場名（`venue`）
 
@@ -158,17 +160,17 @@ meetings:
 | `name` | 文字列 | 必須 | 馬名 |
 | `finishRank` | 整数 | 必須 | 着順予想。1 が 1 着予想。レース内で一意。値は `1 .. runners` |
 | `placeProb` | 数値 | 必須 | 3 着以内確率。`0` 以上 `1` 以下 |
-| `speed` | 数値 | `article` があるとき必須 | スピード |
-| `stamina` | 数値 | 同上 | スタミナ |
-| `power` | 数値 | 同上 | パワー |
-| `guts` | 数値 | 同上 | 根性 |
-| `intelligence` | 数値 | 同上 | 賢さ |
-| `rating` | 数値 | 同上 | レーティング |
+| `speed` | 数値 | 任意 | スピード |
+| `stamina` | 数値 | 任意 | スタミナ |
+| `power` | 数値 | 任意 | パワー |
+| `guts` | 数値 | 任意 | 根性 |
+| `intelligence` | 数値 | 任意 | 賢さ |
+| `rating` | 数値 | 任意 | レーティング |
 
 - `horses.length === runners`
 - `finishRank` が同点にならないよう、同点時は馬番昇順で `1 .. N` を振る
 - パラメータは整数推奨。目安は `0`〜`100`、レーティングは `50`〜`150`
-- `article` が無いレースではパラメータとレーティングを省略してよい
+- 省略した馬は出馬表のパラメータ列が空欄になる
 
 ## 9. 印（`marks`）の出し方
 
@@ -225,7 +227,7 @@ meetings:
 
 ## 11. 注目馬（`article.featured`）
 
-`article` を付けるレースで出す。馬は `horses` に存在すること。推奨は ◎ と 〇。
+`article` を付けるレースで出す。無いときはブログが ◎ と 〇 から出す。馬は `horses` に存在すること。推奨は ◎ と 〇。
 
 | フィールド | 型 | 必須 | 内容 |
 | ---------- | -- | ---- | ---- |
@@ -245,22 +247,31 @@ meetings:
 8. `marks` の値が `"{馬番} {馬名}"` で、その馬が `horses` にいる
 9. `status` が `事前` または `直前`
 10. `course` が `{芝|ダート|障害}{距離}m`
-11. `article` があるレースは全頭に馬パラメータとレーティングがある
+11. `article` を付けるなら `title` と `body` がある
 12. `article.featured[].number` が `horses` に存在する
 13. 未定義キーを出していない
 
 ## 13. ブログの読み方
 
-`src/data/predictYaml.ts` が `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読む。年・月フォルダとファイル名、`date` が一致するものだけ対象。`template.yaml` は直下に置き、読み込まない。
+予想プロジェクトは `incoming/predict/{YYYY-MM-DD}.yaml` に置く。`npm run ingest-predict`（`dev` / `build` / `storybook` の前処理）が次を行う。
+
+1. ファイル名・`version: 2`・`date`・`meetings` を検証する
+2. `src/articles/predict/{YYYY}/{MM}/` へコピーする（同日は上書き）
+3. `$schema` を正本からの相対パスに書き換える
+4. 成功したファイルだけ inbox から削除する
+
+inbox が空なら何もしない。失敗したファイルは残し、取り込みは失敗する。inbox の YAML は Git に入れない。正本をコミットする。
+
+`src/data/predictYaml.ts` が正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読む。年・月フォルダとファイル名、`date` が一致するものだけ対象。`template.yaml` は直下に置き、読み込まない。
 
 | YAML | 画面 |
 | ---- | ---- |
 | `date` / `meetings[].venue` / 各レースの `number` / `status` / `className` / `name` / `course` / `runners` / `marks` / `bets` | 開催日ページ |
-| `article` があるレース | 詳細ページ。URL は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` |
-| `horses[]` の馬番・馬名・パラメータ・レーティング | 詳細の出馬表 |
-| `article.body` | 詳細の本文（Markdown → HTML） |
+| 各レース | 詳細ページ。URL は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` |
+| `horses[]` の馬番・馬名・パラメータ・レーティング | 詳細の出馬表。パラメータが無い列は空欄 |
+| `article.body` | 詳細の本文（Markdown → HTML）。無ければ本文なし |
 
-`article` が無いレースは「詳細記事なし」。生成例は [sample.yaml](./sample.yaml) の小倉 11R。
+タイトル等の上書きと本文の例は [sample.yaml](./sample.yaml) の小倉 11R。
 
 関連: [アーキテクチャ設計書 §4.2](../../03_design/architecture_design.md#42-front-matter定義)
 
@@ -271,3 +282,5 @@ meetings:
 | 2026-12-06 | 2.0 | 予想プロジェクトの出力を開催日 YAML（version 2）1 本に定義。詳細記事は `article` で載せる |
 | 2026-12-06 | 2.1 | 置き場を `src/articles/predict/{YYYY-MM-DD}.yaml` とし、ビルドが直接読む |
 | 2026-12-06 | 2.2 | 置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 |
+| 2026-12-06 | 2.3 | 予想プロジェクトの置き場を `incoming/predict/` にし、ビルド前に正本へコピーする |
+| 2026-12-06 | 2.4 | 詳細ページは全レースで生成。`article` と馬パラメータは任意 |

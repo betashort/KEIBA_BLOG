@@ -6,3 +6,4 @@
 | ---- | ---- |
 | [デプロイ（Xserver）](./deploy.md) | 本番ビルドと `dist/` の転送。ローカルワンコマンド |
 | [愛馬日記の写真書き出し](./hitokuchi-photos.md) | マスターの配置と、ビルド時の WebP 変換 |
+| [レース予想 YAML の取り込み](./predict-yaml.md) | 予想プロジェクトの inbox から正本へコピー |

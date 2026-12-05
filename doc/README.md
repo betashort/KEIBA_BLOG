@@ -7,10 +7,11 @@
 * [マニュアル一覧](manual/README.md)
 * [デプロイ（Xserver）](manual/deploy.md)
 * [愛馬日記の写真書き出し](manual/hitokuchi-photos.md)
+* [レース予想 YAML の取り込み](manual/predict-yaml.md)
 
 ## 競馬予想フォーマット
 
-予想プロジェクトがブログへ渡す YAML の公開契約。1 開催日 = `{YYYY-MM-DD}.yaml` 1 本を `keiba-blog/src/articles/predict/{YYYY}/{MM}/` に置く。ビルドが直接読む。Markdown は出さない。
+予想プロジェクトがブログへ渡す YAML の公開契約。1 開催日 = `{YYYY-MM-DD}.yaml` 1 本を `incoming/predict/` に置く。ビルド前の取り込みが `keiba-blog/src/articles/predict/{YYYY}/{MM}/` へコピーする。Markdown は出さない。
 
 * [競馬予想フォーマット定義書](reference/keiba-predict-format/README.md)
 * [テンプレート](reference/keiba-predict-format/template.yaml)

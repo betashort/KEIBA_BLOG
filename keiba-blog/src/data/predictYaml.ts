@@ -1,4 +1,4 @@
-/** レース予想の正本。`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読む */
+/** レース予想の正本。`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読む。受け渡しは `incoming/predict/` */
 
 import yaml from "js-yaml";
 import { compactDate, predictRacePath, raceSegment } from "../utils/predictUrl";

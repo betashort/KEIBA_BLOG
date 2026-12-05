@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=./schema.json
 # 予想プロジェクトの出力テンプレート（schema version 2）
-# 出力: {YYYY}/{MM}/{YYYY-MM-DD}.yaml（date と一致）。Markdown は出さない。
+# 出力: incoming/predict/{YYYY-MM-DD}.yaml（date と一致）。年・月フォルダは作らない。Markdown は出さない。
 # 仕様: ./README.md
 #
 # horses は出走全頭。馬番昇順。
 # finishRank: 着順予想（1 が 1 着予想）。レース内で一意、1..runners
 # placeProb: 3 着以内確率（0 以上 1 以下）
-# 馬パラメータ / rating は article があるレースでは全頭必須
+# 馬パラメータ / rating は任意。あると出馬表に出す
 # marks は README の印ルールで horses から算出する。キーは必ず引用符。
 # 〇 は U+3007。venueSlug / articleSlug は出力しない。
 

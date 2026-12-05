@@ -1,12 +1,13 @@
 # yaml-language-server: $schema=../../../../doc/reference/keiba-predict-format/schema.json
 # コピーして {YYYY}/{MM}/{YYYY-MM-DD}.yaml として使う。このファイルは読み込まない。
+# 予想プロジェクトは incoming/predict/ に置き、取り込みが年・月フォルダへコピーする。
 # コピー後の $schema は ../../../../../../doc/reference/keiba-predict-format/schema.json
 # 仕様: doc/reference/keiba-predict-format/README.md
 #
 # horses は出走全頭。馬番昇順。
 # finishRank: 着順予想（1 が 1 着予想）。レース内で一意、1..runners
 # placeProb: 3 着以内確率（0 以上 1 以下）
-# 馬パラメータ / rating は article があるレースでは全頭必須
+# 馬パラメータ / rating は任意。あると出馬表に出す
 # marks は印ルールで horses から算出する。キーは必ず引用符。
 # 〇 は U+3007。venueSlug は出力しない。
 

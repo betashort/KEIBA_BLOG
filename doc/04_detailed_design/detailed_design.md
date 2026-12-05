@@ -95,6 +95,7 @@ main.tsx
 KEIBA_BLOG/
 ├─ docker/                  # Node 開発用 Dockerfile
 ├─ docker-compose.yml
+├─ incoming/predict/        # 予想プロジェクトの受け渡し（YAML は Git 対象外）
 ├─ doc/
 │  ├─ 01_requirement/
 │  ├─ 02_specification/
@@ -113,12 +114,14 @@ keiba-blog/
 ├─ public/
 │  ├─ images/hitokuchi/     # ビルドが書く公開用 WebP（仕様はアーキテクチャ設計書 §4.4）
 │  └─ robots.txt
+├─ scripts/
+│  └─ ingest-predict.ts     # incoming/predict → {YYYY}/{MM}（コピー）
 ├─ src/
 │  ├─ articles/             # 記事 Markdown（カテゴリ別）
 │  │  ├─ blog/{slug}/index.md
 │  │  ├─ study/{slug}/index.md
 │  │  ├─ analysis/{slug}/index.md
-│  │  ├─ predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml  # 開催日＋任意の詳細（article）
+│  │  ├─ predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml  # 正本。inbox からコピー
 │  │  ├─ hitokuchi/{birthYear}/{clubId}/{bamei}/index.md  # 出資馬データ + 紹介（表）
 │  │  ├─ hitokuchi/{birthYear}/{clubId}/{bamei}/{YYYY-MM-DD}-{slug}.md  # 日記（埋め込み）
 │  │  ├─ hitokuchi/template/  # 雛形（読込対象外）
@@ -148,10 +151,10 @@ keiba-blog/
 
 | 項目 | 規則 |
 | ---- | ---- |
-| パス | `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` |
-| 読込 | `src/data/predictYaml.ts`（`template.yaml` 除外。年・月フォルダは `date` と一致） |
+| パス | 正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`。受け渡しはリポジトリルート `incoming/predict/{YYYY-MM-DD}.yaml` |
+| 読込 | `scripts/ingest-predict.ts` がビルド前にコピー。`src/data/predictYaml.ts` が正本を読む（`template.yaml` 除外。年・月フォルダは `date` と一致） |
 | 開催日 URL | `/race-predict/{YYYYMMDD}` |
-| 詳細 URL | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`（`article` があるレースだけ） |
+| 詳細 URL | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`（各レース） |
 
 愛馬日記は4カテゴリとは別系統とする。
 
@@ -218,7 +221,7 @@ BlogList  → ArticleList(category="blog")
 BlogPost  → ArticlePost(category="blog")
 StudyList → ArticleList(category="study")
 AnalysisList → ArticleList(category="analysis")
-PredictList は開催日カードの独自実装。PredictDay はその日の予想印。PredictPost は YAML の `article` 付きレースを日付と `{venueSlug}-{number}R` で引く。
+PredictList は開催日カードの独自実装。PredictDay はその日の予想印。PredictPost は YAML の各レースを日付と `{venueSlug}-{number}R` で引く。
 ```
 
 <div style="page-break-after: always;"></div>
@@ -541,6 +544,7 @@ sequenceDiagram
 docker compose up -d
 docker compose exec node sh -c "cd keiba-blog && npm install"
 docker compose exec node sh -c "cd keiba-blog && npm run dev"
+docker compose exec node sh -c "cd keiba-blog && npm run ingest-predict"
 docker compose exec node sh -c "cd keiba-blog && npm run build"
 ```
 
@@ -615,3 +619,5 @@ docker compose exec node sh -c "cd keiba-blog && npm run build"
 | 2026-11-23 | 1.12 | `media-master/hitokuchi/` の馬フォルダを `.gitkeep` で維持する | βshort |
 | 2026-12-06 | 1.13 | レース予想の正本を `{YYYY-MM-DD}.yaml` に変更。ビルドが直接読む | βshort |
 | 2026-12-06 | 1.14 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
+| 2026-12-06 | 1.15 | 予想 YAML は `incoming/predict/` からビルド前に正本へコピーする | βshort |
+| 2026-12-06 | 1.16 | レース予想詳細は全レースで生成する | βshort |

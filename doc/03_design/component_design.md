@@ -68,7 +68,7 @@
 #### 2.2.1 記事表示
 
 - 概要：MarkdownをHTMLへ変換し表示する
-- 入力：blog / study / analysis は Markdown（`src/articles/{category}/{article_name}/index.md`）。predict の詳細は `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` の `article` 付きレース
+- 入力：blog / study / analysis は Markdown（`src/articles/{category}/{article_name}/index.md`）。predict の詳細は `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` の各レース（`article` は本文の任意上書き）
 - 出力：記事詳細画面
 - 処理内容：
   1. `import.meta.glob` でビルド時に Markdown と predict YAML を収集
@@ -102,7 +102,7 @@
   - **predict の開催日ページ**（`PredictDay`）
     1. URL の `YYYYMMDD` に対応する開催データを読む
     2. 競馬場タブで場を切り替え、レース行にステータス（事前 / 直前）・番号・クラス・レース名・コース・頭数・予想印・買い目を表示する。ステータスはレース名の上に出す
-    3. 同じ YAML で `article` があるレースだけ、`/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` へリンクする
+    3. 各レースから `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` へリンクする
     4. 該当日が無いときは `NotFound` を表示する
 
 #### 2.2.3 カテゴリ・タグ管理
@@ -309,7 +309,7 @@ App
 | frontMatter（utils） | YAML Front Matter 解析（`js-yaml`） | 記事表示、記事一覧表示 |
 | site（utils） | サイト名・説明・カテゴリ設定・絶対URL | OGP表示、全画面 |
 | routes（utils） | 公開ルート一覧（プリレンダー・sitemap 用） | ビルド、SEO |
-| predictYaml（data） | レース予想 YAML（`articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）の読込 | レース予想一覧、開催日、詳細 |
+| predictYaml（data） | レース予想 YAML 正本（`articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）の読込。受け渡しは `incoming/predict/` | レース予想一覧、開催日、詳細 |
 | predictMeetings（data） | YAML から開催日カード用データを組み立てる | レース予想一覧、レース予想ページ |
 | hitokuchiHorses（data） | クラブ定義と出資馬記事の読込 | 一口馬主ポートフォリオ、愛馬日記 |
 | bakenPortfolio（data） | 月次 article の読込・集計 | 馬券ポートフォリオ、月次馬券成績 |
@@ -372,4 +372,6 @@ App
 | 2026-12-06 | 2.24 | 出馬表（`PredictEntryTable`）を出走全馬表示・印・列ソートに更新 | βshort |
 | 2026-12-06 | 2.25 | レース予想の入力を `{YYYY-MM-DD}.yaml` に変更。ビルドが直接読む | βshort |
 | 2026-12-06 | 2.26 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
+| 2026-12-06 | 2.27 | 予想 YAML の受け渡しを `incoming/predict/` にし、ビルド前に正本へコピーする | βshort |
+| 2026-12-06 | 2.28 | レース予想詳細は全レースで生成。`article` は本文の任意上書き | βshort |
 | 2026-11-23 | 2.21 | 愛馬日記の末尾の目次へをやめ、画面外では下中央に追尾する目次を出す | βshort |

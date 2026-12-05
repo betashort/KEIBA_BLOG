@@ -115,29 +115,6 @@
         "article": {
           "$ref": "#/definitions/article"
         }
-      },
-      "if": {
-        "required": ["article"]
-      },
-      "then": {
-        "properties": {
-          "horses": {
-            "items": {
-              "required": [
-                "number",
-                "name",
-                "finishRank",
-                "placeProb",
-                "speed",
-                "stamina",
-                "power",
-                "guts",
-                "intelligence",
-                "rating"
-              ]
-            }
-          }
-        }
       }
     },
     "horse": {

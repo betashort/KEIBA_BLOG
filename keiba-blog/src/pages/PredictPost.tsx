@@ -163,10 +163,12 @@ export default function PredictPost() {
           entries={frontMatter.entries}
           marks={frontMatter.marks}
         />
-        <div
-          className="article-body prose prose-gray max-w-none"
-          dangerouslySetInnerHTML={{ __html: contentHtml }}
-        />
+        {contentHtml.trim() ? (
+          <div
+            className="article-body prose prose-gray max-w-none"
+            dangerouslySetInnerHTML={{ __html: contentHtml }}
+          />
+        ) : null}
       </article>
     </>
   );

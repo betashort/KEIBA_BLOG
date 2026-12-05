@@ -2,3 +2,5 @@
 .env.deploy
 *.key
 doc-view/
+incoming/predict/*.yaml
+incoming/predict/*.yml

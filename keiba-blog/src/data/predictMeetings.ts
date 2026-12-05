@@ -62,9 +62,7 @@ function loadMeetings(): PredictMeeting[] {
         runners: race.runners,
         marks: race.marks,
         bets: race.bets,
-        detailPath: race.article
-          ? predictDetailPath(day.isoDate, meeting.venue, race.number)
-          : undefined,
+        detailPath: predictDetailPath(day.isoDate, meeting.venue, race.number),
       })),
     }));
   }).sort((a, b) => b.compactDate.localeCompare(a.compactDate));

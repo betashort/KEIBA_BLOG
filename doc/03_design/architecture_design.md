@@ -165,6 +165,7 @@ end note
 ### 2.3 処理概要
 
 - Markdownで記事を作成
+- レース予想 YAML は、ビルド前に `incoming/predict/` から `src/articles/predict/{YYYY}/{MM}/` へコピーする。移動はしない。inbox が空なら何もしない
 - 愛馬日記の写真は、ビルド前にマスター（`media-master/`）から公開用 WebP（`public/images/hitokuchi/`）へ変換する。表示コンポーネントは変換しない
 - ビルド時に Markdown を HTML へ変換し、記事データとしてバンドルする
 - 続けて公開 URL ごとに HTML をプリレンダーし、`sitemap.xml` を生成する
@@ -257,10 +258,12 @@ end note
 **パイプライン**
 
 ```txt
-tsc -b
-  → vite build          # dist/ に CSR バンドルとシェル index.html
-  → prerender           # 公開 URL ごとに HTML を dist 配下へ書き出し
-  → sitemap 生成        # dist/sitemap.xml
+ingest-predict      # incoming/predict → articles/predict/{YYYY}/{MM}（空なら何もしない）
+  → images          # 愛馬日記マスター → WebP
+  → tsc -b
+  → vite build      # dist/ に CSR バンドルとシェル index.html
+  → prerender       # 公開 URL ごとに HTML を dist 配下へ書き出し
+  → sitemap 生成    # dist/sitemap.xml
 ```
 
 `npm run build` はこの一連を単一コマンドとして実行する。プリレンダーまたは sitemap 生成に失敗した場合はビルド失敗とする。
@@ -270,7 +273,7 @@ tsc -b
 | 種別 | 対象 | 生成元 |
 | ---- | ---- | ------ |
 | 固定ページ | `/`, `/blog`, `/study`, `/analysis`, `/race-predict`, `/profile`, `/profile/hitokuchi-portfolio`, `/profile/baken-portfolio` | ルート定義 |
-| 記事詳細 | `/blog/{article_name}` 等（blog / study / analysis）。レース予想詳細は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `src/articles/{blog,study,analysis}/**/index.md` と `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` の `article` 付きレース（`template.yaml` 除外） |
+| 記事詳細 | `/blog/{article_name}` 等（blog / study / analysis）。レース予想詳細は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `src/articles/{blog,study,analysis}/**/index.md` と `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` の各レース（`template.yaml` 除外） |
 | レース予想の開催日 | `/race-predict/{YYYYMMDD}` | `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`（`template.yaml` 除外） |
 | 愛馬日記 | `/profile/hitokuchi-portfolio/{bamei}` | `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md` と `{YYYY-MM-DD}-{slug}.md`（`template` 除外）。日記は個別 URL にしない |
 | 月次馬券成績 | `/profile/baken-portfolio/{YYYY-MM}` | `src/articles/baken/{YYYY-MM}/index.md`（`template` 除外） |
@@ -385,7 +388,7 @@ stop
 - 記事データは Markdown ファイルで管理
 - 一口馬主の出資馬データは Markdown（`src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md`）で管理する。`{出生年度}` は `birthDate` の年、`{clubId}` は所属クラブ ID。愛馬日記の各投稿は同フォルダの `{YYYY-MM-DD}-{slug}.md`。所属クラブ定義のみ `src/data/hitokuchiHorses.ts` に置く。表示は愛馬日記1ページに埋め込む
 - 馬券成績は月次 Markdown（`src/articles/baken/{YYYY-MM}/index.md`）で管理する。ポートフォリオ画面はこれを集計する
-- レース予想は YAML（`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）で日ごとに管理する。公開 URL は `/race-predict/{YYYYMMDD}`。注目レースの詳細は同じ YAML の `article`。型と読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`。フォーマットは [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)
+- レース予想は YAML で日ごとに管理する。予想プロジェクトは `incoming/predict/{YYYY-MM-DD}.yaml` に置く。ビルド前の取り込みが正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へコピーする（移動しない。同日は上書き。成功分だけ inbox から削除）。公開 URL は `/race-predict/{YYYYMMDD}`。各レースの詳細は同じ YAML から作る。`article` は本文の上書き。型と読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`。フォーマットは [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。手順は [レース予想 YAML の取り込み](../manual/predict-yaml.md)
 - 記事画像は `public/images/` に置く。愛馬日記の写真はマスターを `media-master/hitokuchi/` に置き、ビルドが公開用 WebP を `public/images/hitokuchi/` に書く（§4.4）
 - ビルド時にファイルを読み込み、ランタイムでは静的データとして扱う
 - 公開ドメインは `SITE_ORIGIN`（`src/utils/site.ts`）に定数として持ち、OGP・sitemap・robots.txt の絶対 URL に使う。`window.location.origin` には依存しない
@@ -501,7 +504,7 @@ noindex: false                  # 任意
 
 本文は当月の振り返り（Markdown）。`baken/template/` は読み込み対象外。
 
-レース予想の正本は YAML（`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）である。開催日ページ（`/race-predict/{YYYYMMDD}`）と、`article` があるレースの詳細（`/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`）を同じファイルから作る。Markdown は置かない。`template.yaml` は `predict/` 直下に置き、読み込み対象外。年・月フォルダは `date` と一致させる（月は 2 桁）。フィールド定義は [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。
+レース予想の正本は YAML（`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）である。開催日ページ（`/race-predict/{YYYYMMDD}`）と、各レースの詳細（`/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`）を同じファイルから作る。`article` は本文・注目馬コメントの任意上書き。Markdown は置かない。`template.yaml` は `predict/` 直下に置き、読み込み対象外。年・月フォルダは `date` と一致させる（月は 2 桁）。予想プロジェクトは `incoming/predict/` にフラットに置き、取り込みが年・月フォルダへコピーする。フィールド定義は [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。
 
 #### レース予想の URL
 
@@ -544,13 +547,15 @@ meetings:
         marks:                  # 必須。◎ 〇 ▲ △ ★（候補不足は省略可）
           "◎": "1 サンプルホース"
         bets: ["単勝 1"]        # 必須。無ければ []
-        article:                # 任意。あると詳細ページを生成
+        article:                # 任意。本文・注目馬コメントの上書き
           title: "中京記念 予想"
           body: |
             展開コメント。
 ```
 
 ### 4.3 フォルダ構成
+
+リポジトリルートの `incoming/predict/` は予想プロジェクトの受け渡し。YAML は Git 対象外。ビルド前の取り込みが正本へコピーする。
 
 ```txt
 keiba-blog/
@@ -565,6 +570,7 @@ keiba-blog/
 │  ├─ robots.txt
 │  └─ ...
 ├─ scripts/
+│  ├─ ingest-predict.ts      # incoming/predict → {YYYY}/{MM}（コピー。空なら何もしない）
 │  ├─ optimize-hitokuchi.ts  # 愛馬日記マスター → WebP（§4.4）
 │  ├─ prerender.ts           # 公開URLのHTML生成
 │  └─ sitemap.ts             # sitemap.xml 生成（prerender と同一の URL 一覧を利用）
@@ -583,7 +589,7 @@ keiba-blog/
 │  │  │     ├─ index.md
 │  │  │     └─ hero.png
 │  │  ├─ predict/
-│  │  │  ├─ {YYYY}/{MM}/{YYYY-MM-DD}.yaml  # その日の開催・レース（詳細は article）
+│  │  │  ├─ {YYYY}/{MM}/{YYYY-MM-DD}.yaml  # その日の開催・レース（詳細も同じファイル）
 │  │  │  └─ template.yaml                  # 雛形（読込対象外）
 │  │  ├─ hitokuchi/
 │  │  │  └─ {出生年度}/{clubId}/{bamei}/
@@ -678,7 +684,7 @@ Git:
 
 ### 6.4 保守性・拡張性
 
-- 記事追加：blog / study / analysis は Markdown、レース予想は `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を所定フォルダに配置し、再ビルドでプリレンダーと sitemap に反映
+- 記事追加：blog / study / analysis は Markdown、レース予想は `incoming/predict/{YYYY-MM-DD}.yaml` を置き、取り込み後の正本をコミットして再ビルドでプリレンダーと sitemap に反映
 - カテゴリ・タグ：Front Matter の追加・変更で拡張
 - SEO・OGP：記事単位の Front Matter で管理。絶対 URL は `SITE_ORIGIN` を単一ソースとする
 - `noindex` / `nofollow`：Front Matter フラグで制御。`noindex` 記事は HTML に出力し sitemap から除外
@@ -730,6 +736,7 @@ Git:
 - 公開 URL 一覧（固定ページ + 記事 + 愛馬日記 + 月次馬券）の収集漏れがないこと
 - sitemap.xml が公開 URL を含み、`noindex` / template を含まないこと
 - 愛馬日記の写真変換（2400×1600 以内、WebP quality 85、拡大しない、1MB 超で失敗、マスターの無い環境では既存 WebP を消さない）
+- レース予想 YAML の取り込み（inbox 空なら何もしない、ファイル名と `date` / `version` が一致、成功分だけコピーして inbox から削除、失敗分は残す）
 - `loc` が `SITE_ORIGIN` 付きの絶対 URL であること
 
 ### 7.2 結合テスト観点
@@ -760,11 +767,12 @@ Git:
 ### 8.2 ビルド・デプロイ手順
 
 1. `npm run build` で次を一括実行する
-   1. 愛馬日記写真の変換（`prebuild` が `npm run images`。§4.4）
-   2. TypeScript 型チェック（`tsc -b`）
-   3. `vite build`（クライアントバンドル。`public/` の WebP を `dist/` へコピー）
-   4. 公開 URL のプリレンダー（`dist{path}/index.html`）
-   5. `dist/sitemap.xml` 生成
+   1. レース予想 YAML の取り込み（`prebuild` が `npm run ingest-predict`。inbox が空なら何もしない）
+   2. 愛馬日記写真の変換（`npm run images`。§4.4）
+   3. TypeScript 型チェック（`tsc -b`）
+   4. `vite build`（クライアントバンドル。`public/` の WebP を `dist/` へコピー）
+   5. 公開 URL のプリレンダー（`dist{path}/index.html`）
+   6. `dist/sitemap.xml` 生成
 2. `dist/` 配下を Xserver の公開ディレクトリへアップロード（運用手順は [デプロイマニュアル](../manual/deploy.md)）
 3. 次が含まれることを確認する
    - 各公開 URL に対応する HTML
@@ -772,7 +780,7 @@ Git:
 4. ブラウザで主要ページの表示・OGP を確認する
 5. 必要に応じて Google Search Console の sitemap を再送信する
 
-開発時は `npm run dev` の CSR のみでよい。プリレンダーは本番ビルド専用とする。`npm run dev` の前にも写真変換を走らせる（`predev`）。開発サーバーは `public/` をそのまま配信する。
+開発時は `npm run dev` の CSR のみでよい。プリレンダーは本番ビルド専用とする。`npm run dev` / `npm run storybook` の前にも YAML 取り込みと写真変換を走らせる（`predev` / `prestorybook`）。開発サーバーは `public/` をそのまま配信する。
 
 ### 8.3 サーバー設定
 
@@ -848,4 +856,6 @@ RewriteRule ^(.*)$ /$1/index.html [L]
 | 2026-12-06 | 2.23 | レース予想詳細の出馬表は出走全馬を列挙し、印と列ソートを表示する | βshort |
 | 2026-12-06 | 2.24 | レース予想の正本を `src/articles/predict/{YYYY-MM-DD}.yaml` に変更。ビルドが直接読む | βshort |
 | 2026-12-06 | 2.25 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
+| 2026-12-06 | 2.26 | 予想プロジェクトは `incoming/predict/` に置き、ビルド前に正本へコピーする | βshort |
+| 2026-12-06 | 2.27 | レース予想詳細は全レースで生成。`article` は本文の任意上書き | βshort |
 | 2026-11-23 | 2.19 | 公開用 WebP を Git 管理外にする | βshort |

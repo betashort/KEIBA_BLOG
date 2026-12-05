@@ -13,7 +13,7 @@
 | 対応コンポーネント | `PredictDay` |
 | og:type | `website` |
 
-URL の日付はハイフンなしの `YYYYMMDD`（例: `/race-predict/20261025`）。元データは `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`。
+URL の日付はハイフンなしの `YYYYMMDD`（例: `/race-predict/20261025`）。元データは `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`。予想プロジェクトは `incoming/predict/` に置き、ビルド前の取り込みが正本へコピーする。
 
 ## 2. レイアウト
 
@@ -25,8 +25,8 @@ URL の日付はハイフンなしの `YYYYMMDD`（例: `/race-predict/20261025`
   * レース番号、クラス、レース名、コース、頭数
   * 予想印（◎、〇、▲、△、★）
   * 買い目（単勝など）
-* 詳細記事があるレースは `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` へ遷移する（例: `/race-predict/20261025/kyoto-11R`）
-* 詳細記事がないレースは「詳細記事なし」とする
+* 各レースは `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` へ遷移する（例: `/race-predict/20261025/kyoto-11R`）
+* URL を作れないレースだけ「詳細記事なし」とする
 * 該当日の開催データがないときは 404 とする
 
 `venueSlug` は競馬場英名の小文字。対応は [アーキテクチャ設計書の競馬場スラッグ](../../architecture_design.md#レース予想の-url) に従う。
@@ -52,7 +52,7 @@ URL の日付はハイフンなしの `YYYYMMDD`（例: `/race-predict/20261025`
 |  | R2  レース名  クラス  コース  頭数           |      |
 |  | 予想印  ◎ 〇 ▲ △ ★                         |      |
 |  | 買い目  単勝 ...                            |      |
-|  | （詳細記事なし）                            |      |
+|  | [詳細記事へ]                               |      |
 |  +---------------------------------------------+      |
 |  | ...                                         |      |
 +--------------------------------------------------------+
@@ -72,6 +72,8 @@ URL の日付はハイフンなしの `YYYYMMDD`（例: `/race-predict/20261025`
 
 | 日付 | 版 | 内容 | 担当 |
 | ---- | -- | ---- | ---- |
+| 2026-12-06 | 1.6 | 各レースから詳細記事へリンクする | βshort |
+| 2026-12-06 | 1.5 | 予想プロジェクトは `incoming/predict/` に置き、取り込みが正本へコピーする | βshort |
 | 2026-12-06 | 1.4 | 元データの置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
 | 2026-12-06 | 1.3 | 元データを `{YYYY-MM-DD}.yaml` に変更 | βshort |
 | 2026-12-06 | 1.2 | 実装スクリーンショットを対象画面のみに更新（Header / Footer を除く） | βshort |

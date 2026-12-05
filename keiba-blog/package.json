@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "images": "tsx scripts/optimize-hitokuchi.ts",
-    "predev": "npm run images",
-    "prebuild": "npm run images",
+    "ingest-predict": "tsx scripts/ingest-predict.ts",
+    "predev": "npm run ingest-predict && npm run images",
+    "prebuild": "npm run ingest-predict && npm run images",
+    "prestorybook": "npm run ingest-predict && npm run images",
     "dev": "vite",
     "build": "tsc -b && vite build && npm run prerender",
     "prerender": "tsx scripts/prerender.ts",

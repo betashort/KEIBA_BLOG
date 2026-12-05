@@ -72,7 +72,12 @@ function compareEntries(
   if (key === "name") {
     return sign * a.name.localeCompare(b.name, "ja");
   }
-  return sign * (a[key] - b[key]);
+  const av = a[key];
+  const bv = b[key];
+  if (typeof av !== "number" && typeof bv !== "number") return 0;
+  if (typeof av !== "number") return 1;
+  if (typeof bv !== "number") return -1;
+  return sign * (av - bv);
 }
 
 function defaultDir(key: SortKey): SortDir {
@@ -225,10 +230,10 @@ export default function PredictEntryTable({
                 <td className={`${cell} text-left`}>{entry.name}</td>
                 {ENTRY_PARAMS.map((param) => (
                   <td key={param.key} className={cell}>
-                    {entry[param.key]}
+                    {entry[param.key] ?? ""}
                   </td>
                 ))}
-                <td className={cell}>{entry.rating}</td>
+                <td className={cell}>{entry.rating ?? ""}</td>
               </tr>
             ))}
           </tbody>

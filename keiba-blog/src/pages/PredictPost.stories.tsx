@@ -36,6 +36,13 @@ export const Default: Story = {
   },
 };
 
+export const WithoutArticleBlock: Story = {
+  name: "article なし（開催データから生成）",
+  parameters: {
+    initialEntries: ["/race-predict/20261206/nakayama-11R"],
+  },
+};
+
 export const NotFoundArticle: Story = {
   name: "記事なし（404）",
   parameters: {
