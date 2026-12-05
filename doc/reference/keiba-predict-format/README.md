@@ -57,6 +57,7 @@ meetings:
     races:
       - number: 1
         status: "事前"          # 事前 | 直前
+        confidence: 0.0        # 0 以上 1 以下
         className: "未勝利"
         name: "レース名"
         course: "芝1200m"
@@ -77,6 +78,7 @@ meetings:
 | ---------- | -- | ---- |
 | `number` | 整数 | レース番号。1 以上。先頭ゼロなし |
 | `status` | 文字列 | `事前` または `直前` |
+| `confidence` | 数値 | そのレースの予想確信度。`0` 以上 `1` 以下。§3.1。全レースで出す |
 | `className` | 文字列 | クラス。§6 |
 | `name` | 文字列 | レース名（特別名があればそれを使う） |
 | `course` | 文字列 | `{芝\|ダート\|障害}{距離}m`。§7 |
@@ -93,6 +95,17 @@ meetings:
 | `直前` | オッズ・パドック・馬場などを反映したあと |
 
 同一ファイル内でもレースごとに違ってよい。
+
+### 3.1 確信度（`confidence`）
+
+そのレースの予想に対する自信の度合い。馬ごとの `placeProb` とは別で、レース単位の 1 値。
+
+| 値 | 意味 |
+| -- | ---- |
+| `0` | 自信がない |
+| `1` | 自信がある |
+
+ブログは百分率（例: `0.72` → 確信度 72%）で開催日一覧と詳細に出す。小数は 2 桁程度でよい。無いレースは確信度を出さない。
 
 ## 4. 任意で足すフィールド（`article`）
 
@@ -246,10 +259,11 @@ meetings:
 7. `marks` が §9 と一致し、印の Unicode が所定どおり
 8. `marks` の値が `"{馬番} {馬名}"` で、その馬が `horses` にいる
 9. `status` が `事前` または `直前`
-10. `course` が `{芝|ダート|障害}{距離}m`
-11. `article` を付けるなら `title` と `body` がある
-12. `article.featured[].number` が `horses` に存在する
-13. 未定義キーを出していない
+10. `confidence` が `0` 以上 `1` 以下
+11. `course` が `{芝|ダート|障害}{距離}m`
+12. `article` を付けるなら `title` と `body` がある
+13. `article.featured[].number` が `horses` に存在する
+14. 未定義キーを出していない
 
 ## 13. ブログの読み方
 
@@ -266,7 +280,7 @@ inbox が空なら何もしない。失敗したファイルは残し、取り�
 
 | YAML | 画面 |
 | ---- | ---- |
-| `date` / `meetings[].venue` / 各レースの `number` / `status` / `className` / `name` / `course` / `runners` / `marks` / `bets` | 開催日ページ |
+| `date` / `meetings[].venue` / 各レースの `number` / `status` / `confidence` / `className` / `name` / `course` / `runners` / `marks` / `bets` | 開催日ページ |
 | 各レース | 詳細ページ。URL は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` |
 | `horses[]` の馬番・馬名・パラメータ・レーティング | 詳細の出馬表。パラメータが無い列は空欄 |
 | `article.body` | 詳細の本文（Markdown → HTML）。無ければ本文なし |
@@ -284,3 +298,4 @@ inbox が空なら何もしない。失敗したファイルは残し、取り�
 | 2026-12-06 | 2.2 | 置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 |
 | 2026-12-06 | 2.3 | 予想プロジェクトの置き場を `incoming/predict/` にし、ビルド前に正本へコピーする |
 | 2026-12-06 | 2.4 | 詳細ページは全レースで生成。`article` と馬パラメータは任意 |
+| 2026-12-06 | 2.5 | レースに予想確信度 `confidence`（0 以上 1 以下）を追加 |

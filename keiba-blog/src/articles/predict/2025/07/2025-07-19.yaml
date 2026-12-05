@@ -6,6 +6,7 @@ meetings:
     races:
       - number: 1
         status: 事前
+        confidence: 0.58
         className: 未勝利
         name: 3歳未勝利
         course: 芝1200m
@@ -21,6 +22,7 @@ meetings:
           - 馬連 1-5
       - number: 2
         status: 直前
+        confidence: 0.71
         className: 1勝クラス
         name: いわき特別
         course: ダート1700m
@@ -36,6 +38,7 @@ meetings:
     races:
       - number: 11
         status: 直前
+        confidence: 0.64
         className: G3
         name: 中京記念
         course: 芝1600m

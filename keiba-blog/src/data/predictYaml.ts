@@ -48,6 +48,8 @@ export interface PredictYamlArticle {
 export interface PredictYamlRace {
   number: number;
   status: PredictStatus;
+  /** 予想の確信度。0 以上 1 以下。無ければ非表示 */
+  confidence?: number;
   className: string;
   name: string;
   course: string;
@@ -80,6 +82,12 @@ function finiteNumber(value: unknown): number | null {
 function positiveInt(value: unknown): number | null {
   const n = finiteNumber(value);
   if (n === null || !Number.isInteger(n) || n <= 0) return null;
+  return n;
+}
+
+function parseConfidence(value: unknown): number | undefined {
+  const n = finiteNumber(value);
+  if (n === null || n < 0 || n > 1) return undefined;
   return n;
 }
 
@@ -191,6 +199,7 @@ function parseRace(value: unknown): PredictYamlRace | null {
   return {
     number,
     status: parseStatus(rec.status),
+    confidence: parseConfidence(rec.confidence),
     className: rec.className,
     name: rec.name,
     course: rec.course,

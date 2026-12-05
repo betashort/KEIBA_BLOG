@@ -2,6 +2,8 @@ import { Link, useParams } from "react-router-dom";
 import AdUnit from "../component/AdUnit";
 import Breadcrumb from "../component/Breadcrumb";
 import MetaTags from "../component/MetaTags";
+import PredictBets from "../component/PredictBets";
+import PredictConfidence from "../component/PredictConfidence";
 import PredictEntryTable from "../component/PredictEntryTable";
 import PredictStatusBadge from "../component/PredictStatusBadge";
 import NotFound from "./NotFound";
@@ -37,29 +39,26 @@ function PredictMarks({
   if (shown.length === 0 && !bets?.length) return null;
 
   return (
-    <section className="mb-8">
-      <h2 className="mb-3 text-xl font-semibold text-gray-900">印・買い目</h2>
-      <dl className="space-y-2 text-sm text-gray-800">
-        {shown.length > 0 && (
-          <div>
-            <dt className="mb-1 font-medium">予想印</dt>
-            <dd className="flex flex-wrap gap-x-3 gap-y-1">
-              {shown.map((mark) => (
-                <span key={mark}>
-                  {mark} {marks?.[mark]}
-                </span>
-              ))}
-            </dd>
-          </div>
-        )}
-        {bets && bets.length > 0 && (
-          <div>
-            <dt className="mb-1 font-medium">買い目</dt>
-            <dd>{bets.join(" / ")}</dd>
-          </div>
-        )}
-      </dl>
-    </section>
+    <>
+      {shown.length > 0 && (
+        <section className="mb-8">
+          <h2 className="mb-3 text-xl font-semibold text-gray-900">印</h2>
+          <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-gray-800">
+            {shown.map((mark) => (
+              <span key={mark}>
+                {mark} {marks?.[mark]}
+              </span>
+            ))}
+          </p>
+        </section>
+      )}
+      {bets && bets.length > 0 && (
+        <section className="mb-8">
+          <h2 className="mb-3 text-xl font-semibold text-gray-900">買い目</h2>
+          <PredictBets bets={bets} />
+        </section>
+      )}
+    </>
   );
 }
 
@@ -127,8 +126,11 @@ export default function PredictPost() {
         />
         <header className="mb-6 border-b border-gray-200 pb-4">
           {predictRace && (
-            <p className="mb-1">
+            <p className="mb-1 flex flex-wrap items-center gap-2">
               <PredictStatusBadge status={predictRace.status} />
+              {predictRace.confidence != null && (
+                <PredictConfidence value={predictRace.confidence} />
+              )}
             </p>
           )}
           <h1 className="text-2xl font-bold text-gray-900">

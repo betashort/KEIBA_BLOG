@@ -539,6 +539,7 @@ meetings:
     races:
       - number: 1               # 必須。レース番号
         status: "事前"          # 必須。事前 | 直前
+        confidence: 0.72        # 全レースで出す。予想確信度 0〜1
         className: "未勝利"     # 必須
         name: "3歳未勝利"       # 必須
         course: "芝1200m"       # 必須
@@ -858,4 +859,5 @@ RewriteRule ^(.*)$ /$1/index.html [L]
 | 2026-12-06 | 2.25 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
 | 2026-12-06 | 2.26 | 予想プロジェクトは `incoming/predict/` に置き、ビルド前に正本へコピーする | βshort |
 | 2026-12-06 | 2.27 | レース予想詳細は全レースで生成。`article` は本文の任意上書き | βshort |
+| 2026-12-06 | 2.28 | レース予想 YAML に確信度 `confidence`（0〜1）を追加 | βshort |
 | 2026-11-23 | 2.19 | 公開用 WebP を Git 管理外にする | βshort |

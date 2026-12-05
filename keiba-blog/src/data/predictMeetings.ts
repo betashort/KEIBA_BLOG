@@ -14,6 +14,8 @@ export interface PredictRace {
   number: number;
   /** 予想の時点。開催日ページでレース名の上に表示する */
   status: PredictStatus;
+  /** 予想の確信度。0 以上 1 以下。無ければ非表示 */
+  confidence?: number;
   className: string;
   name: string;
   course: string;
@@ -56,6 +58,7 @@ function loadMeetings(): PredictMeeting[] {
       races: meeting.races.map((race) => ({
         number: race.number,
         status: race.status,
+        confidence: race.confidence,
         className: race.className,
         name: race.name,
         course: race.course,

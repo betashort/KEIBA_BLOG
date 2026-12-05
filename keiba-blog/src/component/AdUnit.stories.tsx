@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "広告枠。読み込み前に領域を確保し CLS を抑制する（UI_design/common.md）。",
+          "広告枠。読み込み前に領域を確保し CLS を抑制する（UI_design/common.md）。掲載準備まで `ADS_ENABLED` は false のため、画面上は出ない。",
       },
     },
   },

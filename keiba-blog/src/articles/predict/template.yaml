@@ -9,6 +9,7 @@
 # placeProb: 3 着以内確率（0 以上 1 以下）
 # 馬パラメータ / rating は任意。あると出馬表に出す
 # marks は印ルールで horses から算出する。キーは必ず引用符。
+# confidence: そのレースの予想確信度（0 以上 1 以下）
 # 〇 は U+3007。venueSlug は出力しない。
 
 version: 2
@@ -19,6 +20,7 @@ meetings:
     races:
       - number: 1
         status: "事前"
+        confidence: 0.5
         className: "未勝利"
         name: "レース名"
         course: "芝1200m"
@@ -55,6 +57,7 @@ meetings:
           - "馬連 1-2"
       - number: 11
         status: "直前"
+        confidence: 0.7
         className: "G3"
         name: "レース名"
         course: "芝1600m"

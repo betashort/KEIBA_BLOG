@@ -3,12 +3,49 @@ import { Link, useParams } from "react-router-dom";
 import Breadcrumb from "../component/Breadcrumb";
 import MetaTags from "../component/MetaTags";
 import NotFound from "./NotFound";
+import PredictBets from "../component/PredictBets";
+import PredictConfidence from "../component/PredictConfidence";
 import PredictStatusBadge from "../component/PredictStatusBadge";
-import { getPredictDay, type PredictMark } from "../data/predictMeetings";
+import {
+  getPredictDay,
+  type PredictMark,
+  type PredictRace,
+} from "../data/predictMeetings";
 import { predictDayPath } from "../utils/predictUrl";
 import { CATEGORY_CONFIG, SITE_DESCRIPTION } from "../utils/site";
 
 const MARK_ORDER: PredictMark[] = ["◎", "〇", "▲", "△", "★"];
+
+function RaceSummary({ race }: { race: PredictRace }) {
+  return (
+    <>
+      <p className="mb-1 flex flex-wrap items-center gap-2">
+        <PredictStatusBadge status={race.status} />
+        {race.confidence != null && <PredictConfidence value={race.confidence} />}
+      </p>
+      <p className="font-semibold text-gray-900">
+        R{race.number} {race.name}{" "}
+        <span className="font-normal text-gray-600">
+          {race.className} / {race.course} / {race.runners}頭
+        </span>
+      </p>
+      <p className="mt-2 text-sm text-gray-700">
+        <span className="font-medium">予想印 </span>
+        {MARK_ORDER.filter((mark) => race.marks[mark]).map((mark) => (
+          <span key={mark} className="mr-2">
+            {mark} {race.marks[mark]}
+          </span>
+        ))}
+      </p>
+      {race.bets.length > 0 && (
+        <p className="mt-1 text-sm text-gray-700">
+          <span className="font-medium">買い目 </span>
+          <PredictBets bets={race.bets} variant="day" />
+        </p>
+      )}
+    </>
+  );
+}
 
 export default function PredictDay() {
   const { date } = useParams<{ date: string }>();
@@ -71,50 +108,27 @@ export default function PredictDay() {
         {!meeting || meeting.races.length === 0 ? (
           <p className="text-gray-600">この日・場のレースはありません。</p>
         ) : (
-          <ul className="space-y-4">
+          <ul className="space-y-3">
             {meeting.races.map((race) => (
               <li
                 key={`${meeting.venue}-${race.number}`}
-                className="border border-gray-200 p-4"
+                className="border border-gray-200"
               >
-                <p className="mb-1">
-                  <PredictStatusBadge status={race.status} />
-                </p>
-                <p className="font-semibold text-gray-900">
-                  R{race.number} {race.name}{" "}
-                  <span className="font-normal text-gray-600">
-                    {race.className} / {race.course} / {race.runners}頭
-                  </span>
-                </p>
-                <dl className="mt-3 space-y-1 text-sm text-gray-700">
-                  <div>
-                    <dt className="inline font-medium">予想印 </dt>
-                    <dd className="inline">
-                      {MARK_ORDER.filter((mark) => race.marks[mark]).map(
-                        (mark) => (
-                          <span key={mark} className="mr-3">
-                            {mark} {race.marks[mark]}
-                          </span>
-                        ),
-                      )}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="inline font-medium">買い目 </dt>
-                    <dd className="inline">{race.bets.join(" / ")}</dd>
-                  </div>
-                </dl>
                 {race.detailPath ? (
-                  <p className="mt-3">
-                    <Link
-                      to={race.detailPath}
-                      className="text-sm text-blue-600 hover:underline"
-                    >
-                      詳細記事へ
-                    </Link>
-                  </p>
+                  <Link
+                    to={race.detailPath}
+                    className="block p-4 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600"
+                  >
+                    <RaceSummary race={race} />
+                    <p className="mt-2 text-sm font-medium text-blue-600">
+                      記事を見る →
+                    </p>
+                  </Link>
                 ) : (
-                  <p className="mt-3 text-sm text-gray-400">詳細記事なし</p>
+                  <div className="p-4">
+                    <RaceSummary race={race} />
+                    <p className="mt-2 text-sm text-gray-400">詳細記事なし</p>
+                  </div>
                 )}
               </li>
             ))}
