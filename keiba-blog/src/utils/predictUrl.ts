@@ -12,8 +12,17 @@ export const VENUE_SLUGS: Record<string, string> = {
   小倉: "kokura",
 };
 
+const VENUE_FROM_SLUG: Record<string, string> = Object.fromEntries(
+  Object.entries(VENUE_SLUGS).map(([venue, slug]) => [slug, venue]),
+);
+
 export function venueSlug(venue: string): string | undefined {
   return VENUE_SLUGS[venue];
+}
+
+/** URL 用英名から競馬場の表示名へ戻す */
+export function venueFromSlug(slug: string): string | undefined {
+  return VENUE_FROM_SLUG[slug];
 }
 
 /** `YYYY-MM-DD` を URL 用の `YYYYMMDD` にする */
@@ -43,8 +52,11 @@ export function raceSegment(venue: string, raceNumber: number): string | undefin
   return `${slug}-${raceNumber}R`;
 }
 
-export function predictDayPath(compact: string): string {
-  return `/race-predict/${compact}`;
+/** 開催日ページ。`venue` を渡すとその競馬場タブを `?venue={slug}` で選ぶ */
+export function predictDayPath(compact: string, venue?: string): string {
+  const path = `/race-predict/${compact}`;
+  const slug = venue ? venueSlug(venue) : undefined;
+  return slug ? `${path}?venue=${slug}` : path;
 }
 
 export function predictRacePath(compact: string, segment: string): string {

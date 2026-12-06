@@ -37,6 +37,13 @@ export const Default: Story = {
   },
 };
 
+export const SelectedVenue: Story = {
+  name: "競馬場タブ指定",
+  parameters: {
+    initialEntries: ["/race-predict/20250719?venue=kokura"],
+  },
+};
+
 export const NotFoundDay: Story = {
   name: "開催日なし（404）",
   parameters: {
