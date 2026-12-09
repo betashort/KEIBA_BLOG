@@ -511,7 +511,7 @@ noindex: false                  # 任意
 | 画面 | URL | 例 |
 | ---- | --- | -- |
 | 一覧 | `/race-predict` | `/race-predict` |
-| 開催日 | `/race-predict/{YYYYMMDD}` | `/race-predict/20261025` |
+| 開催日 | `/race-predict/{YYYYMMDD}`。選択中の競馬場は `?venue={venueSlug}` | `/race-predict/20261025?venue=kyoto` |
 | 詳細 | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `/race-predict/20261025/kyoto-11R` |
 
 ファイル名の日付は `{YYYY-MM-DD}`。公開 URL の日付セグメントはハイフンを除いた `YYYYMMDD`。
@@ -859,5 +859,6 @@ RewriteRule ^(.*)$ /$1/index.html [L]
 | 2026-12-06 | 2.25 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
 | 2026-12-06 | 2.26 | 予想プロジェクトは `incoming/predict/` に置き、ビルド前に正本へコピーする | βshort |
 | 2026-12-06 | 2.27 | レース予想詳細は全レースで生成。`article` は本文の任意上書き | βshort |
+| 2026-12-07 | 2.29 | 開催日の競馬場タブを `?venue={venueSlug}` に載せ、詳細からのブラウザ戻るで選択を復元する | βshort |
 | 2026-12-06 | 2.28 | レース予想 YAML に確信度 `confidence`（0〜1）を追加 | βshort |
 | 2026-11-23 | 2.19 | 公開用 WebP を Git 管理外にする | βshort |

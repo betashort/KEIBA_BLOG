@@ -120,7 +120,10 @@ export default function PredictPost() {
           items={[
             { label: "ホーム", path: "/" },
             { label: config.label, path: config.path },
-            { label: dayLabel, path: predictDayPath(date) },
+            {
+              label: dayLabel,
+              path: predictDayPath(date, frontMatter.venue),
+            },
             { label: frontMatter.title },
           ]}
         />

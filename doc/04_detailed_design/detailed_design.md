@@ -153,7 +153,7 @@ keiba-blog/
 | ---- | ---- |
 | パス | 正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`。受け渡しはリポジトリルート `incoming/predict/{YYYY-MM-DD}.yaml` |
 | 読込 | `scripts/ingest-predict.ts` がビルド前にコピー。`src/data/predictYaml.ts` が正本を読む（`template.yaml` 除外。年・月フォルダは `date` と一致） |
-| 開催日 URL | `/race-predict/{YYYYMMDD}` |
+| 開催日 URL | `/race-predict/{YYYYMMDD}`。選択中の競馬場は `?venue={venueSlug}` |
 | 詳細 URL | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`（各レース） |
 
 愛馬日記は4カテゴリとは別系統とする。
@@ -221,7 +221,7 @@ BlogList  → ArticleList(category="blog")
 BlogPost  → ArticlePost(category="blog")
 StudyList → ArticleList(category="study")
 AnalysisList → ArticleList(category="analysis")
-PredictList は開催日カードの独自実装。PredictDay はその日の予想印。PredictPost は YAML の各レースを日付と `{venueSlug}-{number}R` で引く。
+PredictList は開催日カードの独自実装。PredictDay はその日の予想印。競馬場タブは `?venue={venueSlug}` で選び、詳細からのブラウザ戻るで復元する。PredictPost は YAML の各レースを日付と `{venueSlug}-{number}R` で引く。開催日パンくずにも同じクエリを付ける。
 ```
 
 <div style="page-break-after: always;"></div>
@@ -620,4 +620,5 @@ docker compose exec node sh -c "cd keiba-blog && npm run build"
 | 2026-12-06 | 1.13 | レース予想の正本を `{YYYY-MM-DD}.yaml` に変更。ビルドが直接読む | βshort |
 | 2026-12-06 | 1.14 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
 | 2026-12-06 | 1.15 | 予想 YAML は `incoming/predict/` からビルド前に正本へコピーする | βshort |
+| 2026-12-07 | 1.17 | 開催日の競馬場タブを `?venue={venueSlug}` に載せ、詳細からのブラウザ戻るで選択を復元する | βshort |
 | 2026-12-06 | 1.16 | レース予想詳細は全レースで生成する | βshort |

@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import Breadcrumb from "../component/Breadcrumb";
 import MetaTags from "../component/MetaTags";
 import NotFound from "./NotFound";
@@ -11,7 +10,7 @@ import {
   type PredictMark,
   type PredictRace,
 } from "../data/predictMeetings";
-import { predictDayPath } from "../utils/predictUrl";
+import { predictDayPath, venueFromSlug } from "../utils/predictUrl";
 import { CATEGORY_CONFIG, SITE_DESCRIPTION } from "../utils/site";
 
 const MARK_ORDER: PredictMark[] = ["◎", "〇", "▲", "△", "★"];
@@ -49,17 +48,23 @@ function RaceSummary({ race }: { race: PredictRace }) {
 
 export default function PredictDay() {
   const { date } = useParams<{ date: string }>();
+  const [searchParams] = useSearchParams();
   const day = date ? getPredictDay(date) : undefined;
   const config = CATEGORY_CONFIG.predict;
-  const [venue, setVenue] = useState(day?.meetings[0]?.venue ?? "");
 
   if (!date || !day) {
     return <NotFound />;
   }
 
-  const activeVenue = day.meetings.some((meeting) => meeting.venue === venue)
-    ? venue
-    : day.meetings[0].venue;
+  const requestedSlug = searchParams.get("venue");
+  const requestedVenue = requestedSlug
+    ? venueFromSlug(requestedSlug)
+    : undefined;
+  const activeVenue =
+    requestedVenue &&
+    day.meetings.some((meeting) => meeting.venue === requestedVenue)
+      ? requestedVenue
+      : day.meetings[0].venue;
   const meeting = day.meetings.find((item) => item.venue === activeVenue);
 
   return (
@@ -87,9 +92,9 @@ export default function PredictDay() {
           {day.meetings.map((item) => {
             const selected = item.venue === activeVenue;
             return (
-              <button
+              <Link
                 key={item.venue}
-                type="button"
+                to={predictDayPath(date, item.venue)}
                 role="tab"
                 aria-selected={selected}
                 className={`px-3 py-2 text-sm ${
@@ -97,10 +102,9 @@ export default function PredictDay() {
                     ? "border-b-2 border-blue-600 font-semibold text-blue-700"
                     : "text-gray-600 hover:text-gray-900"
                 }`}
-                onClick={() => setVenue(item.venue)}
               >
                 {item.venue}
-              </button>
+              </Link>
             );
           })}
         </div>
