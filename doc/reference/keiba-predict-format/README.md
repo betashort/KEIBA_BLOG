@@ -8,7 +8,7 @@
 | スキーマ版 | `2` |
 | 対象 | 予想プロジェクト（出力側） / ブログ（受取側） |
 | 文字コード | UTF-8 |
-| 日付 | 2026-12-06 |
+| 日付 | 2026-12-27 |
 
 | ファイル | 用途 |
 | -------- | ---- |
@@ -18,14 +18,14 @@
 
 ## 1. 何をどの形式で出すか
 
-予想プロジェクトが出すものは次の **1 ファイルだけ**である。
+予想プロジェクトが出すものは YAML だけである。事前と直前は別ファイルにする。
 
 | 項目 | 決め打ち |
 | ---- | -------- |
 | 形式 | **YAML**（拡張子 `.yaml`。`.yml` は使わない） |
-| 単位 | **1 開催日 = 1 ファイル**。その日の全場・全レースを 1 本に入れる |
-| ファイル名 | `{YYYY-MM-DD}.yaml`（中身の `date` と一致。例: `2025-07-19.yaml`） |
-| 置き場 | `incoming/predict/{YYYY-MM-DD}.yaml`（フラット。年・月フォルダは作らない） |
+| 単位 | **1 開催日・1 時点 = 1 ファイル**。その日の全場・全レースを 1 本に入れる。事前と直前は別ファイル |
+| ファイル名 | 事前は `{YYYY-MM-DD}-before.yaml`、直前は `{YYYY-MM-DD}-just.yaml`（中身の `date` と一致。例: `2025-07-19-before.yaml`） |
+| 置き場 | `incoming/predict/`（フラット。年・月フォルダは作らない） |
 | 正本 | 取り込み後 `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`。`{YYYY}` と `{MM}` は `date` と一致。月は 2 桁 |
 | `$schema` | inbox では `../../doc/reference/keiba-predict-format/schema.json`（任意）。取り込みが正本側の `../../../../../../doc/reference/keiba-predict-format/schema.json` に書き換える |
 | 文字コード | UTF-8（BOM なし） |
@@ -179,11 +179,12 @@ meetings:
 | `guts` | 数値 | 任意 | 根性 |
 | `intelligence` | 数値 | 任意 | 賢さ |
 | `rating` | 数値 | 任意 | レーティング |
+| `trainingScore` | 数値 | 任意 | 調教スコア |
 
 - `horses.length === runners`
 - `finishRank` が同点にならないよう、同点時は馬番昇順で `1 .. N` を振る
-- パラメータは整数推奨。目安は `0`〜`100`、レーティングは `50`〜`150`
-- 省略した馬は出馬表のパラメータ列が空欄になる
+- パラメータ・レーティング・調教スコアは小数・負数もあり得る。馬ごとに省略してよい
+- 省略した項目は出馬表の該当列が空欄になる
 
 ## 9. 印（`marks`）の出し方
 
@@ -250,7 +251,7 @@ meetings:
 
 ## 12. 出力前チェック
 
-1. ファイル名が `{date}.yaml` で、`version` が `2`
+1. ファイル名が `{date}-before.yaml` または `{date}-just.yaml` で、`version` が `2`
 2. `venue` が §5 の日本語名と一致する
 3. `runners === horses.length`
 4. `horses[].number` と `horses[].finishRank` がレース内で一意
@@ -267,10 +268,10 @@ meetings:
 
 ## 13. ブログの読み方
 
-予想プロジェクトは `incoming/predict/{YYYY-MM-DD}.yaml` に置く。`npm run ingest-predict`（`dev` / `build` / `storybook` の前処理）が次を行う。
+予想プロジェクトは、事前なら `incoming/predict/{YYYY-MM-DD}-before.yaml`、直前なら `incoming/predict/{YYYY-MM-DD}-just.yaml` に置く。`npm run ingest-predict`（`dev` / `build` / `storybook` の前処理）が次を行う。
 
 1. ファイル名・`version: 2`・`date`・`meetings` を検証する
-2. `src/articles/predict/{YYYY}/{MM}/` へコピーする（同日は上書き）
+2. `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へコピーする（接尾辞は外す。同日は事前を先に取り込み、直前で上書き）
 3. `$schema` を正本からの相対パスに書き換える
 4. 成功したファイルだけ inbox から削除する
 
@@ -282,7 +283,7 @@ inbox が空なら何もしない。失敗したファイルは残し、取り�
 | ---- | ---- |
 | `date` / `meetings[].venue` / 各レースの `number` / `status` / `confidence` / `className` / `name` / `course` / `runners` / `marks` / `bets` | 開催日ページ |
 | 各レース | 詳細ページ。URL は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` |
-| `horses[]` の馬番・馬名・パラメータ・レーティング | 詳細の出馬表。パラメータが無い列は空欄 |
+| `horses[]` の馬番・馬名・パラメータ・レーティング・調教スコア | 詳細の出馬表。値が無い列は空欄 |
 | `article.body` | 詳細の本文（Markdown → HTML）。無ければ本文なし |
 
 タイトル等の上書きと本文の例は [sample.yaml](./sample.yaml) の小倉 11R。
@@ -299,3 +300,5 @@ inbox が空なら何もしない。失敗したファイルは残し、取り�
 | 2026-12-06 | 2.3 | 予想プロジェクトの置き場を `incoming/predict/` にし、ビルド前に正本へコピーする |
 | 2026-12-06 | 2.4 | 詳細ページは全レースで生成。`article` と馬パラメータは任意 |
 | 2026-12-06 | 2.5 | レースに予想確信度 `confidence`（0 以上 1 以下）を追加 |
+| 2026-12-27 | 2.6 | 馬に調教スコア `trainingScore` を追加。パラメータは小数・負数・項目ごとの省略を許可 |
+| 2026-12-27 | 2.7 | inbox のファイル名を、事前は `{YYYY-MM-DD}-before.yaml`、直前は `{YYYY-MM-DD}-just.yaml` にする |

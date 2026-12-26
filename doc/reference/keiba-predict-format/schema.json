@@ -162,6 +162,10 @@
         },
         "rating": {
           "type": "number"
+        },
+        "trainingScore": {
+          "type": "number",
+          "description": "調教スコア。任意。あると出馬表に出す"
         }
       }
     },

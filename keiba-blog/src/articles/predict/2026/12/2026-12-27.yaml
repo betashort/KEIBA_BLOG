@@ -1,0 +1,4092 @@
+# yaml-language-server: $schema=../../../../../../doc/reference/keiba-predict-format/schema.json
+version: 2
+date: "2026-12-27"
+generatedAt: "2026-12-27T07:13:05+09:00"
+meetings:
+  - venue: "中山"
+    races:
+      - number: 1
+        status: "事前"
+        confidence: 0.17
+        className: "未勝利"
+        name: "2歳未勝利"
+        course: "ダート1200m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "ステラストリーム"
+            finishRank: 14
+            placeProb: 0.056
+            speed: 40.8
+            intelligence: 39
+            rating: 27.5
+            trainingScore: 48.1
+          - number: 2
+            name: "アイファーティアラ"
+            finishRank: 15
+            placeProb: 0.042
+            speed: 46
+            intelligence: 53.4
+            rating: 30.8
+            trainingScore: 35.3
+          - number: 3
+            name: "シルバータイガー"
+            finishRank: 11
+            placeProb: 0.073
+            speed: 43.8
+            stamina: 40
+            power: 42
+            guts: 34.7
+            intelligence: 44.8
+            rating: 29.1
+            trainingScore: 68.2
+          - number: 4
+            name: "モリノヤマセミ"
+            finishRank: 4
+            placeProb: 0.378
+            speed: 45.5
+            guts: 66
+            intelligence: 62.2
+            rating: 43.4
+            trainingScore: 52.8
+          - number: 5
+            name: "ナナレイ"
+            finishRank: 10
+            placeProb: 0.09
+            speed: 55.3
+            stamina: 60
+            power: 58.6
+            guts: 44.6
+            intelligence: 27
+            rating: 40.2
+            trainingScore: 48.7
+          - number: 6
+            name: "ルナディアナ"
+            finishRank: 7
+            placeProb: 0.115
+            speed: 47.1
+            power: 35.7
+            guts: 39.8
+            intelligence: 43.6
+            rating: 41.9
+            trainingScore: 60.4
+          - number: 7
+            name: "エクセルスカイ"
+            finishRank: 6
+            placeProb: 0.128
+            speed: 40.9
+            intelligence: 53.4
+            rating: 38.6
+            trainingScore: 56.5
+          - number: 8
+            name: "フルールブランシュ"
+            finishRank: 9
+            placeProb: 0.118
+            speed: 69.6
+            intelligence: 53.4
+            rating: 43.4
+            trainingScore: 42.7
+          - number: 9
+            name: "レイロウレンズ"
+            finishRank: 12
+            placeProb: 0.101
+            speed: 63.2
+            intelligence: 53.4
+            rating: 42.7
+            trainingScore: 39.7
+          - number: 10
+            name: "キタノレイナ"
+            finishRank: 16
+            placeProb: 0.043
+            speed: 55.5
+            intelligence: 54.7
+            rating: 34.8
+            trainingScore: 33.6
+          - number: 11
+            name: "フロッピーディスク"
+            finishRank: 8
+            placeProb: 0.085
+            speed: 39
+            intelligence: 39
+            rating: 29.9
+            trainingScore: 52.9
+          - number: 12
+            name: "エレクトス"
+            finishRank: 3
+            placeProb: 0.443
+            speed: 58.7
+            power: 43.4
+            intelligence: 54.7
+            rating: 43.6
+            trainingScore: 45.9
+          - number: 13
+            name: "フェスティヴガッツ"
+            finishRank: 1
+            placeProb: 0.465
+            speed: 55
+            power: 58.8
+            guts: 56.1
+            intelligence: 56
+            rating: 46.9
+            trainingScore: 38.1
+          - number: 14
+            name: "ソラニワラエバ"
+            finishRank: 2
+            placeProb: 0.443
+            speed: 59.7
+            power: 61.6
+            guts: 54.2
+            intelligence: 65.5
+            rating: 42.7
+            trainingScore: 57.2
+          - number: 15
+            name: "ベアフラッシュ"
+            finishRank: 5
+            placeProb: 0.375
+            speed: 50
+            guts: 54.7
+            intelligence: 60.9
+            rating: 45
+            trainingScore: 64.7
+          - number: 16
+            name: "アヘッドオブオール"
+            finishRank: 13
+            placeProb: 0.045
+            speed: 29.7
+            intelligence: 39
+            rating: 26
+            trainingScore: 55.1
+        marks:
+          "◎": "13 フェスティヴガッツ"
+          "〇": "14 ソラニワラエバ"
+          "▲": "12 エレクトス"
+          "★": "4 モリノヤマセミ"
+          "△": "15 ベアフラッシュ"
+        bets:
+          - "単勝 13"
+          - "単勝 12"
+          - "単勝 14"
+          - "単勝 15"
+          - "単勝 4"
+          - "馬連 12-13"
+          - "馬連 13-14"
+          - "馬連 12-14"
+          - "馬連 13-15"
+          - "馬連 4-13"
+          - "馬単 13-14"
+          - "馬単 13-12"
+          - "馬単 12-13"
+          - "馬単 12-14"
+          - "馬単 13-4"
+          - "ワイド 12-13"
+          - "ワイド 12-14"
+          - "ワイド 13-14"
+          - "3連複 12-13-14"
+          - "3連複 4-13-14"
+          - "3連複 4-12-13"
+          - "3連複 13-14-15"
+          - "3連複 12-13-15"
+          - "3連単 13-12-14"
+          - "3連単 12-13-14"
+          - "3連単 13-14-12"
+          - "3連単 12-14-13"
+          - "3連単 13-14-4"
+      - number: 2
+        status: "事前"
+        confidence: 0.17
+        className: "未勝利"
+        name: "2歳未勝利"
+        course: "ダート1800m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "デルマシナノ"
+            finishRank: 11
+            placeProb: 0.11
+            trainingScore: 24.4
+          - number: 2
+            name: "ガンサルート"
+            finishRank: 2
+            placeProb: 0.404
+            speed: 50.1
+            guts: 48.5
+            intelligence: 51.6
+            rating: 42.5
+            trainingScore: 51.5
+          - number: 3
+            name: "キョウエイシャトル"
+            finishRank: 12
+            placeProb: 0.106
+            speed: 61.9
+            power: 50.1
+            intelligence: 54.1
+            rating: 40.9
+            trainingScore: 44.2
+          - number: 4
+            name: "サスケソルトバーン"
+            finishRank: 15
+            placeProb: 0.079
+            speed: 51.1
+            power: 59
+            intelligence: 65.8
+            rating: 42.2
+            trainingScore: 34.2
+          - number: 5
+            name: "ウインドピット"
+            finishRank: 9
+            placeProb: 0.18
+            speed: 48.8
+            guts: 52.5
+            intelligence: 54.1
+            rating: 42.3
+            trainingScore: 57.6
+          - number: 6
+            name: "プッシュザボタン"
+            finishRank: 14
+            placeProb: 0.096
+            speed: 62.6
+            power: 51.1
+            intelligence: 54.1
+            rating: 35.8
+            trainingScore: 48.6
+          - number: 7
+            name: "ジェイエルバージ"
+            finishRank: 4
+            placeProb: 0.299
+            speed: 54.3
+            intelligence: 29.7
+            rating: 45.3
+            trainingScore: 64
+          - number: 8
+            name: "サイモントレノ"
+            finishRank: 16
+            placeProb: 0.106
+            speed: 46.6
+            power: 53
+            intelligence: 34.6
+            rating: 41.5
+            trainingScore: 40.7
+          - number: 9
+            name: "ニシノツムジカゼ"
+            finishRank: 10
+            placeProb: 0.103
+            speed: 42.7
+            power: 29.9
+            guts: 59.1
+            intelligence: 49.9
+            rating: 36.9
+            trainingScore: 57.7
+          - number: 10
+            name: "イチロケンソウ"
+            finishRank: 8
+            placeProb: 0.169
+            speed: 48.1
+            guts: 58.3
+            intelligence: 54.1
+            rating: 41.9
+            trainingScore: 52.3
+          - number: 11
+            name: "マイネルユンフェン"
+            finishRank: 3
+            placeProb: 0.294
+            speed: 56.2
+            power: 64.8
+            intelligence: 29.7
+            rating: 37.2
+            trainingScore: 60.9
+          - number: 12
+            name: "ナックドリーム"
+            finishRank: 1
+            placeProb: 0.351
+            speed: 50.2
+            intelligence: 54.1
+            rating: 47
+            trainingScore: 52.2
+          - number: 13
+            name: "ニシノイブシギン"
+            finishRank: 5
+            placeProb: 0.32
+            speed: 57
+            intelligence: 51.6
+            rating: 44.9
+            trainingScore: 50.4
+          - number: 14
+            name: "ルミエールノット"
+            finishRank: 7
+            placeProb: 0.127
+            speed: 55.7
+            power: 51.2
+            intelligence: 55.9
+            rating: 39.9
+            trainingScore: 46.3
+          - number: 15
+            name: "キャミソール"
+            finishRank: 13
+            placeProb: 0.077
+            speed: 18.8
+            intelligence: 54.1
+            rating: 33
+            trainingScore: 58.5
+          - number: 16
+            name: "ポッドトリガー"
+            finishRank: 6
+            placeProb: 0.181
+            speed: 45.8
+            power: 40.9
+            guts: 31.6
+            intelligence: 56.7
+            rating: 39.8
+            trainingScore: 56.6
+        marks:
+          "◎": "12 ナックドリーム"
+          "〇": "2 ガンサルート"
+          "▲": "11 マイネルユンフェン"
+          "★": "13 ニシノイブシギン"
+          "△": "7 ジェイエルバージ"
+        bets:
+          - "単勝 2"
+          - "単勝 12"
+          - "単勝 13"
+          - "単勝 7"
+          - "単勝 11"
+          - "馬連 2-12"
+          - "馬連 2-13"
+          - "馬連 2-7"
+          - "馬連 2-11"
+          - "馬連 12-13"
+          - "馬単 2-12"
+          - "馬単 2-13"
+          - "馬単 12-2"
+          - "馬単 2-7"
+          - "馬単 2-11"
+          - "ワイド 2-12"
+          - "ワイド 2-13"
+          - "ワイド 12-13"
+          - "3連複 2-12-13"
+          - "3連複 2-7-12"
+          - "3連複 2-11-12"
+          - "3連複 2-7-13"
+          - "3連複 2-11-13"
+          - "3連単 2-13-12"
+          - "3連単 2-12-11"
+          - "3連単 2-12-13"
+          - "3連単 2-12-7"
+          - "3連単 2-13-11"
+      - number: 3
+        status: "事前"
+        confidence: 0.24
+        className: "未勝利"
+        name: "2歳未勝利"
+        course: "芝1200m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "カームラディアンス"
+            finishRank: 15
+            placeProb: 0.023
+            speed: 25.7
+            intelligence: 46.3
+            rating: 33.7
+            trainingScore: 39.9
+          - number: 2
+            name: "ゼーゲルン"
+            finishRank: 3
+            placeProb: 0.317
+            speed: 56.1
+            intelligence: 46.3
+            rating: 54
+            trainingScore: 55
+          - number: 3
+            name: "ソーンブッシュ"
+            finishRank: 8
+            placeProb: 0.162
+            guts: 59.4
+            intelligence: 46.3
+            rating: 47.5
+            trainingScore: 34.4
+          - number: 4
+            name: "ジョワリヴレ"
+            finishRank: 1
+            placeProb: 0.539
+            speed: 50.6
+            power: 52.1
+            guts: 57.8
+            intelligence: 74.2
+            rating: 53.7
+            trainingScore: 57.2
+          - number: 5
+            name: "マホロ"
+            finishRank: 16
+            placeProb: 0.016
+            speed: 39.9
+            power: 44.4
+            guts: 25.5
+            intelligence: 52.7
+            rating: 36.8
+            trainingScore: 33.3
+          - number: 6
+            name: "ハットキャッツアイ"
+            finishRank: 7
+            placeProb: 0.207
+            speed: 54
+            intelligence: 46.3
+            rating: 51.6
+            trainingScore: 48.7
+          - number: 7
+            name: "ブランカバローズ"
+            finishRank: 13
+            placeProb: 0.05
+            speed: 41.5
+            power: 43.2
+            guts: 40.7
+            intelligence: 29.7
+            rating: 43.8
+            trainingScore: 56.4
+          - number: 8
+            name: "サンヴァンガード"
+            finishRank: 6
+            placeProb: 0.23
+            speed: 52.8
+            intelligence: 46.3
+            rating: 51.7
+            trainingScore: 34.1
+          - number: 9
+            name: "ファイナルチューブ"
+            finishRank: 12
+            placeProb: 0.057
+            speed: 48.4
+            intelligence: 46.3
+            rating: 42.6
+            trainingScore: 68.8
+          - number: 10
+            name: "パーフェクトゲーム"
+            finishRank: 9
+            placeProb: 0.117
+            speed: 57
+            guts: 57.6
+            intelligence: 49.9
+            rating: 43.5
+            trainingScore: 55.1
+          - number: 11
+            name: "フェロックス"
+            finishRank: 5
+            placeProb: 0.254
+            speed: 56.4
+            guts: 54
+            intelligence: 52.7
+            rating: 50.4
+            trainingScore: 53.9
+          - number: 12
+            name: "メジェグレイス"
+            finishRank: 4
+            placeProb: 0.334
+            speed: 59.8
+            power: 68.6
+            guts: 58.6
+            intelligence: 52.7
+            rating: 53.7
+            trainingScore: 44.7
+          - number: 13
+            name: "エリーオブロンドン"
+            finishRank: 10
+            placeProb: 0.11
+            guts: 47.4
+            intelligence: 46.3
+            rating: 44.1
+            trainingScore: 51.4
+          - number: 14
+            name: "シーラーステート"
+            finishRank: 2
+            placeProb: 0.434
+            speed: 65.2
+            power: 41.6
+            guts: 47.2
+            intelligence: 71.4
+            rating: 47.2
+            trainingScore: 61.2
+          - number: 15
+            name: "キャリングユー"
+            finishRank: 11
+            placeProb: 0.106
+            guts: 51.7
+            intelligence: 46.3
+            rating: 44.1
+            trainingScore: 57.1
+          - number: 16
+            name: "ラスティレッド"
+            finishRank: 14
+            placeProb: 0.042
+            speed: 42.5
+            intelligence: 46.3
+            rating: 34.2
+            trainingScore: 49
+        marks:
+          "◎": "4 ジョワリヴレ"
+          "〇": "14 シーラーステート"
+          "▲": "2 ゼーゲルン"
+          "★": "12 メジェグレイス"
+          "△": "11 フェロックス"
+        bets:
+          - "単勝 4"
+          - "単勝 14"
+          - "単勝 12"
+          - "単勝 2"
+          - "単勝 11"
+          - "馬連 4-14"
+          - "馬連 4-12"
+          - "馬連 2-4"
+          - "馬連 12-14"
+          - "馬連 4-11"
+          - "馬単 14-4"
+          - "馬単 4-14"
+          - "馬単 4-12"
+          - "馬単 4-2"
+          - "馬単 14-12"
+          - "ワイド 4-12"
+          - "ワイド 4-14"
+          - "ワイド 12-14"
+          - "3連複 4-12-14"
+          - "3連複 2-4-14"
+          - "3連複 4-11-14"
+          - "3連複 2-4-12"
+          - "3連複 4-8-14"
+          - "3連単 14-4-12"
+          - "3連単 4-14-12"
+          - "3連単 14-4-2"
+          - "3連単 4-14-2"
+          - "3連単 4-12-14"
+      - number: 4
+        status: "事前"
+        confidence: 0.42
+        className: "1勝クラス"
+        name: "2歳1勝クラス"
+        course: "ダート1200m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "ソットマツモト"
+            finishRank: 13
+            placeProb: 0.071
+            speed: 48.5
+            power: 59.1
+            guts: 42
+            intelligence: 47
+            rating: 48.2
+            trainingScore: 68.8
+          - number: 2
+            name: "スマートポーション"
+            finishRank: 5
+            placeProb: 0.222
+            speed: 47.1
+            stamina: 67.2
+            power: 49.6
+            guts: 59.7
+            intelligence: 45.6
+            rating: 57.6
+            trainingScore: 48.3
+          - number: 3
+            name: "フィリップヴィル"
+            finishRank: 2
+            placeProb: 0.337
+            speed: 54.8
+            power: 43
+            guts: 53.7
+            intelligence: 53.1
+            rating: 54.9
+            trainingScore: 57.8
+          - number: 4
+            name: "ブルドッグドン"
+            finishRank: 14
+            placeProb: 0.057
+            speed: 33.4
+            power: 48.9
+            guts: 58.8
+            intelligence: 43.7
+            rating: 46.3
+            trainingScore: 58.2
+          - number: 5
+            name: "モミスケ"
+            finishRank: 16
+            placeProb: 0.022
+            speed: 30.1
+            stamina: 45.1
+            power: 80
+            guts: 60.6
+            intelligence: 29
+            rating: 40.9
+            trainingScore: 34.6
+          - number: 6
+            name: "スマートブライド"
+            finishRank: 3
+            placeProb: 0.324
+            speed: 58.4
+            power: 38.6
+            guts: 54.2
+            intelligence: 61.1
+            rating: 57.6
+            trainingScore: 38.5
+          - number: 7
+            name: "ライフイズアソング"
+            finishRank: 8
+            placeProb: 0.154
+            speed: 50.2
+            power: 47.4
+            guts: 55.8
+            intelligence: 56.8
+            rating: 55.3
+            trainingScore: 40.3
+          - number: 8
+            name: "ユウライクスター"
+            finishRank: 1
+            placeProb: 0.767
+            speed: 74.2
+            power: 43.6
+            guts: 47.1
+            intelligence: 45.8
+            rating: 56.3
+            trainingScore: 48.9
+          - number: 9
+            name: "リコルディオーロ"
+            finishRank: 15
+            placeProb: 0.043
+            speed: 48.1
+            power: 38.2
+            guts: 44.4
+            intelligence: 58.5
+            rating: 45.7
+            trainingScore: 62.7
+          - number: 10
+            name: "ジゼルアリーナ"
+            finishRank: 10
+            placeProb: 0.108
+            speed: 47.3
+            power: 58.5
+            guts: 19.1
+            intelligence: 45.8
+            rating: 46.7
+            trainingScore: 43.8
+          - number: 11
+            name: "ポッドビート"
+            finishRank: 6
+            placeProb: 0.206
+            speed: 57.3
+            power: 49.5
+            guts: 53.7
+            intelligence: 52.3
+            rating: 52.7
+            trainingScore: 63.8
+          - number: 12
+            name: "スクワミッシュ"
+            finishRank: 7
+            placeProb: 0.177
+            speed: 49.1
+            stamina: 42.3
+            power: 39.4
+            guts: 58.9
+            intelligence: 45.8
+            rating: 52.4
+            trainingScore: 48.1
+          - number: 13
+            name: "サザンマキシム"
+            finishRank: 9
+            placeProb: 0.119
+            speed: 53.1
+            power: 49.7
+            guts: 51.2
+            intelligence: 67.9
+            rating: 50.9
+            trainingScore: 50.1
+          - number: 14
+            name: "マリノエスプレッソ"
+            finishRank: 11
+            placeProb: 0.08
+            speed: 42.1
+            power: 46.9
+            guts: 51.5
+            intelligence: 46.5
+            rating: 49.7
+            trainingScore: 41.4
+          - number: 15
+            name: "ナイトパイロット"
+            finishRank: 4
+            placeProb: 0.239
+            speed: 59.6
+            power: 57.4
+            guts: 48.9
+            intelligence: 35.5
+            rating: 53.7
+            trainingScore: 56.5
+          - number: 16
+            name: "アレックスケー"
+            finishRank: 12
+            placeProb: 0.075
+            speed: 46.6
+            stamina: 45.4
+            power: 50.1
+            guts: 40.3
+            intelligence: 65.4
+            rating: 50.3
+            trainingScore: 38.3
+        marks:
+          "◎": "8 ユウライクスター"
+          "〇": "3 フィリップヴィル"
+          "▲": "6 スマートブライド"
+          "★": "15 ナイトパイロット"
+          "△": "2 スマートポーション"
+        bets:
+          - "単勝 8"
+          - "単勝 3"
+          - "単勝 6"
+          - "単勝 15"
+          - "単勝 2"
+          - "馬連 3-8"
+          - "馬連 6-8"
+          - "馬連 8-15"
+          - "馬連 2-8"
+          - "馬連 8-11"
+          - "馬単 8-3"
+          - "馬単 8-6"
+          - "馬単 8-15"
+          - "馬単 8-2"
+          - "馬単 3-8"
+          - "ワイド 3-6"
+          - "ワイド 3-8"
+          - "ワイド 6-8"
+          - "3連複 3-6-8"
+          - "3連複 3-8-15"
+          - "3連複 6-8-15"
+          - "3連複 2-3-8"
+          - "3連複 2-6-8"
+          - "3連単 8-6-3"
+          - "3連単 8-3-6"
+          - "3連単 8-3-15"
+          - "3連単 8-6-15"
+          - "3連単 8-3-11"
+      - number: 5
+        status: "事前"
+        confidence: 0.26
+        className: "新馬"
+        name: "2歳新馬"
+        course: "ダート1800m"
+        runners: 15
+        horses:
+          - number: 1
+            name: "マカパシオン"
+            finishRank: 1
+            placeProb: 0.592
+            trainingScore: 52.5
+          - number: 2
+            name: "メタエンドーツダ"
+            finishRank: 4
+            placeProb: 0.295
+            trainingScore: 55.1
+          - number: 3
+            name: "ドームツアー"
+            finishRank: 5
+            placeProb: 0.311
+            trainingScore: 56.5
+          - number: 4
+            name: "シエログラーナ"
+            finishRank: 14
+            placeProb: 0.057
+            trainingScore: 55.8
+          - number: 5
+            name: "ペイシャックス"
+            finishRank: 13
+            placeProb: 0.087
+            trainingScore: 39.8
+          - number: 6
+            name: "サー"
+            finishRank: 6
+            placeProb: 0.168
+            trainingScore: 55.7
+          - number: 7
+            name: "レッツプレイ"
+            finishRank: 10
+            placeProb: 0.088
+            trainingScore: 57.9
+          - number: 8
+            name: "サスケアラシ"
+            finishRank: 15
+            placeProb: 0.04
+            trainingScore: 28.9
+          - number: 9
+            name: "チイカマ"
+            finishRank: 8
+            placeProb: 0.111
+            trainingScore: 37.9
+          - number: 10
+            name: "グリュックスクレー"
+            finishRank: 3
+            placeProb: 0.378
+            trainingScore: 42.5
+          - number: 11
+            name: "クローズコール"
+            finishRank: 12
+            placeProb: 0.094
+            trainingScore: 56.1
+          - number: 12
+            name: "マーゴットデザイア"
+            finishRank: 7
+            placeProb: 0.136
+            trainingScore: 40.9
+          - number: 13
+            name: "アイオブザタイガー"
+            finishRank: 2
+            placeProb: 0.45
+            trainingScore: 54.3
+          - number: 14
+            name: "ファイアバレット"
+            finishRank: 11
+            placeProb: 0.09
+            trainingScore: 46.3
+          - number: 15
+            name: "アイファーカインド"
+            finishRank: 9
+            placeProb: 0.103
+            trainingScore: 69.8
+        marks:
+          "◎": "1 マカパシオン"
+          "〇": "13 アイオブザタイガー"
+          "▲": "10 グリュックスクレー"
+          "★": "3 ドームツアー"
+          "△": "2 メタエンドーツダ"
+        bets:
+          - "単勝 1"
+          - "単勝 13"
+          - "単勝 10"
+          - "単勝 3"
+          - "単勝 2"
+          - "馬連 1-13"
+          - "馬連 1-10"
+          - "馬連 1-3"
+          - "馬連 1-2"
+          - "馬連 10-13"
+          - "馬単 1-13"
+          - "馬単 13-1"
+          - "馬単 1-10"
+          - "馬単 10-1"
+          - "馬単 1-3"
+          - "ワイド 1-10"
+          - "ワイド 1-13"
+          - "ワイド 10-13"
+          - "3連複 1-10-13"
+          - "3連複 1-3-13"
+          - "3連複 1-2-13"
+          - "3連複 1-3-10"
+          - "3連複 1-2-10"
+          - "3連単 1-13-10"
+          - "3連単 1-10-13"
+          - "3連単 13-1-10"
+          - "3連単 1-13-2"
+          - "3連単 10-1-13"
+      - number: 6
+        status: "事前"
+        confidence: 0.35
+        className: "新馬"
+        name: "2歳新馬"
+        course: "芝2000m"
+        runners: 14
+        horses:
+          - number: 1
+            name: "ホウオウシャンテ"
+            finishRank: 6
+            placeProb: 0.226
+            trainingScore: 56.2
+          - number: 2
+            name: "ディヴァインスペル"
+            finishRank: 1
+            placeProb: 0.702
+            trainingScore: 46.9
+          - number: 3
+            name: "サトノオールイン"
+            finishRank: 5
+            placeProb: 0.257
+            trainingScore: 47.9
+          - number: 4
+            name: "ヒーラーズゴールド"
+            finishRank: 9
+            placeProb: 0.111
+            trainingScore: 55.6
+          - number: 5
+            name: "スタニングシーン"
+            finishRank: 8
+            placeProb: 0.133
+            trainingScore: 62.9
+          - number: 6
+            name: "ノルンズクラウン"
+            finishRank: 4
+            placeProb: 0.31
+            trainingScore: 38.3
+          - number: 7
+            name: "ティアンバンダム"
+            finishRank: 7
+            placeProb: 0.141
+            trainingScore: 64.4
+          - number: 8
+            name: "アヴィーヴ"
+            finishRank: 13
+            placeProb: 0.055
+            trainingScore: 50
+          - number: 9
+            name: "ブライトレジーナ"
+            finishRank: 3
+            placeProb: 0.331
+            trainingScore: 46.9
+          - number: 10
+            name: "ハールマーキー"
+            finishRank: 11
+            placeProb: 0.083
+            trainingScore: 49.3
+          - number: 11
+            name: "コスモウィービング"
+            finishRank: 12
+            placeProb: 0.076
+            trainingScore: 58.2
+          - number: 12
+            name: "オールシティキング"
+            finishRank: 2
+            placeProb: 0.447
+            trainingScore: 49.1
+          - number: 13
+            name: "スプリングモア"
+            finishRank: 10
+            placeProb: 0.087
+            trainingScore: 51.4
+          - number: 14
+            name: "マーゴットジョイア"
+            finishRank: 14
+            placeProb: 0.04
+            trainingScore: 23.1
+        marks:
+          "◎": "2 ディヴァインスペル"
+          "〇": "12 オールシティキング"
+          "▲": "9 ブライトレジーナ"
+          "★": "6 ノルンズクラウン"
+          "△": "3 サトノオールイン"
+        bets:
+          - "単勝 2"
+          - "単勝 12"
+          - "単勝 9"
+          - "単勝 6"
+          - "単勝 3"
+          - "馬連 2-12"
+          - "馬連 2-9"
+          - "馬連 2-6"
+          - "馬連 2-3"
+          - "馬連 1-2"
+          - "馬単 2-12"
+          - "馬単 12-2"
+          - "馬単 2-9"
+          - "馬単 2-6"
+          - "馬単 2-3"
+          - "ワイド 2-9"
+          - "ワイド 2-12"
+          - "ワイド 9-12"
+          - "3連複 2-9-12"
+          - "3連複 2-6-12"
+          - "3連複 2-3-12"
+          - "3連複 1-2-12"
+          - "3連複 2-6-9"
+          - "3連単 2-12-9"
+          - "3連単 2-12-6"
+          - "3連単 12-2-9"
+          - "3連単 2-9-12"
+          - "3連単 2-12-3"
+      - number: 7
+        status: "事前"
+        confidence: 0.21
+        className: "1勝クラス"
+        name: "1勝クラス"
+        course: "ダート1200m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "アイアンパイク"
+            finishRank: 1
+            placeProb: 0.575
+            speed: 54.3
+            stamina: 43.4
+            power: 55.1
+            guts: 65.3
+            intelligence: 52.7
+            rating: 57.1
+            trainingScore: 57.5
+          - number: 2
+            name: "シュヴァルツシルト"
+            finishRank: 7
+            placeProb: 0.166
+            speed: 43.9
+            stamina: 45.3
+            power: 45.7
+            guts: 44.6
+            intelligence: 49.2
+            rating: 49.3
+            trainingScore: 42.8
+          - number: 3
+            name: "トモジャシーマ"
+            finishRank: 5
+            placeProb: 0.208
+            speed: 65.7
+            stamina: 74.6
+            power: 52.3
+            guts: 59.8
+            intelligence: 70.7
+            rating: 56.9
+            trainingScore: 53.9
+          - number: 4
+            name: "スタームーンナイト"
+            finishRank: 2
+            placeProb: 0.493
+            speed: 27
+            stamina: 48.9
+            power: 61.4
+            guts: 42.8
+            intelligence: 42.7
+            rating: 49.3
+            trainingScore: 55.9
+          - number: 5
+            name: "グレーターバーチュ"
+            finishRank: 13
+            placeProb: 0.033
+            speed: 39.1
+            stamina: 41.8
+            power: 49.1
+            guts: 36.7
+            intelligence: 40.9
+            rating: 48.7
+            trainingScore: 59.7
+          - number: 6
+            name: "ナインオブレター"
+            finishRank: 15
+            placeProb: 0.024
+            speed: 42.1
+            stamina: 48.4
+            power: 57.9
+            guts: 49.2
+            intelligence: 61.9
+            rating: 46.8
+            trainingScore: 47.1
+          - number: 7
+            name: "トップマジシャン"
+            finishRank: 12
+            placeProb: 0.029
+            speed: 51.9
+            stamina: 48
+            power: 60.7
+            intelligence: 44.8
+            rating: 43.6
+            trainingScore: 49.3
+          - number: 8
+            name: "ゲームカレンダー"
+            finishRank: 9
+            placeProb: 0.124
+            speed: 50.5
+            stamina: 51.8
+            power: 50.9
+            guts: 63.2
+            intelligence: 54
+            rating: 53.2
+            trainingScore: 53.9
+          - number: 9
+            name: "アンプイットアップ"
+            finishRank: 8
+            placeProb: 0.154
+            speed: 41.8
+            stamina: 33.8
+            power: 52.2
+            guts: 35.6
+            intelligence: 42.1
+            rating: 46.2
+            trainingScore: 44.8
+          - number: 10
+            name: "ロードトライデント"
+            finishRank: 3
+            placeProb: 0.379
+            speed: 49.9
+            stamina: 41.1
+            power: 41
+            guts: 48.7
+            intelligence: 45.4
+            rating: 51.3
+            trainingScore: 56.3
+          - number: 11
+            name: "スペルビア"
+            finishRank: 14
+            placeProb: 0.028
+            speed: 56.4
+            stamina: 60.3
+            power: 61.2
+            intelligence: 42.9
+            rating: 47.3
+            trainingScore: 54.4
+          - number: 12
+            name: "ホウオウザロイヤル"
+            finishRank: 4
+            placeProb: 0.449
+            speed: 70.4
+            power: 36.9
+            guts: 58.5
+            intelligence: 44.9
+            rating: 52.7
+            trainingScore: 46.7
+          - number: 13
+            name: "ミスタートントン"
+            finishRank: 6
+            placeProb: 0.179
+            speed: 53.3
+            stamina: 46.8
+            power: 45.6
+            guts: 59.3
+            intelligence: 72.8
+            rating: 47.9
+            trainingScore: 26.6
+          - number: 14
+            name: "ケイツープラ"
+            finishRank: 11
+            placeProb: 0.069
+            speed: 49.7
+            stamina: 62.9
+            power: 64.5
+            guts: 57.1
+            intelligence: 51.5
+            rating: 49.1
+            trainingScore: 70
+          - number: 15
+            name: "ノボリフジ"
+            finishRank: 10
+            placeProb: 0.084
+            speed: 56.5
+            stamina: 59.3
+            power: 28.8
+            guts: 41.2
+            intelligence: 45
+            rating: 54
+            trainingScore: 33.5
+          - number: 16
+            name: "カップッチョ"
+            finishRank: 16
+            placeProb: 0.007
+            speed: 47.3
+            stamina: 43.6
+            power: 36.7
+            guts: 38
+            intelligence: 38.5
+            rating: 38.4
+            trainingScore: 47.5
+        marks:
+          "◎": "1 アイアンパイク"
+          "〇": "4 スタームーンナイト"
+          "▲": "10 ロードトライデント"
+          "★": "12 ホウオウザロイヤル"
+          "△": "3 トモジャシーマ"
+        bets:
+          - "単勝 1"
+          - "単勝 4"
+          - "単勝 12"
+          - "単勝 10"
+          - "単勝 3"
+          - "馬連 1-4"
+          - "馬連 1-12"
+          - "馬連 4-12"
+          - "馬連 1-10"
+          - "馬連 4-10"
+          - "馬単 4-1"
+          - "馬単 1-4"
+          - "馬単 1-12"
+          - "馬単 12-1"
+          - "馬単 4-12"
+          - "ワイド 1-4"
+          - "ワイド 1-12"
+          - "ワイド 4-12"
+          - "3連複 1-4-12"
+          - "3連複 1-4-10"
+          - "3連複 1-10-12"
+          - "3連複 4-10-12"
+          - "3連複 1-3-4"
+          - "3連単 4-1-12"
+          - "3連単 4-1-10"
+          - "3連単 4-12-1"
+          - "3連単 1-4-12"
+          - "3連単 1-12-4"
+      - number: 8
+        status: "事前"
+        confidence: 0.34
+        className: "2勝クラス"
+        name: "ハッピーエンドカップ"
+        course: "ダート1800m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "ナイトスラッガー"
+            finishRank: 6
+            placeProb: 0.204
+            speed: 61.5
+            stamina: 59.1
+            power: 41
+            guts: 54.1
+            intelligence: 57.8
+            rating: 62.2
+            trainingScore: 38.4
+          - number: 2
+            name: "バートラガッツ"
+            finishRank: 1
+            placeProb: 0.601
+            speed: 47.5
+            power: 32.1
+            guts: 49.2
+            intelligence: 35.4
+            rating: 59.5
+            trainingScore: 55.6
+          - number: 3
+            name: "ホウキボシ"
+            finishRank: 3
+            placeProb: 0.357
+            speed: 51.9
+            stamina: 66.3
+            power: 34.1
+            guts: 49.6
+            intelligence: 61
+            rating: 60.4
+            trainingScore: 51.1
+          - number: 4
+            name: "ファンタイムギフト"
+            finishRank: 13
+            placeProb: 0.077
+            speed: 52.6
+            stamina: 44.7
+            power: 53.8
+            guts: 35.9
+            intelligence: 49.4
+            rating: 59.6
+            trainingScore: 52.2
+          - number: 5
+            name: "タイヨウフレア"
+            finishRank: 16
+            placeProb: 0.02
+            speed: 44.7
+            stamina: 39.9
+            power: 45.7
+            guts: 60.1
+            intelligence: 56.1
+            rating: 52
+            trainingScore: 48.3
+          - number: 6
+            name: "ユイノマチブセ"
+            finishRank: 12
+            placeProb: 0.079
+            speed: 49.9
+            stamina: 52.2
+            power: 59.7
+            guts: 39.4
+            intelligence: 44.9
+            rating: 59.4
+            trainingScore: 54.9
+          - number: 7
+            name: "ウリズンベー"
+            finishRank: 2
+            placeProb: 0.427
+            speed: 47.1
+            stamina: 57.5
+            power: 53.1
+            guts: 65.5
+            intelligence: 65.3
+            rating: 62.6
+            trainingScore: 49.7
+          - number: 8
+            name: "アイファーシャドー"
+            finishRank: 11
+            placeProb: 0.08
+            speed: 57
+            stamina: 63.8
+            power: 50.3
+            guts: 56.4
+            intelligence: 36.6
+            rating: 58.1
+            trainingScore: 60.5
+          - number: 9
+            name: "アオハルブルース"
+            finishRank: 8
+            placeProb: 0.168
+            speed: 39.1
+            stamina: 44.5
+            power: 65.1
+            guts: 50.7
+            intelligence: 28.4
+            rating: 58.3
+            trainingScore: 54.2
+          - number: 10
+            name: "ステラスペース"
+            finishRank: 15
+            placeProb: 0.072
+            speed: 32.6
+            stamina: 44.4
+            power: 47.9
+            guts: 26.2
+            intelligence: 43.8
+            rating: 48.8
+            trainingScore: 56.1
+          - number: 11
+            name: "フクチャントウメイ"
+            finishRank: 14
+            placeProb: 0.066
+            speed: 50
+            stamina: 64.8
+            power: 42.8
+            guts: 60.2
+            intelligence: 57.7
+            rating: 58.8
+            trainingScore: 45.7
+          - number: 12
+            name: "レッドベルダンス"
+            finishRank: 10
+            placeProb: 0.102
+            speed: 61.3
+            stamina: 44.7
+            power: 56
+            guts: 55.9
+            intelligence: 59.9
+            rating: 60.7
+            trainingScore: 46.3
+          - number: 13
+            name: "コンティオ"
+            finishRank: 7
+            placeProb: 0.151
+            speed: 27.1
+            power: 68.7
+            guts: 48.2
+            intelligence: 44.9
+            rating: 57.1
+            trainingScore: 25.1
+          - number: 14
+            name: "カゼノタカトシ"
+            finishRank: 5
+            placeProb: 0.191
+            speed: 55.9
+            stamina: 43
+            power: 42.9
+            guts: 46.8
+            intelligence: 50.3
+            rating: 60.9
+            trainingScore: 48.5
+          - number: 15
+            name: "バードウォッチャー"
+            finishRank: 9
+            placeProb: 0.167
+            speed: 57.4
+            stamina: 36.8
+            power: 59.3
+            guts: 41.7
+            intelligence: 53.5
+            rating: 61.1
+            trainingScore: 41.2
+          - number: 16
+            name: "ハクシンブライアン"
+            finishRank: 4
+            placeProb: 0.239
+            speed: 64.2
+            stamina: 38.3
+            power: 47.5
+            guts: 60.1
+            intelligence: 55
+            rating: 64.4
+            trainingScore: 72.4
+        marks:
+          "◎": "2 バートラガッツ"
+          "〇": "7 ウリズンベー"
+          "▲": "3 ホウキボシ"
+          "★": "16 ハクシンブライアン"
+          "△": "1 ナイトスラッガー"
+        bets:
+          - "単勝 2"
+          - "単勝 7"
+          - "単勝 3"
+          - "単勝 16"
+          - "単勝 1"
+          - "馬連 2-7"
+          - "馬連 2-3"
+          - "馬連 2-16"
+          - "馬連 1-2"
+          - "馬連 3-7"
+          - "馬単 2-7"
+          - "馬単 2-3"
+          - "馬単 7-2"
+          - "馬単 2-16"
+          - "馬単 2-1"
+          - "ワイド 2-3"
+          - "ワイド 2-7"
+          - "ワイド 3-7"
+          - "3連複 2-3-7"
+          - "3連複 2-7-16"
+          - "3連複 1-2-7"
+          - "3連複 2-3-16"
+          - "3連複 2-7-14"
+          - "3連単 2-7-3"
+          - "3連単 2-3-7"
+          - "3連単 7-2-3"
+          - "3連単 2-7-16"
+          - "3連単 2-3-16"
+      - number: 9
+        status: "事前"
+        confidence: 0.39
+        className: "2勝クラス"
+        name: "グッドラックハンデキャップ"
+        course: "芝2500m"
+        runners: 14
+        horses:
+          - number: 1
+            name: "ラーシャローム"
+            finishRank: 8
+            placeProb: 0.109
+            speed: 49.6
+            stamina: 45.5
+            power: 49.7
+            guts: 47.8
+            intelligence: 38.6
+            rating: 59
+            trainingScore: 45.4
+          - number: 2
+            name: "ビップチェイス"
+            finishRank: 14
+            placeProb: 0.041
+            speed: 30.1
+            stamina: 59.6
+            power: 37.7
+            guts: 37
+            intelligence: 33
+            rating: 49.2
+            trainingScore: 57.4
+          - number: 3
+            name: "ピックデムッシュ"
+            finishRank: 2
+            placeProb: 0.499
+            speed: 41.8
+            stamina: 30.6
+            power: 47.3
+            guts: 61.1
+            intelligence: 43.8
+            rating: 58.4
+            trainingScore: 57.7
+          - number: 4
+            name: "レイヤードレッド"
+            finishRank: 9
+            placeProb: 0.074
+            speed: 45.8
+            stamina: 41.5
+            power: 55.7
+            guts: 47
+            intelligence: 49.5
+            rating: 55.5
+            trainingScore: 45.9
+          - number: 5
+            name: "エーデルゼーレ"
+            finishRank: 1
+            placeProb: 0.792
+            speed: 52.3
+            stamina: 58.1
+            power: 64.6
+            guts: 60.5
+            intelligence: 53
+            rating: 59.5
+            trainingScore: 49.5
+          - number: 6
+            name: "カレンラップスター"
+            finishRank: 5
+            placeProb: 0.245
+            speed: 57.8
+            stamina: 54.3
+            power: 49.9
+            guts: 41.2
+            intelligence: 44.9
+            rating: 60
+            trainingScore: 46.8
+          - number: 7
+            name: "ウインマイルート"
+            finishRank: 11
+            placeProb: 0.051
+            speed: 57.8
+            stamina: 46.9
+            power: 48.8
+            guts: 52.8
+            intelligence: 44.4
+            rating: 56.6
+            trainingScore: 52.5
+          - number: 8
+            name: "イブキ"
+            finishRank: 3
+            placeProb: 0.381
+            speed: 59
+            stamina: 62.2
+            power: 36.6
+            guts: 54.2
+            intelligence: 66.8
+            rating: 59.5
+            trainingScore: 40
+          - number: 9
+            name: "シャドウマスター"
+            finishRank: 7
+            placeProb: 0.126
+            speed: 72.3
+            stamina: 59.3
+            power: 47
+            guts: 26.6
+            intelligence: 66.5
+            rating: 48.4
+            trainingScore: 66
+          - number: 10
+            name: "セイウンパシュート"
+            finishRank: 10
+            placeProb: 0.057
+            speed: 52.6
+            stamina: 36.4
+            power: 51.9
+            guts: 42
+            intelligence: 62.1
+            rating: 49.7
+            trainingScore: 25.8
+          - number: 11
+            name: "ヴァイザーバルコ"
+            finishRank: 13
+            placeProb: 0.053
+            speed: 44
+            stamina: 36.3
+            power: 57.6
+            guts: 55.3
+            intelligence: 53.2
+            rating: 60
+            trainingScore: 61.7
+          - number: 12
+            name: "ジュンライデン"
+            finishRank: 6
+            placeProb: 0.228
+            speed: 52.6
+            stamina: 58.7
+            power: 56.2
+            guts: 56.2
+            intelligence: 41.2
+            rating: 58.7
+            trainingScore: 58.6
+          - number: 13
+            name: "ハイラント"
+            finishRank: 12
+            placeProb: 0.043
+            speed: 37.7
+            stamina: 57.4
+            power: 29.7
+            guts: 55
+            intelligence: 45.2
+            rating: 51.9
+            trainingScore: 51.5
+          - number: 14
+            name: "ヤマニンヘルシェ"
+            finishRank: 4
+            placeProb: 0.301
+            speed: 46.6
+            stamina: 53.3
+            power: 67.2
+            guts: 63.4
+            intelligence: 57.9
+            rating: 60.8
+            trainingScore: 41.1
+        marks:
+          "◎": "5 エーデルゼーレ"
+          "〇": "3 ピックデムッシュ"
+          "▲": "8 イブキ"
+          "★": "14 ヤマニンヘルシェ"
+          "△": "6 カレンラップスター"
+        bets:
+          - "単勝 5"
+          - "単勝 3"
+          - "単勝 8"
+          - "単勝 14"
+          - "単勝 6"
+          - "馬連 3-5"
+          - "馬連 5-8"
+          - "馬連 5-14"
+          - "馬連 5-6"
+          - "馬連 5-12"
+          - "馬単 5-3"
+          - "馬単 3-5"
+          - "馬単 5-8"
+          - "馬単 5-14"
+          - "馬単 8-5"
+          - "ワイド 3-5"
+          - "ワイド 3-8"
+          - "ワイド 5-8"
+          - "3連複 3-5-8"
+          - "3連複 3-5-14"
+          - "3連複 3-5-6"
+          - "3連複 3-5-12"
+          - "3連複 5-8-14"
+          - "3連単 5-3-8"
+          - "3連単 5-8-3"
+          - "3連単 5-3-14"
+          - "3連単 3-5-8"
+          - "3連単 3-5-14"
+      - number: 10
+        status: "事前"
+        confidence: 0.38
+        className: "3勝クラス"
+        name: "２０２６フェアウェルステークス"
+        course: "ダート1200m"
+        runners: 13
+        horses:
+          - number: 1
+            name: "タカネノハナコサン"
+            finishRank: 4
+            placeProb: 0.25
+            speed: 47.1
+            stamina: 45.2
+            power: 66.6
+            guts: 44
+            intelligence: 45.1
+            rating: 64.1
+            trainingScore: 63.3
+          - number: 2
+            name: "パルデンス"
+            finishRank: 12
+            placeProb: 0.057
+            speed: 51.4
+            stamina: 55.2
+            power: 59.3
+            guts: 47.1
+            intelligence: 48.3
+            rating: 54.4
+            trainingScore: 48.7
+          - number: 3
+            name: "ハードセルツァー"
+            finishRank: 1
+            placeProb: 0.757
+            speed: 61.5
+            stamina: 48.6
+            power: 55.9
+            guts: 64.3
+            intelligence: 64.8
+            rating: 66.5
+            trainingScore: 40.8
+          - number: 4
+            name: "スプランドゥール"
+            finishRank: 9
+            placeProb: 0.11
+            speed: 56.2
+            stamina: 46
+            power: 30.6
+            guts: 53.1
+            intelligence: 58
+            rating: 60.2
+            trainingScore: 49.3
+          - number: 5
+            name: "ウィステリアリヴァ"
+            finishRank: 8
+            placeProb: 0.156
+            speed: 37.7
+            stamina: 48.7
+            power: 53.2
+            guts: 31.5
+            intelligence: 56.4
+            rating: 58.3
+            trainingScore: 31.1
+          - number: 6
+            name: "イノセントキャット"
+            finishRank: 2
+            placeProb: 0.536
+            speed: 66.1
+            stamina: 41.5
+            power: 46.5
+            guts: 59.4
+            intelligence: 51
+            rating: 69.1
+            trainingScore: 69.1
+          - number: 7
+            name: "キャリーグレイス"
+            finishRank: 5
+            placeProb: 0.194
+            speed: 51.5
+            stamina: 45.9
+            power: 44.3
+            guts: 58.6
+            intelligence: 43.1
+            rating: 60.2
+            trainingScore: 58.2
+          - number: 8
+            name: "ロサンゼルス"
+            finishRank: 11
+            placeProb: 0.092
+            speed: 40.6
+            stamina: 31.2
+            power: 38.4
+            guts: 44.8
+            intelligence: 40.7
+            rating: 50.8
+            trainingScore: 46.5
+          - number: 9
+            name: "ビルカール"
+            finishRank: 10
+            placeProb: 0.102
+            speed: 37
+            stamina: 57.4
+            power: 52.4
+            guts: 42.9
+            intelligence: 25.9
+            rating: 56
+            trainingScore: 50.6
+          - number: 10
+            name: "ショウナンハクウン"
+            finishRank: 7
+            placeProb: 0.149
+            speed: 52.2
+            stamina: 43
+            power: 52.8
+            guts: 56
+            intelligence: 47.7
+            rating: 58
+            trainingScore: 43.1
+          - number: 11
+            name: "タイセイジャスパー"
+            finishRank: 13
+            placeProb: 0.051
+            speed: 43.7
+            stamina: 57.3
+            power: 64.6
+            guts: 37.6
+            intelligence: 49.1
+            rating: 59.7
+            trainingScore: 39.1
+          - number: 12
+            name: "フウセツ"
+            finishRank: 6
+            placeProb: 0.202
+            speed: 38.6
+            stamina: 74.5
+            power: 44.6
+            guts: 45
+            intelligence: 55.8
+            rating: 61.1
+            trainingScore: 52.1
+          - number: 13
+            name: "ワンダラー"
+            finishRank: 3
+            placeProb: 0.344
+            speed: 66.6
+            stamina: 55.6
+            power: 40.8
+            guts: 65.7
+            intelligence: 63.9
+            rating: 62.1
+            trainingScore: 58.1
+        marks:
+          "◎": "3 ハードセルツァー"
+          "〇": "6 イノセントキャット"
+          "▲": "13 ワンダラー"
+          "★": "1 タカネノハナコサン"
+          "△": "12 フウセツ"
+        bets:
+          - "単勝 3"
+          - "単勝 6"
+          - "単勝 13"
+          - "単勝 1"
+          - "単勝 12"
+          - "馬連 3-6"
+          - "馬連 3-13"
+          - "馬連 1-3"
+          - "馬連 3-12"
+          - "馬連 3-7"
+          - "馬単 3-6"
+          - "馬単 6-3"
+          - "馬単 3-13"
+          - "馬単 3-1"
+          - "馬単 13-3"
+          - "ワイド 3-6"
+          - "ワイド 3-13"
+          - "ワイド 6-13"
+          - "3連複 3-6-13"
+          - "3連複 1-3-6"
+          - "3連複 3-6-12"
+          - "3連複 3-6-7"
+          - "3連複 3-5-6"
+          - "3連単 3-6-13"
+          - "3連単 6-3-13"
+          - "3連単 3-13-6"
+          - "3連単 3-6-1"
+          - "3連単 3-6-12"
+      - number: 11
+        status: "事前"
+        confidence: 0.18
+        className: "G1"
+        name: "有馬記念"
+        course: "芝2500m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "クロワデュノール"
+            finishRank: 8
+            placeProb: 0.259
+            speed: 54.2
+            stamina: 48.7
+            power: 50.3
+            guts: 62.5
+            intelligence: 56.7
+            rating: 84.9
+            trainingScore: 38.8
+          - number: 2
+            name: "ダノンデサイル"
+            finishRank: 1
+            placeProb: 0.44
+            speed: 63.3
+            stamina: 61.9
+            power: 46.8
+            guts: 58.4
+            intelligence: 50.6
+            rating: 88.2
+            trainingScore: 54.4
+          - number: 3
+            name: "エコロディノス"
+            finishRank: 13
+            placeProb: 0.077
+            speed: 33.1
+            stamina: 48.7
+            power: 42.3
+            guts: 49.3
+            intelligence: 37.1
+            rating: 76.1
+            trainingScore: 46.8
+          - number: 4
+            name: "アドマイヤテラ"
+            finishRank: 10
+            placeProb: 0.133
+            speed: 47.8
+            stamina: 54.8
+            power: 56.5
+            guts: 48
+            intelligence: 39.8
+            rating: 84.3
+            trainingScore: 64.6
+          - number: 5
+            name: "ファミリータイム"
+            finishRank: 11
+            placeProb: 0.101
+            speed: 51
+            stamina: 56.6
+            power: 55.1
+            guts: 57.7
+            intelligence: 55.3
+            rating: 76.8
+            trainingScore: 55.5
+          - number: 6
+            name: "ヴェルテンベルク"
+            finishRank: 14
+            placeProb: 0.043
+            speed: 49.3
+            stamina: 56.4
+            power: 50.3
+            guts: 42.5
+            intelligence: 67.8
+            rating: 74.7
+            trainingScore: 63.3
+          - number: 7
+            name: "コスモキュランダ"
+            finishRank: 16
+            placeProb: 0.037
+            speed: 24.2
+            stamina: 38.1
+            power: 43.3
+            guts: 31.4
+            intelligence: 43.9
+            rating: 73.3
+            trainingScore: 57.6
+          - number: 8
+            name: "メイショウタバル"
+            finishRank: 9
+            placeProb: 0.149
+            speed: 41.6
+            stamina: 29.6
+            power: 78.8
+            guts: 37.6
+            intelligence: 25.1
+            rating: 82.9
+            trainingScore: 26.8
+          - number: 9
+            name: "スティンガーグラス"
+            finishRank: 7
+            placeProb: 0.184
+            speed: 44.5
+            stamina: 50
+            power: 44.6
+            guts: 62.7
+            intelligence: 41.5
+            rating: 76.1
+            trainingScore: 44.5
+          - number: 10
+            name: "マスカレードボール"
+            finishRank: 2
+            placeProb: 0.427
+            speed: 58.9
+            stamina: 65.7
+            power: 40.7
+            guts: 55.9
+            intelligence: 52.7
+            rating: 84.7
+            trainingScore: 60
+          - number: 11
+            name: "レガレイラ"
+            finishRank: 12
+            placeProb: 0.13
+            speed: 50.3
+            stamina: 57.8
+            power: 40.2
+            guts: 46
+            intelligence: 53.3
+            rating: 80.1
+            trainingScore: 45.9
+          - number: 12
+            name: "ヘデントール"
+            finishRank: 6
+            placeProb: 0.179
+            speed: 58
+            stamina: 59.8
+            power: 52.8
+            guts: 63.3
+            intelligence: 53.5
+            rating: 79.8
+            trainingScore: 42.3
+          - number: 13
+            name: "ロブチェン"
+            finishRank: 4
+            placeProb: 0.293
+            speed: 50
+            stamina: 37.2
+            power: 58.4
+            guts: 42.4
+            intelligence: 52.3
+            rating: 63.4
+            trainingScore: 53.4
+          - number: 14
+            name: "ジュウリョクピエロ"
+            finishRank: 5
+            placeProb: 0.181
+            speed: 55.3
+            stamina: 43.8
+            power: 53.3
+            guts: 57
+            intelligence: 56.5
+            rating: 68.7
+            trainingScore: 55.2
+          - number: 15
+            name: "バステール"
+            finishRank: 3
+            placeProb: 0.297
+            speed: 60.1
+            stamina: 40.9
+            power: 36.4
+            guts: 51.5
+            intelligence: 61.4
+            rating: 65.3
+            trainingScore: 40.7
+          - number: 16
+            name: "ゴリアット"
+            finishRank: 15
+            placeProb: 0.069
+            speed: 58.6
+            guts: 34
+            intelligence: 52.3
+            rating: 86
+        marks:
+          "◎": "2 ダノンデサイル"
+          "〇": "10 マスカレードボール"
+          "▲": "15 バステール"
+          "★": "13 ロブチェン"
+          "△": "1 クロワデュノール"
+        bets:
+          - "単勝 2"
+          - "単勝 10"
+          - "単勝 1"
+          - "単勝 15"
+          - "単勝 13"
+          - "馬連 2-10"
+          - "馬連 2-15"
+          - "馬連 10-15"
+          - "馬連 1-2"
+          - "馬連 2-13"
+          - "馬単 2-10"
+          - "馬単 10-2"
+          - "馬単 15-2"
+          - "馬単 1-2"
+          - "馬単 2-13"
+          - "ワイド 2-10"
+          - "ワイド 2-13"
+          - "ワイド 10-13"
+          - "3連複 2-10-13"
+          - "3連複 2-10-15"
+          - "3連複 1-2-10"
+          - "3連複 2-13-15"
+          - "3連複 2-9-10"
+          - "3連単 2-10-13"
+          - "3連単 10-2-13"
+          - "3連単 15-2-10"
+          - "3連単 2-13-10"
+          - "3連単 2-10-15"
+      - number: 12
+        status: "事前"
+        confidence: 0.27
+        className: "3勝クラス"
+        name: "２０２６ファイナルステークス"
+        course: "芝1600m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "チャンネルトンネル"
+            finishRank: 9
+            placeProb: 0.146
+            speed: 61.1
+            stamina: 56.4
+            power: 50.3
+            guts: 52.8
+            intelligence: 34.6
+            rating: 62.4
+            trainingScore: 48.2
+          - number: 2
+            name: "コートアリシアン"
+            finishRank: 5
+            placeProb: 0.23
+            speed: 57.9
+            stamina: 59.6
+            power: 51
+            guts: 60.5
+            intelligence: 62.7
+            rating: 66.9
+            trainingScore: 53.3
+          - number: 3
+            name: "マクリール"
+            finishRank: 2
+            placeProb: 0.354
+            speed: 52.4
+            stamina: 53.5
+            power: 57.1
+            guts: 66.3
+            intelligence: 63.6
+            rating: 65.1
+            trainingScore: 40
+          - number: 4
+            name: "レオアジャイル"
+            finishRank: 7
+            placeProb: 0.204
+            speed: 45.7
+            stamina: 58.5
+            power: 55.9
+            guts: 52.8
+            intelligence: 55.7
+            rating: 67
+            trainingScore: 58.1
+          - number: 5
+            name: "ロンドボス"
+            finishRank: 6
+            placeProb: 0.218
+            speed: 64.1
+            stamina: 58.4
+            power: 60.3
+            guts: 42.9
+            intelligence: 52.6
+            rating: 60.4
+            trainingScore: 50.9
+          - number: 6
+            name: "コスモアンソロジー"
+            finishRank: 12
+            placeProb: 0.078
+            speed: 46.3
+            stamina: 38.7
+            power: 50.2
+            guts: 48.1
+            intelligence: 49.7
+            rating: 58
+            trainingScore: 41.2
+          - number: 7
+            name: "フライングブレード"
+            finishRank: 14
+            placeProb: 0.03
+            speed: 61.7
+            stamina: 52.7
+            power: 57.8
+            guts: 38.4
+            intelligence: 64.5
+            rating: 58.3
+            trainingScore: 32.3
+          - number: 8
+            name: "ジャサルディア"
+            finishRank: 4
+            placeProb: 0.335
+            speed: 57.1
+            stamina: 56.2
+            power: 52.5
+            guts: 62.4
+            intelligence: 47.8
+            rating: 67.2
+            trainingScore: 44
+          - number: 9
+            name: "ショーマンフリート"
+            finishRank: 13
+            placeProb: 0.043
+            speed: 38.5
+            stamina: 23.3
+            power: 16.1
+            guts: 47.8
+            intelligence: 35
+            rating: 55.9
+            trainingScore: 52.6
+          - number: 10
+            name: "グラニット"
+            finishRank: 15
+            placeProb: 0.021
+            speed: 25.8
+            stamina: 39.5
+            power: 50
+            guts: 33.6
+            intelligence: 44.1
+            rating: 56.6
+            trainingScore: 36.4
+          - number: 11
+            name: "クールデイトナ"
+            finishRank: 8
+            placeProb: 0.198
+            speed: 37
+            power: 60.6
+            guts: 44.3
+            intelligence: 44.4
+            rating: 62.5
+            trainingScore: 55
+          - number: 12
+            name: "クレパスキュラー"
+            finishRank: 1
+            placeProb: 0.566
+            speed: 45.7
+            stamina: 55.9
+            power: 44.3
+            guts: 56.8
+            intelligence: 49.8
+            rating: 63.8
+            trainingScore: 70.4
+          - number: 13
+            name: "インパクトシー"
+            finishRank: 3
+            placeProb: 0.353
+            speed: 56
+            stamina: 43.2
+            power: 52.6
+            guts: 65.2
+            intelligence: 44.5
+            rating: 66.5
+            trainingScore: 63.3
+          - number: 14
+            name: "マテンロウブラボー"
+            finishRank: 11
+            placeProb: 0.104
+            speed: 44.9
+            stamina: 44.7
+            power: 44.2
+            guts: 51.5
+            intelligence: 36.8
+            rating: 61
+            trainingScore: 49.7
+          - number: 15
+            name: "アルデトップガン"
+            finishRank: 10
+            placeProb: 0.105
+            speed: 51.1
+            stamina: 49.1
+            power: 47.6
+            guts: 38.2
+            intelligence: 66.2
+            rating: 61.3
+            trainingScore: 61.6
+          - number: 16
+            name: "ブランデーロック"
+            finishRank: 16
+            placeProb: 0.017
+            speed: 54.6
+            stamina: 60.3
+            power: 49.6
+            guts: 38.3
+            intelligence: 48
+            rating: 59.7
+            trainingScore: 43
+        marks:
+          "◎": "12 クレパスキュラー"
+          "〇": "3 マクリール"
+          "▲": "13 インパクトシー"
+          "★": "8 ジャサルディア"
+          "△": "2 コートアリシアン"
+        bets:
+          - "単勝 12"
+          - "単勝 13"
+          - "単勝 3"
+          - "単勝 8"
+          - "単勝 11"
+          - "馬連 12-13"
+          - "馬連 3-12"
+          - "馬連 8-12"
+          - "馬連 2-12"
+          - "馬連 5-12"
+          - "馬単 12-13"
+          - "馬単 12-3"
+          - "馬単 12-8"
+          - "馬単 13-12"
+          - "馬単 3-12"
+          - "ワイド 3-12"
+          - "ワイド 3-13"
+          - "ワイド 12-13"
+          - "3連複 3-12-13"
+          - "3連複 3-8-12"
+          - "3連複 8-12-13"
+          - "3連複 2-3-12"
+          - "3連複 2-12-13"
+          - "3連単 12-13-3"
+          - "3連単 12-3-13"
+          - "3連単 12-8-3"
+          - "3連単 12-13-8"
+          - "3連単 12-3-8"
+  - venue: "阪神"
+    races:
+      - number: 1
+        status: "事前"
+        confidence: 0.14
+        className: "未勝利"
+        name: "2歳未勝利"
+        course: "ダート1400m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "ケンシロウワールド"
+            finishRank: 13
+            placeProb: 0.067
+            speed: 33.5
+            power: 44.6
+            guts: 30.3
+            intelligence: 64.1
+            rating: 29.9
+            trainingScore: 55.5
+          - number: 2
+            name: "ソウカイファンキー"
+            finishRank: 5
+            placeProb: 0.284
+            speed: 55.4
+            power: 65.6
+            guts: 52
+            intelligence: 52.5
+            rating: 43.1
+            trainingScore: 61.2
+          - number: 3
+            name: "ヴァルクシェル"
+            finishRank: 14
+            placeProb: 0.086
+            speed: 47.3
+            intelligence: 48.2
+            rating: 42.5
+            trainingScore: 53.8
+          - number: 4
+            name: "コトテーラー"
+            finishRank: 4
+            placeProb: 0.274
+            speed: 55.3
+            intelligence: 50.7
+            rating: 44.5
+            trainingScore: 55
+          - number: 5
+            name: "ソメデイストワール"
+            finishRank: 12
+            placeProb: 0.093
+            intelligence: 48.2
+            rating: 46.8
+            trainingScore: 24.9
+          - number: 6
+            name: "オウゴンノヤ"
+            finishRank: 11
+            placeProb: 0.131
+            speed: 53.1
+            intelligence: 48.2
+            rating: 46.9
+            trainingScore: 48.1
+          - number: 7
+            name: "ピコジャック"
+            finishRank: 6
+            placeProb: 0.299
+            speed: 46.1
+            stamina: 60
+            power: 40.1
+            guts: 57.1
+            intelligence: 51.8
+            rating: 41.6
+            trainingScore: 48.2
+          - number: 8
+            name: "アワジシマ"
+            finishRank: 8
+            placeProb: 0.156
+            speed: 28
+            power: 60.7
+            guts: 46
+            intelligence: 17.6
+            rating: 37.3
+            trainingScore: 62.1
+          - number: 9
+            name: "フィエラヴィータ"
+            finishRank: 3
+            placeProb: 0.3
+            guts: 54.8
+            intelligence: 48.2
+            rating: 45.6
+            trainingScore: 45.6
+          - number: 10
+            name: "タイドビート"
+            finishRank: 7
+            placeProb: 0.217
+            speed: 53
+            guts: 32.5
+            intelligence: 50.7
+            rating: 39.8
+            trainingScore: 67.5
+          - number: 11
+            name: "ゲームイズマイン"
+            finishRank: 15
+            placeProb: 0.062
+            speed: 45.3
+            power: 39.3
+            guts: 54.1
+            intelligence: 65.2
+            rating: 41.7
+            trainingScore: 41.4
+          - number: 12
+            name: "リムリックアイル"
+            finishRank: 16
+            placeProb: 0.07
+            speed: 52
+            guts: 46.4
+            intelligence: 48.2
+            rating: 43.1
+            trainingScore: 51.5
+          - number: 13
+            name: "グランヴァレイ"
+            finishRank: 2
+            placeProb: 0.314
+            speed: 68.8
+            guts: 62.8
+            intelligence: 48.2
+            rating: 51.6
+            trainingScore: 40.7
+          - number: 14
+            name: "ホウオウテンノージ"
+            finishRank: 1
+            placeProb: 0.392
+            speed: 55.3
+            guts: 60.2
+            intelligence: 48.2
+            rating: 52.2
+            trainingScore: 54.9
+          - number: 15
+            name: "ウィザードシチー"
+            finishRank: 10
+            placeProb: 0.133
+            speed: 46
+            stamina: 40
+            power: 49.8
+            guts: 53.9
+            intelligence: 59.3
+            rating: 43.9
+            trainingScore: 49.9
+          - number: 16
+            name: "ブラックパンツァー"
+            finishRank: 9
+            placeProb: 0.123
+            speed: 61.1
+            intelligence: 50.7
+            rating: 40.6
+            trainingScore: 39.6
+        marks:
+          "◎": "14 ホウオウテンノージ"
+          "〇": "13 グランヴァレイ"
+          "▲": "9 フィエラヴィータ"
+          "★": "7 ピコジャック"
+          "△": "2 ソウカイファンキー"
+        bets:
+          - "単勝 14"
+          - "単勝 4"
+          - "単勝 9"
+          - "単勝 2"
+          - "単勝 13"
+          - "馬連 4-14"
+          - "馬連 9-14"
+          - "馬連 2-14"
+          - "馬連 13-14"
+          - "馬連 7-14"
+          - "馬単 14-13"
+          - "馬単 14-7"
+          - "馬単 14-9"
+          - "馬単 13-14"
+          - "馬単 9-14"
+          - "ワイド 7-13"
+          - "ワイド 7-14"
+          - "ワイド 13-14"
+          - "3連複 7-13-14"
+          - "3連複 9-13-14"
+          - "3連複 7-9-14"
+          - "3連複 2-13-14"
+          - "3連複 4-13-14"
+          - "3連単 14-13-7"
+          - "3連単 14-9-13"
+          - "3連単 14-7-13"
+          - "3連単 14-13-9"
+          - "3連単 14-9-7"
+      - number: 2
+        status: "事前"
+        confidence: 0.3
+        className: "未勝利"
+        name: "2歳未勝利"
+        course: "ダート1800m"
+        runners: 11
+        horses:
+          - number: 1
+            name: "ファイネストラン"
+            finishRank: 11
+            placeProb: 0.064
+            speed: 40.1
+            intelligence: 57.4
+            rating: 37.8
+            trainingScore: 42
+          - number: 2
+            name: "ボビーザグレート"
+            finishRank: 3
+            placeProb: 0.448
+            speed: 60.7
+            power: 56.9
+            intelligence: 41
+            rating: 44.7
+            trainingScore: 48.1
+          - number: 3
+            name: "ダノンフィガロ"
+            finishRank: 2
+            placeProb: 0.635
+            trainingScore: 53
+          - number: 4
+            name: "カザンミハラ"
+            finishRank: 8
+            placeProb: 0.115
+            speed: 49.1
+            power: 45.8
+            intelligence: 44.7
+            rating: 42.1
+            trainingScore: 50.6
+          - number: 5
+            name: "ボーオーブ"
+            finishRank: 1
+            placeProb: 0.782
+            speed: 62
+            power: 33.8
+            guts: 63.7
+            intelligence: 62.2
+            rating: 47.5
+            trainingScore: 38.9
+          - number: 6
+            name: "バンペイユ"
+            finishRank: 10
+            placeProb: 0.066
+            speed: 44.7
+            intelligence: 57.4
+            rating: 26.2
+            trainingScore: 67
+          - number: 7
+            name: "アルピグレン"
+            finishRank: 4
+            placeProb: 0.302
+            speed: 55.8
+            power: 50.3
+            intelligence: 60.2
+            rating: 41.3
+            trainingScore: 65.4
+          - number: 8
+            name: "アラパリパリョー"
+            finishRank: 7
+            placeProb: 0.127
+            speed: 31.3
+            guts: 46.1
+            intelligence: 33.7
+            rating: 39.7
+            trainingScore: 44.4
+          - number: 9
+            name: "ハクサンゲント"
+            finishRank: 9
+            placeProb: 0.116
+            speed: 59.4
+            power: 63.1
+            intelligence: 60.2
+            rating: 40.3
+            trainingScore: 58.8
+          - number: 10
+            name: "ザキノシュガー"
+            finishRank: 5
+            placeProb: 0.195
+            speed: 56.8
+            guts: 40.2
+            intelligence: 38.4
+            rating: 40.2
+            trainingScore: 48
+          - number: 11
+            name: "ジュンアマンドラ"
+            finishRank: 6
+            placeProb: 0.151
+            speed: 40.2
+            intelligence: 44.7
+            rating: 32
+            trainingScore: 33.8
+        marks:
+          "◎": "5 ボーオーブ"
+          "〇": "3 ダノンフィガロ"
+          "▲": "2 ボビーザグレート"
+          "★": "7 アルピグレン"
+          "△": "10 ザキノシュガー"
+        bets:
+          - "単勝 5"
+          - "単勝 3"
+          - "単勝 2"
+          - "単勝 7"
+          - "単勝 10"
+          - "馬連 3-5"
+          - "馬連 2-5"
+          - "馬連 2-3"
+          - "馬連 5-7"
+          - "馬連 3-7"
+          - "馬単 3-5"
+          - "馬単 5-3"
+          - "馬単 5-2"
+          - "馬単 2-5"
+          - "馬単 3-2"
+          - "ワイド 2-3"
+          - "ワイド 2-5"
+          - "ワイド 3-5"
+          - "3連複 2-3-5"
+          - "3連複 3-5-7"
+          - "3連複 3-5-10"
+          - "3連複 2-5-7"
+          - "3連複 3-5-11"
+          - "3連単 3-5-2"
+          - "3連単 5-3-2"
+          - "3連単 3-2-5"
+          - "3連単 3-5-7"
+          - "3連単 5-2-3"
+      - number: 3
+        status: "事前"
+        confidence: 0.29
+        className: "未勝利"
+        name: "2歳未勝利"
+        course: "芝2000m"
+        runners: 15
+        horses:
+          - number: 1
+            name: "ブブカ"
+            finishRank: 8
+            placeProb: 0.11
+            speed: 53.3
+            power: 56.6
+            guts: 48.8
+            intelligence: 53.5
+            rating: 45.3
+            trainingScore: 47.5
+          - number: 2
+            name: "ノトコンゴウ"
+            finishRank: 12
+            placeProb: 0.056
+            speed: 45.2
+            intelligence: 53.5
+            rating: 39.1
+            trainingScore: 31.6
+          - number: 3
+            name: "ルージュアルシーヴ"
+            finishRank: 11
+            placeProb: 0.103
+            speed: 45.3
+            guts: 66
+            intelligence: 47.5
+            rating: 47
+            trainingScore: 54.5
+          - number: 4
+            name: "キャナルタウン"
+            finishRank: 1
+            placeProb: 0.61
+            speed: 50.5
+            intelligence: 47.5
+            rating: 44.2
+            trainingScore: 67.8
+          - number: 5
+            name: "エコロリンド"
+            finishRank: 4
+            placeProb: 0.289
+            speed: 53.3
+            guts: 36.9
+            intelligence: 53.5
+            rating: 45.8
+            trainingScore: 47.7
+          - number: 6
+            name: "サイトゥン"
+            finishRank: 15
+            placeProb: 0.053
+            speed: 28.7
+            power: 57
+            intelligence: 53.5
+            rating: 37.3
+            trainingScore: 57.7
+          - number: 7
+            name: "ピーターバローズ"
+            finishRank: 7
+            placeProb: 0.108
+            speed: 53.3
+            guts: 42.2
+            intelligence: 47.5
+            rating: 43.3
+            trainingScore: 57.2
+          - number: 8
+            name: "トレヴァンクール"
+            finishRank: 5
+            placeProb: 0.312
+            speed: 64.8
+            intelligence: 47.5
+            rating: 47
+            trainingScore: 44.6
+          - number: 9
+            name: "ジョン"
+            finishRank: 13
+            placeProb: 0.059
+            speed: 37.4
+            power: 43.6
+            intelligence: 24.6
+            rating: 39.2
+            trainingScore: 42.8
+          - number: 10
+            name: "シャーロットタウン"
+            finishRank: 6
+            placeProb: 0.126
+            speed: 64.8
+            power: 59.5
+            intelligence: 53.5
+            rating: 45.6
+            trainingScore: 44
+          - number: 11
+            name: "エコロゼノ"
+            finishRank: 14
+            placeProb: 0.059
+            speed: 36.7
+            intelligence: 47.5
+            rating: 36.1
+            trainingScore: 44.5
+          - number: 12
+            name: "マサノブルスカイ"
+            finishRank: 9
+            placeProb: 0.078
+            speed: 56.1
+            power: 33.4
+            intelligence: 75.5
+            rating: 45.3
+            trainingScore: 37.7
+          - number: 13
+            name: "アンドロニクス"
+            finishRank: 3
+            placeProb: 0.471
+            speed: 54.7
+            guts: 59.8
+            intelligence: 47.5
+            rating: 46.5
+            trainingScore: 69.3
+          - number: 14
+            name: "ヴェレアモー"
+            finishRank: 2
+            placeProb: 0.466
+            trainingScore: 47.7
+          - number: 15
+            name: "フレアクラウン"
+            finishRank: 10
+            placeProb: 0.099
+            speed: 55.7
+            guts: 46.3
+            intelligence: 47.5
+            rating: 44.3
+            trainingScore: 55.3
+        marks:
+          "◎": "4 キャナルタウン"
+          "〇": "14 ヴェレアモー"
+          "▲": "13 アンドロニクス"
+          "★": "8 トレヴァンクール"
+          "△": "5 エコロリンド"
+        bets:
+          - "単勝 4"
+          - "単勝 14"
+          - "単勝 13"
+          - "単勝 8"
+          - "単勝 5"
+          - "馬連 4-14"
+          - "馬連 4-13"
+          - "馬連 13-14"
+          - "馬連 4-8"
+          - "馬連 4-5"
+          - "馬単 4-13"
+          - "馬単 4-14"
+          - "馬単 14-4"
+          - "馬単 13-4"
+          - "馬単 4-8"
+          - "ワイド 4-13"
+          - "ワイド 4-14"
+          - "ワイド 13-14"
+          - "3連複 4-13-14"
+          - "3連複 4-8-13"
+          - "3連複 4-8-14"
+          - "3連複 4-5-13"
+          - "3連複 4-5-14"
+          - "3連単 4-14-13"
+          - "3連単 4-13-14"
+          - "3連単 14-4-13"
+          - "3連単 13-4-14"
+          - "3連単 4-13-5"
+      - number: 4
+        status: "事前"
+        confidence: 0.31
+        className: "新馬"
+        name: "2歳新馬"
+        course: "ダート1800m"
+        runners: 11
+        horses:
+          - number: 1
+            name: "タイセイナヴィール"
+            finishRank: 4
+            placeProb: 0.313
+            trainingScore: 60.6
+          - number: 2
+            name: "ジューンサンボ"
+            finishRank: 8
+            placeProb: 0.182
+            trainingScore: 47.9
+          - number: 3
+            name: "タイセイシュペール"
+            finishRank: 1
+            placeProb: 0.671
+            trainingScore: 60
+          - number: 4
+            name: "ディープブラントン"
+            finishRank: 11
+            placeProb: 0.129
+            trainingScore: 26.7
+          - number: 5
+            name: "ヒラボクムルソー"
+            finishRank: 3
+            placeProb: 0.308
+            trainingScore: 56.3
+          - number: 6
+            name: "スズカフォルティス"
+            finishRank: 2
+            placeProb: 0.347
+            trainingScore: 49.1
+          - number: 7
+            name: "グラナトゥーム"
+            finishRank: 5
+            placeProb: 0.273
+            trainingScore: 56.5
+          - number: 8
+            name: "エイユーフローラ"
+            finishRank: 6
+            placeProb: 0.238
+            trainingScore: 48.7
+          - number: 9
+            name: "テーオードーキンス"
+            finishRank: 7
+            placeProb: 0.215
+            trainingScore: 57.6
+          - number: 10
+            name: "ライドザビート"
+            finishRank: 9
+            placeProb: 0.165
+            trainingScore: 50.7
+          - number: 11
+            name: "ミヤコサンライズ"
+            finishRank: 10
+            placeProb: 0.159
+            trainingScore: 35.9
+        marks:
+          "◎": "3 タイセイシュペール"
+          "〇": "6 スズカフォルティス"
+          "▲": "5 ヒラボクムルソー"
+          "★": "1 タイセイナヴィール"
+          "△": "7 グラナトゥーム"
+        bets:
+          - "単勝 3"
+          - "単勝 6"
+          - "単勝 5"
+          - "単勝 1"
+          - "単勝 7"
+          - "馬連 3-6"
+          - "馬連 3-5"
+          - "馬連 1-3"
+          - "馬連 3-7"
+          - "馬連 3-8"
+          - "馬単 3-6"
+          - "馬単 3-1"
+          - "馬単 3-5"
+          - "馬単 3-7"
+          - "馬単 6-3"
+          - "ワイド 1-3"
+          - "ワイド 1-6"
+          - "ワイド 3-6"
+          - "3連複 1-3-6"
+          - "3連複 3-5-6"
+          - "3連複 1-3-5"
+          - "3連複 3-6-7"
+          - "3連複 1-3-7"
+          - "3連単 3-6-1"
+          - "3連単 3-6-5"
+          - "3連単 3-1-6"
+          - "3連単 3-5-6"
+          - "3連単 3-5-1"
+      - number: 6
+        status: "事前"
+        confidence: 0.2
+        className: "新馬"
+        name: "2歳新馬"
+        course: "芝1600m"
+        runners: 18
+        horses:
+          - number: 1
+            name: "サレハ"
+            finishRank: 13
+            placeProb: 0.099
+            trainingScore: 55.5
+          - number: 2
+            name: "ヒメライオン"
+            finishRank: 6
+            placeProb: 0.214
+            trainingScore: 25.3
+          - number: 3
+            name: "ギオンコマチ"
+            finishRank: 18
+            placeProb: 0.041
+            trainingScore: 32.9
+          - number: 4
+            name: "トリリオンスター"
+            finishRank: 8
+            placeProb: 0.156
+            trainingScore: 64.2
+          - number: 5
+            name: "ドリームライン"
+            finishRank: 5
+            placeProb: 0.207
+            trainingScore: 55
+          - number: 6
+            name: "エトワールビズー"
+            finishRank: 3
+            placeProb: 0.237
+            trainingScore: 37.8
+          - number: 7
+            name: "ヌーヴェルエポック"
+            finishRank: 2
+            placeProb: 0.317
+            trainingScore: 59.4
+          - number: 8
+            name: "ダイユウアルバ"
+            finishRank: 16
+            placeProb: 0.073
+            trainingScore: 37.4
+          - number: 9
+            name: "ロードオブメジャー"
+            finishRank: 4
+            placeProb: 0.212
+            trainingScore: 57.8
+          - number: 10
+            name: "アイーン"
+            finishRank: 15
+            placeProb: 0.085
+            trainingScore: 56.7
+          - number: 11
+            name: "ソロチューニング"
+            finishRank: 1
+            placeProb: 0.472
+            trainingScore: 56.8
+          - number: 12
+            name: "トリプルダブル"
+            finishRank: 10
+            placeProb: 0.151
+            trainingScore: 52.1
+          - number: 13
+            name: "ミッションデュロワ"
+            finishRank: 9
+            placeProb: 0.158
+            trainingScore: 57.8
+          - number: 14
+            name: "ヴォーカルスコア"
+            finishRank: 14
+            placeProb: 0.096
+            trainingScore: 49.1
+          - number: 15
+            name: "ヴォンデルミエール"
+            finishRank: 12
+            placeProb: 0.116
+            trainingScore: 53.9
+          - number: 16
+            name: "タイガーグリーン"
+            finishRank: 17
+            placeProb: 0.065
+            trainingScore: 50.8
+          - number: 17
+            name: "マイネルエピック"
+            finishRank: 11
+            placeProb: 0.12
+            trainingScore: 51.2
+          - number: 18
+            name: "タタンタン"
+            finishRank: 7
+            placeProb: 0.183
+            trainingScore: 46.6
+        marks:
+          "◎": "11 ソロチューニング"
+          "〇": "7 ヌーヴェルエポック"
+          "▲": "6 エトワールビズー"
+          "★": "2 ヒメライオン"
+          "△": "9 ロードオブメジャー"
+        bets:
+          - "単勝 11"
+          - "単勝 7"
+          - "単勝 6"
+          - "単勝 9"
+          - "単勝 2"
+          - "馬連 7-11"
+          - "馬連 6-11"
+          - "馬連 9-11"
+          - "馬連 2-11"
+          - "馬連 5-11"
+          - "馬単 11-7"
+          - "馬単 7-11"
+          - "馬単 11-6"
+          - "馬単 11-2"
+          - "馬単 11-9"
+          - "ワイド 6-7"
+          - "ワイド 6-11"
+          - "ワイド 7-11"
+          - "3連複 6-7-11"
+          - "3連複 2-7-11"
+          - "3連複 7-9-11"
+          - "3連複 5-7-11"
+          - "3連複 7-11-18"
+          - "3連単 11-7-6"
+          - "3連単 11-6-7"
+          - "3連単 11-7-2"
+          - "3連単 11-7-9"
+          - "3連単 11-2-7"
+      - number: 7
+        status: "事前"
+        confidence: 0.17
+        className: "1勝クラス"
+        name: "1勝クラス"
+        course: "ダート1400m"
+        runners: 16
+        horses:
+          - number: 1
+            name: "ココロザスノ"
+            finishRank: 13
+            placeProb: 0.095
+            speed: 39.7
+            stamina: 60.5
+            power: 30.1
+            guts: 46.5
+            intelligence: 35.8
+            rating: 48.6
+            trainingScore: 43.8
+          - number: 2
+            name: "ジャスパーノベル"
+            finishRank: 15
+            placeProb: 0.03
+            speed: 34.1
+            stamina: 38.8
+            power: 52.6
+            guts: 37.8
+            intelligence: 45.3
+            rating: 44.9
+            trainingScore: 47.8
+          - number: 3
+            name: "ヴァージル"
+            finishRank: 4
+            placeProb: 0.303
+            speed: 69.1
+            stamina: 57.8
+            power: 38.6
+            guts: 51.5
+            intelligence: 53.3
+            rating: 55.1
+            trainingScore: 65.2
+          - number: 4
+            name: "モンスエ"
+            finishRank: 12
+            placeProb: 0.118
+            speed: 39.8
+            stamina: 65.9
+            power: 40.6
+            guts: 46.1
+            intelligence: 44.9
+            rating: 51.4
+            trainingScore: 44.2
+          - number: 5
+            name: "カフジクロミエ"
+            finishRank: 9
+            placeProb: 0.147
+            speed: 53.3
+            stamina: 40.2
+            power: 36.9
+            guts: 54.8
+            intelligence: 37.6
+            rating: 56.6
+            trainingScore: 54.7
+          - number: 6
+            name: "フレッチャアズーラ"
+            finishRank: 7
+            placeProb: 0.168
+            speed: 42.9
+            power: 52.3
+            guts: 60.1
+            intelligence: 59.3
+            rating: 52.9
+            trainingScore: 53.9
+          - number: 7
+            name: "マイコンチェルト"
+            finishRank: 14
+            placeProb: 0.066
+            speed: 47.7
+            stamina: 35.7
+            power: 61.7
+            guts: 39.2
+            intelligence: 55
+            rating: 43.1
+            trainingScore: 55.4
+          - number: 8
+            name: "ムテキシャチョウ"
+            finishRank: 5
+            placeProb: 0.219
+            speed: 56.8
+            stamina: 57.7
+            power: 51.2
+            guts: 59.6
+            intelligence: 65.6
+            rating: 52.2
+            trainingScore: 39.7
+          - number: 9
+            name: "ジョードリウム"
+            finishRank: 16
+            placeProb: 0.026
+            speed: 36.3
+            stamina: 39.5
+            power: 58.9
+            guts: 40.4
+            intelligence: 35.7
+            rating: 45.6
+            trainingScore: 35.4
+          - number: 10
+            name: "ハグレジョー"
+            finishRank: 1
+            placeProb: 0.449
+            speed: 55.9
+            power: 53.7
+            guts: 61.8
+            intelligence: 57.4
+            rating: 55.8
+            trainingScore: 57.6
+          - number: 11
+            name: "チリーゴールド"
+            finishRank: 11
+            placeProb: 0.118
+            speed: 61.2
+            stamina: 60.5
+            power: 57.6
+            guts: 29.4
+            intelligence: 51.3
+            rating: 52.1
+            trainingScore: 61.1
+          - number: 12
+            name: "セッシュウ"
+            finishRank: 2
+            placeProb: 0.386
+            speed: 55.6
+            power: 51.2
+            guts: 62.3
+            intelligence: 71.3
+            rating: 59.4
+            trainingScore: 41.4
+          - number: 13
+            name: "モズジェネラル"
+            finishRank: 3
+            placeProb: 0.392
+            speed: 54.4
+            power: 68
+            guts: 55.2
+            intelligence: 52.8
+            rating: 57.3
+            trainingScore: 28.2
+          - number: 14
+            name: "イーブンベター"
+            finishRank: 6
+            placeProb: 0.211
+            speed: 56.9
+            stamina: 41.9
+            power: 38.9
+            guts: 64.6
+            intelligence: 49.2
+            rating: 53.2
+            trainingScore: 58.5
+          - number: 15
+            name: "オリビアサンライズ"
+            finishRank: 8
+            placeProb: 0.141
+            speed: 38
+            stamina: 49.9
+            power: 49.4
+            guts: 46.3
+            intelligence: 41.7
+            rating: 56.1
+            trainingScore: 59.7
+          - number: 16
+            name: "メイショウサトノヒ"
+            finishRank: 10
+            placeProb: 0.13
+            speed: 58.1
+            stamina: 51.7
+            power: 58.3
+            guts: 44.5
+            intelligence: 43.7
+            rating: 56.3
+            trainingScore: 53.3
+        marks:
+          "◎": "10 ハグレジョー"
+          "〇": "12 セッシュウ"
+          "▲": "13 モズジェネラル"
+          "★": "3 ヴァージル"
+          "△": "8 ムテキシャチョウ"
+        bets:
+          - "単勝 13"
+          - "単勝 10"
+          - "単勝 12"
+          - "単勝 3"
+          - "単勝 8"
+          - "馬連 10-13"
+          - "馬連 10-12"
+          - "馬連 12-13"
+          - "馬連 3-10"
+          - "馬連 3-13"
+          - "馬単 13-10"
+          - "馬単 13-12"
+          - "馬単 10-12"
+          - "馬単 10-13"
+          - "馬単 12-10"
+          - "ワイド 10-12"
+          - "ワイド 10-13"
+          - "ワイド 12-13"
+          - "3連複 10-12-13"
+          - "3連複 3-10-13"
+          - "3連複 3-10-12"
+          - "3連複 3-12-13"
+          - "3連複 8-10-13"
+          - "3連単 13-10-12"
+          - "3連単 13-12-10"
+          - "3連単 10-13-12"
+          - "3連単 13-10-3"
+          - "3連単 12-13-10"
+      - number: 8
+        status: "事前"
+        confidence: 0.25
+        className: "2勝クラス"
+        name: "2勝クラス"
+        course: "芝2000m"
+        runners: 10
+        horses:
+          - number: 1
+            name: "サンライズバブル"
+            finishRank: 5
+            placeProb: 0.284
+            speed: 42.1
+            stamina: 51.6
+            power: 51
+            guts: 39
+            intelligence: 50.8
+            rating: 55.7
+            trainingScore: 55.4
+          - number: 2
+            name: "ジェルブロア"
+            finishRank: 6
+            placeProb: 0.267
+            speed: 52.1
+            stamina: 52.8
+            power: 50
+            guts: 49.8
+            intelligence: 45.7
+            rating: 57.7
+            trainingScore: 54.6
+          - number: 3
+            name: "ホウオウタイタン"
+            finishRank: 3
+            placeProb: 0.466
+            speed: 62.1
+            stamina: 70.8
+            power: 40.9
+            guts: 62.9
+            intelligence: 29.8
+            rating: 60.3
+            trainingScore: 45
+          - number: 4
+            name: "マテンロウシルビア"
+            finishRank: 7
+            placeProb: 0.208
+            speed: 56.7
+            stamina: 55.9
+            power: 47.4
+            guts: 48.6
+            intelligence: 54.8
+            rating: 55.6
+            trainingScore: 64
+          - number: 5
+            name: "エボルヴィング"
+            finishRank: 9
+            placeProb: 0.102
+            speed: 25.2
+            stamina: 33.1
+            power: 35.6
+            guts: 39.6
+            intelligence: 39.9
+            rating: 50.5
+            trainingScore: 48.8
+          - number: 6
+            name: "ジョイエッロ"
+            finishRank: 2
+            placeProb: 0.532
+            speed: 47.3
+            stamina: 44.1
+            power: 62.9
+            guts: 54.7
+            intelligence: 61.1
+            rating: 57.9
+            trainingScore: 40.9
+          - number: 7
+            name: "ディーリライズ"
+            finishRank: 8
+            placeProb: 0.208
+            speed: 46.4
+            stamina: 54.2
+            power: 51.9
+            guts: 53.8
+            intelligence: 50.1
+            rating: 54.3
+            trainingScore: 41.6
+          - number: 8
+            name: "ビップヴォルフ"
+            finishRank: 4
+            placeProb: 0.358
+            speed: 55.8
+            stamina: 46.9
+            power: 67.7
+            guts: 53
+            intelligence: 47.6
+            rating: 55.2
+            trainingScore: 69.4
+          - number: 9
+            name: "メイショウピリカ"
+            finishRank: 10
+            placeProb: 0.059
+            speed: 55.8
+            stamina: 37.2
+            power: 56.1
+            guts: 32.6
+            intelligence: 52.6
+            rating: 55
+            trainingScore: 38.6
+          - number: 10
+            name: "フウセン"
+            finishRank: 1
+            placeProb: 0.518
+            speed: 56.5
+            stamina: 53.6
+            power: 36.5
+            guts: 66
+            intelligence: 67.7
+            rating: 61.2
+            trainingScore: 41.8
+        marks:
+          "◎": "10 フウセン"
+          "〇": "6 ジョイエッロ"
+          "▲": "3 ホウオウタイタン"
+          "★": "8 ビップヴォルフ"
+          "△": "1 サンライズバブル"
+        bets:
+          - "単勝 6"
+          - "単勝 10"
+          - "単勝 3"
+          - "単勝 8"
+          - "単勝 2"
+          - "馬連 6-10"
+          - "馬連 3-6"
+          - "馬連 3-10"
+          - "馬連 6-8"
+          - "馬連 8-10"
+          - "馬単 6-10"
+          - "馬単 6-3"
+          - "馬単 10-6"
+          - "馬単 10-3"
+          - "馬単 6-8"
+          - "ワイド 3-6"
+          - "ワイド 3-10"
+          - "ワイド 6-10"
+          - "3連複 3-6-10"
+          - "3連複 6-8-10"
+          - "3連複 3-6-8"
+          - "3連複 3-8-10"
+          - "3連複 1-6-10"
+          - "3連単 6-10-3"
+          - "3連単 6-3-10"
+          - "3連単 10-6-3"
+          - "3連単 6-10-8"
+          - "3連単 6-3-8"
+      - number: 9
+        status: "事前"
+        confidence: 0.2
+        className: "2勝クラス"
+        name: "フォーチュンカップ"
+        course: "芝1600m"
+        runners: 14
+        horses:
+          - number: 1
+            name: "オーシャントライブ"
+            finishRank: 4
+            placeProb: 0.207
+            speed: 66.3
+            stamina: 54.1
+            power: 42.2
+            intelligence: 54
+            rating: 60.7
+            trainingScore: 25.6
+          - number: 2
+            name: "リカントロポ"
+            finishRank: 9
+            placeProb: 0.165
+            speed: 66.6
+            stamina: 35.7
+            power: 58.4
+            guts: 50.6
+            intelligence: 55.8
+            rating: 55.4
+            trainingScore: 44.8
+          - number: 3
+            name: "メイショウミリオレ"
+            finishRank: 14
+            placeProb: 0.047
+            speed: 41.5
+            stamina: 49.8
+            power: 50.9
+            guts: 62.2
+            intelligence: 68.2
+            rating: 48.2
+            trainingScore: 47.2
+          - number: 4
+            name: "アンダーザライト"
+            finishRank: 5
+            placeProb: 0.236
+            speed: 47.2
+            stamina: 57.6
+            power: 47.4
+            guts: 53.8
+            intelligence: 61.1
+            rating: 58.2
+            trainingScore: 53.3
+          - number: 5
+            name: "イージーライダー"
+            finishRank: 2
+            placeProb: 0.5
+            speed: 43.4
+            stamina: 50.3
+            power: 53.6
+            guts: 59.3
+            intelligence: 34.3
+            rating: 57.4
+            trainingScore: 60.8
+          - number: 6
+            name: "ミッキースターダム"
+            finishRank: 6
+            placeProb: 0.171
+            speed: 45.7
+            stamina: 54.3
+            power: 43
+            guts: 38.9
+            intelligence: 39.3
+            rating: 51.2
+            trainingScore: 66.7
+          - number: 7
+            name: "クイックバイオ"
+            finishRank: 11
+            placeProb: 0.105
+            speed: 50.1
+            stamina: 48.3
+            power: 57
+            guts: 33.6
+            intelligence: 62.2
+            rating: 55.1
+            trainingScore: 40.9
+          - number: 8
+            name: "アジュマン"
+            finishRank: 12
+            placeProb: 0.141
+            speed: 46.5
+            stamina: 39.9
+            power: 55
+            guts: 47.7
+            intelligence: 40
+            rating: 54.9
+            trainingScore: 41.1
+          - number: 9
+            name: "レッドフェルメール"
+            finishRank: 3
+            placeProb: 0.294
+            speed: 38.1
+            stamina: 49.5
+            power: 34.9
+            guts: 54.5
+            intelligence: 57.4
+            rating: 55.6
+            trainingScore: 57.5
+          - number: 10
+            name: "サーディンラン"
+            finishRank: 1
+            placeProb: 0.495
+            speed: 64.9
+            stamina: 38.2
+            power: 46.5
+            guts: 55.1
+            intelligence: 45.2
+            rating: 59.4
+            trainingScore: 47.9
+          - number: 11
+            name: "ホーリーブラッサム"
+            finishRank: 10
+            placeProb: 0.19
+            speed: 33.3
+            stamina: 42
+            power: 51
+            guts: 41.1
+            intelligence: 41.8
+            rating: 55.1
+            trainingScore: 47.2
+          - number: 12
+            name: "セルズパワー"
+            finishRank: 8
+            placeProb: 0.169
+            speed: 57.2
+            stamina: 42.9
+            power: 61.5
+            guts: 32.3
+            intelligence: 38.6
+            rating: 55.1
+            trainingScore: 54.9
+          - number: 13
+            name: "キスアンドクライ"
+            finishRank: 7
+            placeProb: 0.195
+            speed: 47.3
+            stamina: 73.4
+            power: 29.9
+            guts: 61.1
+            intelligence: 48.7
+            rating: 56.1
+            trainingScore: 60.2
+          - number: 14
+            name: "アロンソア"
+            finishRank: 13
+            placeProb: 0.085
+            speed: 51.9
+            stamina: 63.9
+            power: 68.6
+            guts: 59.6
+            intelligence: 53.3
+            rating: 52.1
+            trainingScore: 51.8
+        marks:
+          "◎": "10 サーディンラン"
+          "〇": "5 イージーライダー"
+          "▲": "9 レッドフェルメール"
+          "★": "4 アンダーザライト"
+          "△": "1 オーシャントライブ"
+        bets:
+          - "単勝 10"
+          - "単勝 5"
+          - "単勝 9"
+          - "単勝 4"
+          - "単勝 11"
+          - "馬連 5-10"
+          - "馬連 5-9"
+          - "馬連 9-10"
+          - "馬連 4-5"
+          - "馬連 4-10"
+          - "馬単 10-5"
+          - "馬単 5-10"
+          - "馬単 10-9"
+          - "馬単 5-9"
+          - "馬単 9-5"
+          - "ワイド 5-9"
+          - "ワイド 5-10"
+          - "ワイド 9-10"
+          - "3連複 5-9-10"
+          - "3連複 4-5-10"
+          - "3連複 1-5-10"
+          - "3連複 5-10-13"
+          - "3連複 5-10-11"
+          - "3連単 10-5-9"
+          - "3連単 5-10-9"
+          - "3連単 10-9-5"
+          - "3連単 10-5-4"
+          - "3連単 5-10-4"
+      - number: 10
+        status: "事前"
+        confidence: 0.21
+        className: "3勝クラス"
+        name: "サンクフルステークス"
+        course: "芝2000m"
+        runners: 12
+        horses:
+          - number: 1
+            name: "リンクスティップ"
+            finishRank: 4
+            placeProb: 0.355
+            speed: 53.7
+            stamina: 47.8
+            power: 66.7
+            guts: 49.6
+            intelligence: 57.3
+            rating: 65.4
+            trainingScore: 49.1
+          - number: 2
+            name: "ピンクジン"
+            finishRank: 12
+            placeProb: 0.063
+            speed: 43.8
+            stamina: 49
+            power: 55.7
+            guts: 37.1
+            intelligence: 31.5
+            rating: 59.6
+            trainingScore: 45.2
+          - number: 3
+            name: "スウィートハピネス"
+            finishRank: 5
+            placeProb: 0.291
+            speed: 44.9
+            stamina: 36.6
+            power: 29.6
+            guts: 62.1
+            intelligence: 63.7
+            rating: 60.4
+            trainingScore: 63.6
+          - number: 4
+            name: "メイショウオーロラ"
+            finishRank: 11
+            placeProb: 0.066
+            speed: 44.9
+            power: 36.5
+            guts: 27.7
+            intelligence: 53.8
+            rating: 57.5
+            trainingScore: 57.1
+          - number: 5
+            name: "テーオーダグラス"
+            finishRank: 8
+            placeProb: 0.115
+            speed: 47.8
+            stamina: 37.3
+            power: 42.1
+            guts: 49.9
+            intelligence: 41.5
+            rating: 56.8
+            trainingScore: 45.8
+          - number: 6
+            name: "レジェンドシップ"
+            finishRank: 7
+            placeProb: 0.184
+            speed: 33.1
+            stamina: 54
+            power: 48
+            guts: 38.4
+            intelligence: 39.8
+            rating: 61.2
+            trainingScore: 47.9
+          - number: 7
+            name: "ゴッドエスパーダ"
+            finishRank: 6
+            placeProb: 0.22
+            speed: 58.8
+            stamina: 45.7
+            power: 46.2
+            guts: 54.4
+            intelligence: 68.6
+            rating: 68
+            trainingScore: 46.4
+          - number: 8
+            name: "ミュージシャン"
+            finishRank: 2
+            placeProb: 0.563
+            speed: 60.6
+            stamina: 73.3
+            power: 56
+            guts: 60
+            intelligence: 52.3
+            rating: 69
+            trainingScore: 54.7
+          - number: 9
+            name: "パフュームセント"
+            finishRank: 1
+            placeProb: 0.555
+            speed: 51.5
+            stamina: 47.5
+            power: 53.8
+            guts: 56.5
+            intelligence: 52.3
+            rating: 64.3
+            trainingScore: 50.9
+          - number: 10
+            name: "イケイケドンドン"
+            finishRank: 10
+            placeProb: 0.074
+            speed: 52.6
+            stamina: 43.3
+            power: 61.8
+            guts: 51
+            intelligence: 50.3
+            rating: 59.7
+            trainingScore: 66.9
+          - number: 11
+            name: "ピンキープロミス"
+            finishRank: 9
+            placeProb: 0.071
+            speed: 37.2
+            stamina: 57
+            power: 54.5
+            guts: 57.5
+            intelligence: 42.6
+            rating: 60.8
+            trainingScore: 25.8
+          - number: 12
+            name: "クルミナーレ"
+            finishRank: 3
+            placeProb: 0.443
+            speed: 71.1
+            stamina: 58.6
+            power: 49.1
+            guts: 55.9
+            intelligence: 46.2
+            rating: 65.5
+            trainingScore: 46.5
+        marks:
+          "◎": "9 パフュームセント"
+          "〇": "8 ミュージシャン"
+          "▲": "12 クルミナーレ"
+          "★": "1 リンクスティップ"
+          "△": "3 スウィートハピネス"
+        bets:
+          - "単勝 8"
+          - "単勝 9"
+          - "単勝 12"
+          - "単勝 1"
+          - "単勝 3"
+          - "馬連 8-9"
+          - "馬連 8-12"
+          - "馬連 9-12"
+          - "馬連 1-8"
+          - "馬連 1-9"
+          - "馬単 8-9"
+          - "馬単 9-8"
+          - "馬単 12-8"
+          - "馬単 12-9"
+          - "馬単 8-12"
+          - "ワイド 8-9"
+          - "ワイド 8-12"
+          - "ワイド 9-12"
+          - "3連複 8-9-12"
+          - "3連複 1-8-9"
+          - "3連複 3-8-9"
+          - "3連複 1-8-12"
+          - "3連複 1-9-12"
+          - "3連単 12-8-9"
+          - "3連単 12-9-8"
+          - "3連単 8-9-12"
+          - "3連単 9-8-12"
+          - "3連単 8-12-9"
+      - number: 11
+        status: "事前"
+        confidence: 0.13
+        className: "オープン"
+        name: "ギャラクシーステークス"
+        course: "ダート1400m"
+        runners: 15
+        horses:
+          - number: 1
+            name: "シゲルショウグン"
+            finishRank: 8
+            placeProb: 0.214
+            speed: 45.9
+            stamina: 37.8
+            power: 44.1
+            guts: 29.7
+            intelligence: 33.2
+            rating: 74.6
+            trainingScore: 62.4
+          - number: 2
+            name: "ナイトアクアリウム"
+            finishRank: 7
+            placeProb: 0.212
+            speed: 64.5
+            stamina: 57.9
+            power: 51.4
+            guts: 60.7
+            intelligence: 49.8
+            rating: 73.4
+            trainingScore: 45.8
+          - number: 3
+            name: "ヴィヴァン"
+            finishRank: 5
+            placeProb: 0.189
+            speed: 55.4
+            stamina: 49
+            power: 48.5
+            guts: 58.6
+            intelligence: 51.2
+            rating: 72
+            trainingScore: 41.2
+          - number: 4
+            name: "バトゥーキ"
+            finishRank: 2
+            placeProb: 0.285
+            speed: 57.4
+            stamina: 69.7
+            power: 51.8
+            guts: 62.8
+            intelligence: 63
+            rating: 72
+            trainingScore: 59.9
+          - number: 5
+            name: "トウカイマシェリ"
+            finishRank: 1
+            placeProb: 0.367
+            speed: 42.9
+            power: 61.9
+            guts: 52.9
+            intelligence: 44
+            rating: 68.9
+            trainingScore: 52.6
+          - number: 6
+            name: "タガノエルピーダ"
+            finishRank: 10
+            placeProb: 0.229
+            speed: 47.2
+            stamina: 53
+            power: 38.9
+            guts: 49
+            intelligence: 57.7
+            rating: 73.1
+            trainingScore: 37.6
+          - number: 7
+            name: "スリーピース"
+            finishRank: 12
+            placeProb: 0.128
+            speed: 36.4
+            stamina: 46.7
+            power: 68.8
+            guts: 43.9
+            intelligence: 51.2
+            rating: 69.6
+            trainingScore: 37.6
+          - number: 8
+            name: "ニシキギミッチー"
+            finishRank: 3
+            placeProb: 0.277
+            speed: 59.4
+            stamina: 64.6
+            power: 34.9
+            guts: 48.1
+            intelligence: 47.1
+            rating: 75.7
+            trainingScore: 46.3
+          - number: 9
+            name: "ドンレパルス"
+            finishRank: 14
+            placeProb: 0.116
+            speed: 61.4
+            stamina: 37.7
+            power: 49.1
+            guts: 52.2
+            intelligence: 50.3
+            rating: 71.4
+            trainingScore: 38.3
+          - number: 10
+            name: "ヨリノレジェンド"
+            finishRank: 4
+            placeProb: 0.287
+            speed: 54.3
+            stamina: 55.1
+            power: 49.5
+            guts: 53.8
+            intelligence: 61
+            rating: 74.4
+            trainingScore: 60.8
+          - number: 11
+            name: "エストレヤデベレン"
+            finishRank: 9
+            placeProb: 0.2
+            speed: 55.1
+            stamina: 41.6
+            power: 45.7
+            guts: 61.1
+            intelligence: 65.9
+            rating: 70.9
+            trainingScore: 47.2
+          - number: 12
+            name: "メイショウシンタケ"
+            finishRank: 15
+            placeProb: 0.078
+            speed: 47.6
+            stamina: 35.3
+            power: 41.7
+            guts: 47.9
+            intelligence: 35.4
+            rating: 55.7
+            trainingScore: 49.8
+          - number: 13
+            name: "ヒルノドゴール"
+            finishRank: 13
+            placeProb: 0.13
+            speed: 54.8
+            stamina: 49.7
+            power: 41.6
+            guts: 54.5
+            intelligence: 60.7
+            rating: 71.1
+            trainingScore: 53.6
+          - number: 14
+            name: "アドマイヤデイトナ"
+            finishRank: 6
+            placeProb: 0.157
+            speed: 42.2
+            power: 71.3
+            guts: 47.3
+            intelligence: 35.7
+            rating: 64.6
+            trainingScore: 44.1
+          - number: 15
+            name: "スリールミニョン"
+            finishRank: 11
+            placeProb: 0.13
+            speed: 25.6
+            stamina: 51.8
+            power: 50.8
+            guts: 27.4
+            intelligence: 44
+            rating: 64.1
+            trainingScore: 72.7
+        marks:
+          "◎": "5 トウカイマシェリ"
+          "〇": "4 バトゥーキ"
+          "▲": "8 ニシキギミッチー"
+          "★": "10 ヨリノレジェンド"
+          "△": "6 タガノエルピーダ"
+        bets:
+          - "単勝 5"
+          - "単勝 4"
+          - "単勝 10"
+          - "単勝 8"
+          - "単勝 6"
+          - "馬連 5-10"
+          - "馬連 4-5"
+          - "馬連 5-8"
+          - "馬連 5-6"
+          - "馬連 4-10"
+          - "馬単 4-5"
+          - "馬単 5-10"
+          - "馬単 10-5"
+          - "馬単 5-4"
+          - "馬単 5-8"
+          - "ワイド 4-5"
+          - "ワイド 4-10"
+          - "ワイド 5-10"
+          - "3連複 4-5-10"
+          - "3連複 5-8-10"
+          - "3連複 4-5-8"
+          - "3連複 5-6-10"
+          - "3連複 4-5-6"
+          - "3連単 5-10-8"
+          - "3連単 4-5-8"
+          - "3連単 4-5-10"
+          - "3連単 5-10-4"
+          - "3連単 10-5-4"
+      - number: 12
+        status: "事前"
+        confidence: 0.39
+        className: "3勝クラス"
+        name: "カウントダウンステークス"
+        course: "芝1200m"
+        runners: 12
+        horses:
+          - number: 1
+            name: "アンビバレント"
+            finishRank: 11
+            placeProb: 0.132
+            speed: 55
+            stamina: 68.7
+            power: 58.9
+            guts: 36.7
+            intelligence: 25.3
+            rating: 58.6
+            trainingScore: 46.2
+          - number: 2
+            name: "ルーフ"
+            finishRank: 4
+            placeProb: 0.268
+            speed: 55.6
+            stamina: 51
+            power: 56
+            guts: 56
+            intelligence: 51.2
+            rating: 60.4
+            trainingScore: 45.5
+          - number: 3
+            name: "トーホウディアス"
+            finishRank: 12
+            placeProb: 0.072
+            speed: 55.5
+            stamina: 41.3
+            power: 48.1
+            guts: 49.7
+            intelligence: 60.2
+            rating: 59.8
+            trainingScore: 69.3
+          - number: 4
+            name: "ディアドコス"
+            finishRank: 2
+            placeProb: 0.379
+            speed: 63.9
+            stamina: 61
+            power: 58.6
+            guts: 53.7
+            intelligence: 40.8
+            rating: 63.2
+            trainingScore: 34.3
+          - number: 5
+            name: "ジュンヴァンケット"
+            finishRank: 10
+            placeProb: 0.16
+            speed: 27.5
+            stamina: 44.1
+            power: 70.2
+            guts: 48.5
+            intelligence: 50.4
+            rating: 57.5
+            trainingScore: 39.8
+          - number: 6
+            name: "シカゴスティング"
+            finishRank: 3
+            placeProb: 0.338
+            speed: 63
+            stamina: 40.5
+            power: 45.6
+            guts: 61.8
+            intelligence: 55.3
+            rating: 67.1
+            trainingScore: 60.9
+          - number: 7
+            name: "モーデン"
+            finishRank: 5
+            placeProb: 0.249
+            speed: 55.5
+            stamina: 40
+            power: 46.5
+            guts: 38.8
+            intelligence: 58.8
+            rating: 58.8
+            trainingScore: 44.6
+          - number: 8
+            name: "モンシュマン"
+            finishRank: 8
+            placeProb: 0.141
+            speed: 46.3
+            stamina: 63.9
+            power: 43.4
+            guts: 43.8
+            intelligence: 49.9
+            rating: 54
+            trainingScore: 39.3
+          - number: 9
+            name: "ゼロヴィジビリティ"
+            finishRank: 1
+            placeProb: 0.752
+            speed: 39.5
+            stamina: 51.3
+            power: 53.8
+            guts: 56.2
+            intelligence: 48
+            rating: 58.5
+            trainingScore: 60.3
+          - number: 10
+            name: "ライトトラック"
+            finishRank: 9
+            placeProb: 0.142
+            speed: 42.3
+            stamina: 56.5
+            power: 31.1
+            guts: 31.5
+            intelligence: 41.3
+            rating: 52.7
+            trainingScore: 48.2
+          - number: 11
+            name: "ビーコング"
+            finishRank: 7
+            placeProb: 0.136
+            speed: 44.4
+            stamina: 37.4
+            power: 37.6
+            guts: 58.4
+            intelligence: 54.8
+            rating: 60.7
+            trainingScore: 56.3
+          - number: 12
+            name: "モジャーリオ"
+            finishRank: 6
+            placeProb: 0.231
+            speed: 51.6
+            stamina: 44.3
+            power: 50.4
+            guts: 64.7
+            intelligence: 63.9
+            rating: 56.3
+            trainingScore: 55.3
+        marks:
+          "◎": "9 ゼロヴィジビリティ"
+          "〇": "4 ディアドコス"
+          "▲": "6 シカゴスティング"
+          "★": "2 ルーフ"
+          "△": "7 モーデン"
+        bets:
+          - "単勝 9"
+          - "単勝 6"
+          - "単勝 4"
+          - "単勝 2"
+          - "単勝 7"
+          - "馬連 6-9"
+          - "馬連 4-9"
+          - "馬連 2-9"
+          - "馬連 7-9"
+          - "馬連 9-12"
+          - "馬単 9-4"
+          - "馬単 9-6"
+          - "馬単 9-2"
+          - "馬単 9-7"
+          - "馬単 6-9"
+          - "ワイド 4-6"
+          - "ワイド 4-9"
+          - "ワイド 6-9"
+          - "3連複 4-6-9"
+          - "3連複 2-4-9"
+          - "3連複 4-7-9"
+          - "3連複 2-6-9"
+          - "3連複 4-9-12"
+          - "3連単 9-6-4"
+          - "3連単 9-4-6"
+          - "3連単 9-4-2"
+          - "3連単 9-4-7"
+          - "3連単 9-2-4"

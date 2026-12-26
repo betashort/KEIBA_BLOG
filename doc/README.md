@@ -11,7 +11,7 @@
 
 ## 競馬予想フォーマット
 
-予想プロジェクトがブログへ渡す YAML の公開契約。1 開催日 = `{YYYY-MM-DD}.yaml` 1 本を `incoming/predict/` に置く。ビルド前の取り込みが `keiba-blog/src/articles/predict/{YYYY}/{MM}/` へコピーする。Markdown は出さない。
+予想プロジェクトがブログへ渡す YAML の公開契約。1 開催日につき、事前は `{YYYY-MM-DD}-before.yaml`、直前は `{YYYY-MM-DD}-just.yaml` を `incoming/predict/` に置く。ビルド前の取り込みが `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へコピーする。Markdown は出さない。
 
 * [競馬予想フォーマット定義書](reference/keiba-predict-format/README.md)
 * [テンプレート](reference/keiba-predict-format/template.yaml)

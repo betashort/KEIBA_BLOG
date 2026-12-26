@@ -29,6 +29,7 @@ export interface PredictEntry {
   guts?: number;
   intelligence?: number;
   rating?: number;
+  trainingScore?: number;
 }
 
 export interface ArticleFrontMatter {
@@ -199,6 +200,7 @@ function entriesFromRace(race: PredictYamlRace): PredictEntry[] | undefined {
     guts: horse.guts,
     intelligence: horse.intelligence,
     rating: horse.rating,
+    trainingScore: horse.trainingScore,
   }));
 }
 

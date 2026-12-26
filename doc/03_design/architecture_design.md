@@ -388,7 +388,7 @@ stop
 - 記事データは Markdown ファイルで管理
 - 一口馬主の出資馬データは Markdown（`src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md`）で管理する。`{出生年度}` は `birthDate` の年、`{clubId}` は所属クラブ ID。愛馬日記の各投稿は同フォルダの `{YYYY-MM-DD}-{slug}.md`。所属クラブ定義のみ `src/data/hitokuchiHorses.ts` に置く。表示は愛馬日記1ページに埋め込む
 - 馬券成績は月次 Markdown（`src/articles/baken/{YYYY-MM}/index.md`）で管理する。ポートフォリオ画面はこれを集計する
-- レース予想は YAML で日ごとに管理する。予想プロジェクトは `incoming/predict/{YYYY-MM-DD}.yaml` に置く。ビルド前の取り込みが正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へコピーする（移動しない。同日は上書き。成功分だけ inbox から削除）。公開 URL は `/race-predict/{YYYYMMDD}`。各レースの詳細は同じ YAML から作る。`article` は本文の上書き。型と読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`。フォーマットは [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。手順は [レース予想 YAML の取り込み](../manual/predict-yaml.md)
+- レース予想は YAML で日ごとに管理する。予想プロジェクトは、事前なら `incoming/predict/{YYYY-MM-DD}-before.yaml`、直前なら `incoming/predict/{YYYY-MM-DD}-just.yaml` に置く。ビルド前の取り込みが正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へコピーする（移動しない。接尾辞は外す。同日は事前を先に取り込み、直前で上書き。成功分だけ inbox から削除）。公開 URL は `/race-predict/{YYYYMMDD}`。各レースの詳細は同じ YAML から作る。`article` は本文の上書き。型と読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`。フォーマットは [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。手順は [レース予想 YAML の取り込み](../manual/predict-yaml.md)
 - 記事画像は `public/images/` に置く。愛馬日記の写真はマスターを `media-master/hitokuchi/` に置き、ビルドが公開用 WebP を `public/images/hitokuchi/` に書く（§4.4）
 - ビルド時にファイルを読み込み、ランタイムでは静的データとして扱う
 - 公開ドメインは `SITE_ORIGIN`（`src/utils/site.ts`）に定数として持ち、OGP・sitemap・robots.txt の絶対 URL に使う。`window.location.origin` には依存しない
@@ -685,7 +685,7 @@ Git:
 
 ### 6.4 保守性・拡張性
 
-- 記事追加：blog / study / analysis は Markdown、レース予想は `incoming/predict/{YYYY-MM-DD}.yaml` を置き、取り込み後の正本をコミットして再ビルドでプリレンダーと sitemap に反映
+- 記事追加：blog / study / analysis は Markdown、レース予想は事前 `incoming/predict/{YYYY-MM-DD}-before.yaml` または直前 `incoming/predict/{YYYY-MM-DD}-just.yaml` を置き、取り込み後の正本をコミットして再ビルドでプリレンダーと sitemap に反映
 - カテゴリ・タグ：Front Matter の追加・変更で拡張
 - SEO・OGP：記事単位の Front Matter で管理。絶対 URL は `SITE_ORIGIN` を単一ソースとする
 - `noindex` / `nofollow`：Front Matter フラグで制御。`noindex` 記事は HTML に出力し sitemap から除外
@@ -860,5 +860,6 @@ RewriteRule ^(.*)$ /$1/index.html [L]
 | 2026-12-06 | 2.26 | 予想プロジェクトは `incoming/predict/` に置き、ビルド前に正本へコピーする | βshort |
 | 2026-12-06 | 2.27 | レース予想詳細は全レースで生成。`article` は本文の任意上書き | βshort |
 | 2026-12-07 | 2.29 | 開催日の競馬場タブを `?venue={venueSlug}` に載せ、詳細からのブラウザ戻るで選択を復元する | βshort |
+| 2026-12-27 | 2.30 | 予想 YAML の inbox ファイル名を、事前は `-before`、直前は `-just` にする | βshort |
 | 2026-12-06 | 2.28 | レース予想 YAML に確信度 `confidence`（0〜1）を追加 | βshort |
 | 2026-11-23 | 2.19 | 公開用 WebP を Git 管理外にする | βshort |

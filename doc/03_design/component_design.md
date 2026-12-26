@@ -311,7 +311,7 @@ App
 | frontMatter（utils） | YAML Front Matter 解析（`js-yaml`） | 記事表示、記事一覧表示 |
 | site（utils） | サイト名・説明・カテゴリ設定・絶対URL | OGP表示、全画面 |
 | routes（utils） | 公開ルート一覧（プリレンダー・sitemap 用） | ビルド、SEO |
-| predictYaml（data） | レース予想 YAML 正本（`articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）の読込。受け渡しは `incoming/predict/` | レース予想一覧、開催日、詳細 |
+| predictYaml（data） | レース予想 YAML 正本（`articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）の読込。受け渡しは `incoming/predict/`（事前 `-before`、直前 `-just`） | レース予想一覧、開催日、詳細 |
 | predictMeetings（data） | YAML から開催日カード用データを組み立てる | レース予想一覧、レース予想ページ |
 | hitokuchiHorses（data） | クラブ定義と出資馬記事の読込 | 一口馬主ポートフォリオ、愛馬日記 |
 | bakenPortfolio（data） | 月次 article の読込・集計 | 馬券ポートフォリオ、月次馬券成績 |
@@ -378,5 +378,7 @@ App
 | 2026-12-06 | 2.28 | レース予想詳細は全レースで生成。`article` は本文の任意上書き | βshort |
 | 2026-12-06 | 2.29 | 買い目表示（`PredictBets`）を券種ごとの行分けに更新 | βshort |
 | 2026-12-07 | 2.31 | 開催日の競馬場タブを `?venue={venueSlug}` に載せ、詳細からのブラウザ戻るで選択を復元する | βshort |
+| 2026-12-27 | 2.32 | 出馬表（`PredictEntryTable`）に調教スコアを追加 | βshort |
+| 2026-12-27 | 2.33 | 予想 YAML の inbox ファイル名を、事前は `-before`、直前は `-just` にする | βshort |
 | 2026-12-06 | 2.30 | 確信度（`PredictConfidence`）を追加。開催日の買い目は1行サマリ | βshort |
 | 2026-11-23 | 2.21 | 愛馬日記の末尾の目次へをやめ、画面外では下中央に追尾する目次を出す | βshort |

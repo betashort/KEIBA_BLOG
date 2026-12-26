@@ -26,7 +26,8 @@ type SortKey =
   | "power"
   | "guts"
   | "intelligence"
-  | "rating";
+  | "rating"
+  | "trainingScore";
 
 type SortDir = "asc" | "desc";
 
@@ -83,6 +84,12 @@ function compareEntries(
 function defaultDir(key: SortKey): SortDir {
   if (key === "number" || key === "name" || key === "mark") return "asc";
   return "desc";
+}
+
+function formatEntryValue(value: number | undefined): string {
+  if (value === undefined) return "";
+  if (Object.is(value, -0) || value === 0) return "0";
+  return String(value);
 }
 
 function SortHeader({
@@ -207,6 +214,15 @@ export default function PredictEntryTable({
                 className={head}
                 rowSpan={2}
               />
+              <SortHeader
+                label="調教"
+                sortKey="trainingScore"
+                currentKey={sortKey}
+                currentDir={sortDir}
+                onSort={onSort}
+                className={head}
+                rowSpan={2}
+              />
             </tr>
             <tr>
               {ENTRY_PARAMS.map((param) => (
@@ -230,10 +246,11 @@ export default function PredictEntryTable({
                 <td className={`${cell} text-left`}>{entry.name}</td>
                 {ENTRY_PARAMS.map((param) => (
                   <td key={param.key} className={cell}>
-                    {entry[param.key] ?? ""}
+                    {formatEntryValue(entry[param.key])}
                   </td>
                 ))}
-                <td className={cell}>{entry.rating ?? ""}</td>
+                <td className={cell}>{formatEntryValue(entry.rating)}</td>
+                <td className={cell}>{formatEntryValue(entry.trainingScore)}</td>
               </tr>
             ))}
           </tbody>

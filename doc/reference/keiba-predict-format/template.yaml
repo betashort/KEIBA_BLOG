@@ -1,12 +1,13 @@
 # yaml-language-server: $schema=./schema.json
 # 予想プロジェクトの出力テンプレート（schema version 2）
-# 出力: incoming/predict/{YYYY-MM-DD}.yaml（date と一致）。年・月フォルダは作らない。Markdown は出さない。
+# 出力: 事前は incoming/predict/{YYYY-MM-DD}-before.yaml、直前は incoming/predict/{YYYY-MM-DD}-just.yaml（date と一致）。年・月フォルダは作らない。Markdown は出さない。
 # 仕様: ./README.md
 #
 # horses は出走全頭。馬番昇順。
 # finishRank: 着順予想（1 が 1 着予想）。レース内で一意、1..runners
 # placeProb: 3 着以内確率（0 以上 1 以下）
-# 馬パラメータ / rating は任意。あると出馬表に出す
+# 馬パラメータ / rating / trainingScore は任意。あると出馬表に出す
+# パラメータは小数・負数もあり得る。馬ごとに省略してよい
 # marks は README の印ルールで horses から算出する。キーは必ず引用符。
 # confidence: そのレースの予想確信度（0 以上 1 以下）
 # 〇 は U+3007。venueSlug / articleSlug は出力しない。
@@ -65,53 +66,50 @@ meetings:
           - number: 1
             name: "馬名"
             finishRank: 3
-            placeProb: 0.0
-            speed: 70
-            stamina: 64
-            power: 72
-            guts: 68
-            intelligence: 61
-            rating: 98
+            placeProb: 0.12
+            speed: 37.1
+            power: 0.084
+            guts: 0.031
+            intelligence: 0.59
+            rating: 46.9
+            trainingScore: 38.1
           - number: 2
             name: "馬名"
             finishRank: 2
-            placeProb: 0.0
-            speed: 84
-            stamina: 68
-            power: 66
-            guts: 71
-            intelligence: 73
-            rating: 108
+            placeProb: 0.18
+            speed: 48.2
+            stamina: -0.46
+            power: 0.098
+            guts: -0.155
+            intelligence: 0.62
+            rating: 42.7
+            trainingScore: 57.2
           - number: 3
             name: "馬名"
             finishRank: 1
-            placeProb: 0.0
-            speed: 80
-            stamina: 72
-            power: 70
-            guts: 75
-            intelligence: 78
-            rating: 112
+            placeProb: 0.22
+            speed: 45.8
+            power: 0.007
+            intelligence: 0.59
+            rating: 43.6
+            trainingScore: 45.9
           - number: 4
             name: "馬名"
             finishRank: 5
-            placeProb: 0.0
-            speed: 66
-            stamina: 70
-            power: 63
-            guts: 74
-            intelligence: 69
-            rating: 95
+            placeProb: 0.08
+            speed: -22.6
+            intelligence: 0.54
+            rating: 26
+            trainingScore: 55.1
           - number: 5
             name: "馬名"
             finishRank: 4
-            placeProb: 0.0
-            speed: 73
-            stamina: 77
-            power: 69
-            guts: 64
-            intelligence: 70
-            rating: 101
+            placeProb: 0.15
+            speed: 25.2
+            guts: 0.009
+            intelligence: 0.6
+            rating: 45
+            trainingScore: 64.7
         marks:
           "◎": "3 馬名"
           "〇": "2 馬名"

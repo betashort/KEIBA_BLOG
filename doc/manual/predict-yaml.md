@@ -8,15 +8,15 @@
 
 | 役割 | パス | Git |
 | ---- | ---- | --- |
-| 受け渡し（inbox） | `incoming/predict/{YYYY-MM-DD}.yaml` | 入れない |
+| 受け渡し（inbox） | 事前 `incoming/predict/{YYYY-MM-DD}-before.yaml`、直前 `incoming/predict/{YYYY-MM-DD}-just.yaml` | 入れない |
 | 正本 | `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` | コミットする |
 | 雛形 | `keiba-blog/src/articles/predict/template.yaml` | 読み込まない |
 
-inbox はフラットにする。`{YYYY}/{MM}/` はブログ側が `date` から決める。
+inbox はフラットにする。`{YYYY}/{MM}/` はブログ側が `date` から決める。正本のファイル名から `-before` / `-just` は外す。
 
 ## 2. 手順
 
-1. 予想プロジェクトが `{YYYY-MM-DD}.yaml` を `incoming/predict/` に置く
+1. 予想プロジェクトが事前なら `{YYYY-MM-DD}-before.yaml`、直前なら `{YYYY-MM-DD}-just.yaml` を `incoming/predict/` に置く
 2. 次のいずれかで取り込む
    - `npm run ingest-predict`（手動）
    - `npm run dev` / `npm run build` / `npm run storybook`（前処理）
@@ -27,17 +27,17 @@ inbox はフラットにする。`{YYYY}/{MM}/` はブログ側が `date` から
 docker compose exec node sh -c "cd keiba-blog && npm run ingest-predict"
 ```
 
-inbox が空なら何もしない。同じ開催日のファイルは上書きする（事前 → 直前）。
+inbox が空なら何もしない。同じ開催日は事前を先に取り込み、直前で上書きする。
 
 ## 3. 取り込みがすること
 
-1. ファイル名が `{YYYY-MM-DD}.yaml` であること
-2. `version` が整数 `2`、`date` がファイル名と一致、`meetings` が 1 件以上
+1. ファイル名が `{YYYY-MM-DD}-before.yaml` または `{YYYY-MM-DD}-just.yaml` であること
+2. `version` が整数 `2`、`date` がファイル名の日付と一致、`meetings` が 1 件以上
 3. `$schema` を正本からの相対パスに書き換える
-4. `{YYYY}/{MM}/` へコピーする
+4. `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へコピーする
 5. 成功したファイルだけ inbox から削除する
 
-失敗したファイルは inbox に残し、コマンドは失敗する。`.yml` やサブフォルダ、README / `.gitkeep` 以外の非 YAML は受け付けない。
+失敗したファイルは inbox に残し、コマンドは失敗する。`.yml` やサブフォルダ、README / `.gitkeep` 以外の非 YAML は受け付けない。接尾辞なしの `{YYYY-MM-DD}.yaml` も受け付けない。
 
 ## 4. 画面への反映
 

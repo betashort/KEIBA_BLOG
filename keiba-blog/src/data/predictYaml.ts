@@ -1,4 +1,4 @@
-/** レース予想の正本。`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読む。受け渡しは `incoming/predict/` */
+/** レース予想の正本。`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読む。受け渡しは `incoming/predict/`（事前 `-before`、直前 `-just`） */
 
 import yaml from "js-yaml";
 import { compactDate, predictRacePath, raceSegment } from "../utils/predictUrl";
@@ -29,6 +29,7 @@ export interface PredictYamlHorse {
   guts?: number;
   intelligence?: number;
   rating?: number;
+  trainingScore?: number;
 }
 
 export interface PredictYamlFeatured {
@@ -134,12 +135,14 @@ function parseHorse(value: unknown): PredictYamlHorse | null {
   const guts = finiteNumber(rec.guts);
   const intelligence = finiteNumber(rec.intelligence);
   const rating = finiteNumber(rec.rating);
+  const trainingScore = finiteNumber(rec.trainingScore);
   if (speed !== null) horse.speed = speed;
   if (stamina !== null) horse.stamina = stamina;
   if (power !== null) horse.power = power;
   if (guts !== null) horse.guts = guts;
   if (intelligence !== null) horse.intelligence = intelligence;
   if (rating !== null) horse.rating = rating;
+  if (trainingScore !== null) horse.trainingScore = trainingScore;
   return horse;
 }
 
