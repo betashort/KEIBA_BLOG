@@ -1,4 +1,10 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import {
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import {
   type PredictArticleMark,
   type PredictEntry,
@@ -9,12 +15,13 @@ const MARK_ORDER: PredictArticleMark[] = ["◎", "〇", "▲", "△", "★"];
 const ENTRY_PARAMS: {
   key: "speed" | "stamina" | "power" | "guts" | "intelligence";
   label: string;
+  shortLabel: string;
 }[] = [
-  { key: "speed", label: "スピード" },
-  { key: "stamina", label: "スタミナ" },
-  { key: "power", label: "パワー" },
-  { key: "guts", label: "根性" },
-  { key: "intelligence", label: "賢さ" },
+  { key: "speed", label: "スピード", shortLabel: "速" },
+  { key: "stamina", label: "スタミナ", shortLabel: "耐" },
+  { key: "power", label: "パワー", shortLabel: "力" },
+  { key: "guts", label: "根性", shortLabel: "根" },
+  { key: "intelligence", label: "賢さ", shortLabel: "賢" },
 ];
 
 const SCORE_KEYS = [
@@ -57,6 +64,12 @@ const MARK_RANK: Record<PredictArticleMark, number> = {
   "△": 3,
   "★": 4,
 };
+
+const STICKY_LEFT = [
+  "max-sm:sticky max-sm:left-0 max-sm:z-10",
+  "max-sm:sticky max-sm:left-[var(--stick-2)] max-sm:z-10",
+  "max-sm:sticky max-sm:left-[var(--stick-3)] max-sm:z-10 max-sm:shadow-[2px_0_3px_-1px_rgba(0,0,0,0.18)]",
+] as const;
 
 function marksByNumber(
   marks?: Partial<Record<PredictArticleMark, string>>,
@@ -160,8 +173,29 @@ function ScoreCell({
   );
 }
 
+function HeaderLabel({
+  label,
+  shortLabel,
+}: {
+  label: string;
+  shortLabel?: string;
+}) {
+  if (!shortLabel || shortLabel === label) return label;
+  return (
+    <>
+      <span className="sm:hidden" aria-hidden="true">
+        {shortLabel}
+      </span>
+      <span className="hidden sm:inline" aria-hidden="true">
+        {label}
+      </span>
+    </>
+  );
+}
+
 function SortHeader({
   label,
+  shortLabel,
   sortKey,
   currentKey,
   currentDir,
@@ -170,6 +204,7 @@ function SortHeader({
   rowSpan,
 }: {
   label: string;
+  shortLabel?: string;
   sortKey: SortKey;
   currentKey: SortKey;
   currentDir: SortDir;
@@ -188,11 +223,18 @@ function SortHeader({
     <th className={`${className} p-0`} rowSpan={rowSpan} aria-sort={ariaSort}>
       <button
         type="button"
-        className="flex w-full items-center justify-center gap-0.5 px-2 py-1 hover:bg-gray-100"
+        className="flex w-full items-center justify-center gap-0.5 px-1 py-1 hover:bg-gray-100 sm:px-2"
+        aria-label={label}
+        title={label}
         onClick={() => onSort(sortKey)}
       >
-        {label}
-        <span className="inline-block w-2 text-[10px] text-gray-500" aria-hidden="true">
+        <HeaderLabel label={label} shortLabel={shortLabel} />
+        <span
+          className={`text-[10px] text-gray-500 ${
+            active ? "inline-block w-2" : "hidden w-2 sm:inline-block"
+          }`}
+          aria-hidden="true"
+        >
           {active ? (currentDir === "asc" ? "▲" : "▼") : ""}
         </span>
       </button>
@@ -209,6 +251,8 @@ export default function PredictEntryTable({
 }) {
   const [sortKey, setSortKey] = useState<SortKey>("number");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
+  const [stickLeft, setStickLeft] = useState({ second: 0, third: 0 });
+  const tableRef = useRef<HTMLTableElement>(null);
 
   const markOf = useMemo(() => marksByNumber(marks), [marks]);
   const ranges = useMemo(
@@ -224,12 +268,38 @@ export default function PredictEntryTable({
     });
   }, [entries, markOf, sortDir, sortKey]);
 
+  useLayoutEffect(() => {
+    const table = tableRef.current;
+    if (!table) return;
+
+    const update = () => {
+      const row = table.tBodies[0]?.rows[0];
+      if (!row || row.cells.length < 2) return;
+      const first = row.cells[0].getBoundingClientRect().width;
+      const second = row.cells[1].getBoundingClientRect().width;
+      setStickLeft({ second: first, third: first + second });
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(table);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [sorted, sortKey, sortDir]);
+
   if (!sorted.length) return null;
 
   const head =
     "border border-gray-300 bg-gray-50 text-center font-semibold whitespace-nowrap";
   const cell =
-    "border border-gray-300 px-2 py-1 text-center tabular-nums whitespace-nowrap";
+    "border border-gray-300 px-1 py-1 text-center tabular-nums whitespace-nowrap sm:px-2";
+  const stickyHead = (index: 0 | 1 | 2) =>
+    `${head} ${STICKY_LEFT[index]} max-sm:bg-gray-50`;
+  const stickyCell = (index: 0 | 1 | 2) =>
+    `${cell} ${STICKY_LEFT[index]} max-sm:bg-white`;
 
   function onSort(key: SortKey) {
     if (sortKey === key) {
@@ -243,6 +313,22 @@ export default function PredictEntryTable({
   return (
     <section className="mb-8">
       <h2 className="mb-3 text-xl font-semibold text-gray-900">出馬表</h2>
+      <p className="mb-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] leading-relaxed text-gray-500 sm:hidden">
+        {[
+          ["番", "馬番"],
+          ["速", "スピード"],
+          ["耐", "スタミナ"],
+          ["力", "パワー"],
+          ["根", "根性"],
+          ["賢", "賢さ"],
+          ["評", "レーティング"],
+          ["調", "調教"],
+        ].map(([shortLabel, label]) => (
+          <span key={shortLabel} className="whitespace-nowrap">
+            {shortLabel}＝{label}
+          </span>
+        ))}
+      </p>
       <p className="mb-2 flex items-center justify-end gap-1.5 text-xs text-gray-500">
         <span>低</span>
         <span
@@ -255,16 +341,26 @@ export default function PredictEntryTable({
         <span>高</span>
       </p>
       <div className="overflow-x-auto">
-        <table className="w-max border-collapse text-xs">
+        <table
+          ref={tableRef}
+          className="w-max border-collapse text-xs"
+          style={
+            {
+              "--stick-2": `${stickLeft.second}px`,
+              "--stick-3": `${stickLeft.third}px`,
+            } as CSSProperties
+          }
+        >
           <thead>
             <tr>
               <SortHeader
                 label="馬番"
+                shortLabel="番"
                 sortKey="number"
                 currentKey={sortKey}
                 currentDir={sortDir}
                 onSort={onSort}
-                className={head}
+                className={stickyHead(0)}
                 rowSpan={2}
               />
               <SortHeader
@@ -273,7 +369,7 @@ export default function PredictEntryTable({
                 currentKey={sortKey}
                 currentDir={sortDir}
                 onSort={onSort}
-                className={head}
+                className={stickyHead(1)}
                 rowSpan={2}
               />
               <SortHeader
@@ -282,14 +378,18 @@ export default function PredictEntryTable({
                 currentKey={sortKey}
                 currentDir={sortDir}
                 onSort={onSort}
-                className={head}
+                className={stickyHead(2)}
                 rowSpan={2}
               />
-              <th className={`${head} px-2 py-1`} colSpan={ENTRY_PARAMS.length}>
+              <th
+                className={`${head} px-1 py-1 sm:px-2`}
+                colSpan={ENTRY_PARAMS.length}
+              >
                 馬パラメータ
               </th>
               <SortHeader
                 label="レーティング"
+                shortLabel="評"
                 sortKey="rating"
                 currentKey={sortKey}
                 currentDir={sortDir}
@@ -299,6 +399,7 @@ export default function PredictEntryTable({
               />
               <SortHeader
                 label="調教"
+                shortLabel="調"
                 sortKey="trainingScore"
                 currentKey={sortKey}
                 currentDir={sortDir}
@@ -312,6 +413,7 @@ export default function PredictEntryTable({
                 <SortHeader
                   key={param.key}
                   label={param.label}
+                  shortLabel={param.shortLabel}
                   sortKey={param.key}
                   currentKey={sortKey}
                   currentDir={sortDir}
@@ -324,9 +426,9 @@ export default function PredictEntryTable({
           <tbody>
             {sorted.map((entry) => (
               <tr key={entry.number}>
-                <td className={cell}>{entry.number}</td>
-                <td className={cell}>{markOf.get(entry.number) ?? ""}</td>
-                <td className={`${cell} text-left`}>{entry.name}</td>
+                <td className={stickyCell(0)}>{entry.number}</td>
+                <td className={stickyCell(1)}>{markOf.get(entry.number) ?? ""}</td>
+                <td className={`${stickyCell(2)} text-left`}>{entry.name}</td>
                 {ENTRY_PARAMS.map((param) => (
                   <ScoreCell
                     key={param.key}
