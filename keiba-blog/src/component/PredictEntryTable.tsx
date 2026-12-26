@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import {
   type PredictArticleMark,
   type PredictEntry,
@@ -16,6 +16,25 @@ const ENTRY_PARAMS: {
   { key: "guts", label: "根性" },
   { key: "intelligence", label: "賢さ" },
 ];
+
+const SCORE_KEYS = [
+  "speed",
+  "stamina",
+  "power",
+  "guts",
+  "intelligence",
+  "rating",
+  "trainingScore",
+] as const;
+
+type ScoreKey = (typeof SCORE_KEYS)[number];
+
+type ScoreRange = { min: number; max: number };
+
+const SCORE_HEAT_COLOR = "#be123c";
+const SCORE_HEAT_GAMMA = 1.45;
+const SCORE_HEAT_MAX_MIX = 70;
+const SCORE_HEAT_STRONG = 0.55;
 
 type SortKey =
   | "number"
@@ -92,6 +111,55 @@ function formatEntryValue(value: number | undefined): string {
   return String(value);
 }
 
+function scoreRanges(entries: PredictEntry[]): Record<ScoreKey, ScoreRange | null> {
+  const ranges = {} as Record<ScoreKey, ScoreRange | null>;
+  for (const key of SCORE_KEYS) {
+    let min = Number.POSITIVE_INFINITY;
+    let max = Number.NEGATIVE_INFINITY;
+    for (const entry of entries) {
+      const value = entry[key];
+      if (typeof value !== "number") continue;
+      if (value < min) min = value;
+      if (value > max) max = value;
+    }
+    ranges[key] = Number.isFinite(min) ? { min, max } : null;
+  }
+  return ranges;
+}
+
+function scoreHeatAmount(value: number, range: ScoreRange): number {
+  if (range.max === range.min) return 1;
+  return ((value - range.min) / (range.max - range.min)) ** SCORE_HEAT_GAMMA;
+}
+
+function scoreHeatStyle(amount: number): CSSProperties {
+  const mix = amount * SCORE_HEAT_MAX_MIX;
+  return {
+    backgroundColor: `color-mix(in srgb, ${SCORE_HEAT_COLOR} ${mix}%, white)`,
+    fontWeight: amount >= SCORE_HEAT_STRONG ? 600 : undefined,
+  };
+}
+
+function ScoreCell({
+  value,
+  range,
+  className,
+}: {
+  value: number | undefined;
+  range: ScoreRange | null;
+  className: string;
+}) {
+  const text = formatEntryValue(value);
+  if (typeof value !== "number" || !range) {
+    return <td className={className}>{text}</td>;
+  }
+  return (
+    <td className={className} style={scoreHeatStyle(scoreHeatAmount(value, range))}>
+      {text}
+    </td>
+  );
+}
+
 function SortHeader({
   label,
   sortKey,
@@ -143,6 +211,10 @@ export default function PredictEntryTable({
   const [sortDir, setSortDir] = useState<SortDir>("asc");
 
   const markOf = useMemo(() => marksByNumber(marks), [marks]);
+  const ranges = useMemo(
+    () => (entries?.length ? scoreRanges(entries) : null),
+    [entries],
+  );
   const sorted = useMemo(() => {
     if (!entries?.length) return [];
     return [...entries].sort((a, b) => {
@@ -171,6 +243,17 @@ export default function PredictEntryTable({
   return (
     <section className="mb-8">
       <h2 className="mb-3 text-xl font-semibold text-gray-900">出馬表</h2>
+      <p className="mb-2 flex items-center justify-end gap-1.5 text-xs text-gray-500">
+        <span>低</span>
+        <span
+          className="inline-block h-2.5 w-16 border border-gray-300"
+          style={{
+            background: `linear-gradient(to right, white, color-mix(in srgb, ${SCORE_HEAT_COLOR} ${SCORE_HEAT_MAX_MIX}%, white))`,
+          }}
+          aria-hidden="true"
+        />
+        <span>高</span>
+      </p>
       <div className="overflow-x-auto">
         <table className="w-max border-collapse text-xs">
           <thead>
@@ -245,12 +328,23 @@ export default function PredictEntryTable({
                 <td className={cell}>{markOf.get(entry.number) ?? ""}</td>
                 <td className={`${cell} text-left`}>{entry.name}</td>
                 {ENTRY_PARAMS.map((param) => (
-                  <td key={param.key} className={cell}>
-                    {formatEntryValue(entry[param.key])}
-                  </td>
+                  <ScoreCell
+                    key={param.key}
+                    value={entry[param.key]}
+                    range={ranges?.[param.key] ?? null}
+                    className={cell}
+                  />
                 ))}
-                <td className={cell}>{formatEntryValue(entry.rating)}</td>
-                <td className={cell}>{formatEntryValue(entry.trainingScore)}</td>
+                <ScoreCell
+                  value={entry.rating}
+                  range={ranges?.rating ?? null}
+                  className={cell}
+                />
+                <ScoreCell
+                  value={entry.trainingScore}
+                  range={ranges?.trainingScore ?? null}
+                  className={cell}
+                />
               </tr>
             ))}
           </tbody>

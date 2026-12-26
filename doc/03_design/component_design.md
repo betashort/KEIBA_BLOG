@@ -78,7 +78,7 @@
 - 画面実装：
   - **blog / study**：`BlogPost` / `StudyPost` が共通の `ArticlePost` に委譲
   - **predict**：`PredictPost`。URL は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`
-  - **predict の詳細**（`PredictPost`）：開催日データの該当レースから予想ステータス（事前 / 直前）を読み、タイトルの上に表示する。出馬表（`PredictEntryTable`）は出走全馬を表示し、馬名の左に予想印を置き、列見出しでソートする（初期は馬番昇順）
+  - **predict の詳細**（`PredictPost`）：開催日データの該当レースから予想ステータス（事前 / 直前）を読み、タイトルの上に表示する。出馬表（`PredictEntryTable`）は出走全馬を表示し、馬名の左に予想印を置き、列見出しでソートする（初期は馬番昇順）。スコア列は列ごとにローズ（`#be123c`）の濃淡で示し、低い値は背景色に近づける
   - **analysis**：`AnalysisPost` が独自実装。ヘッダーに `raceName`（未設定時は title）と `raceInfo`（未設定時は description）を表示
 - セキュリティ：入力元は管理者作成の Markdown のみ。ユーザー入力は受け付けない
 - 例外処理：記事未存在時・slug 欠落時は `NotFound` を表示
@@ -301,7 +301,7 @@ App
 | PredictStatusBadge | 予想ステータス（事前 / 直前） | レース予想ページ、レース予想詳細 |
 | PredictConfidence | 予想確信度（百分率） | レース予想ページ、レース予想詳細 |
 | PredictBets | 買い目（詳細は券種ごとに行分け、開催日は1行サマリ） | レース予想ページ、レース予想詳細 |
-| PredictEntryTable | 出馬表（全馬・印・列ソート） | レース予想詳細 |
+| PredictEntryTable | 出馬表（全馬・印・列ソート・スコアのローズ濃淡） | レース予想詳細 |
 
 **ユーティリティ・データ**
 
@@ -380,5 +380,6 @@ App
 | 2026-12-07 | 2.31 | 開催日の競馬場タブを `?venue={venueSlug}` に載せ、詳細からのブラウザ戻るで選択を復元する | βshort |
 | 2026-12-27 | 2.32 | 出馬表（`PredictEntryTable`）に調教スコアを追加 | βshort |
 | 2026-12-27 | 2.33 | 予想 YAML の inbox ファイル名を、事前は `-before`、直前は `-just` にする | βshort |
+| 2026-12-27 | 2.34 | 出馬表（`PredictEntryTable`）のスコア列を、列ごとにローズ濃淡で示す | βshort |
 | 2026-12-06 | 2.30 | 確信度（`PredictConfidence`）を追加。開催日の買い目は1行サマリ | βshort |
 | 2026-11-23 | 2.21 | 愛馬日記の末尾の目次へをやめ、画面外では下中央に追尾する目次を出す | βshort |
