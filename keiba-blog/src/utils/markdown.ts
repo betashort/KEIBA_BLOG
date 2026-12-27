@@ -1,7 +1,9 @@
 import { marked } from "marked";
 import {
   PREDICT_YAML_DAYS,
+  defaultPredictStage,
   type PredictMark,
+  type PredictStage,
   type PredictYamlRace,
 } from "../data/predictYaml";
 import { parseFrontMatter } from "./frontMatter";
@@ -9,6 +11,7 @@ import {
   compactDate,
   predictRacePath,
   raceSegment,
+  type PredictStageQuery,
 } from "./predictUrl";
 import { CATEGORY_CONFIG, type ArticleCategory } from "./site";
 
@@ -66,6 +69,8 @@ export interface Article {
   contentHtml: string;
   /** レース予想詳細の開催日（YYYY-MM-DD） */
   predictDate?: string;
+  /** レース予想詳細の時点。事前 `before`、直前 `just` */
+  predictStage?: PredictStage;
 }
 
 const articleModules = import.meta.glob(
@@ -220,6 +225,7 @@ function articlesFromPredictYaml(): Article[] {
             slug: segment,
             category: "predict" as const,
             predictDate: day.isoDate,
+            predictStage: day.stage,
             contentHtml: body
               ? (marked.parse(body, { async: false }) as string)
               : "",
@@ -266,6 +272,41 @@ function parseArticle(path: string, raw: string): Article | null {
 }
 
 let cachedArticles: Article[] | null = null;
+let cachedPredictArticles: Article[] | null = null;
+
+function getAllPredictArticles(): Article[] {
+  if (!cachedPredictArticles) {
+    cachedPredictArticles = articlesFromPredictYaml();
+  }
+  return cachedPredictArticles;
+}
+
+function predictStagesForRace(compact: string, raceKey: string): PredictStage[] {
+  const stages = new Set<PredictStage>();
+  for (const article of getAllPredictArticles()) {
+    if (!article.predictDate || !article.predictStage) continue;
+    if (compactDate(article.predictDate) !== compact) continue;
+    const venue = article.frontMatter.venue;
+    const raceNumber = article.frontMatter.raceNumber;
+    if (!venue || !raceNumber) continue;
+    if (raceSegment(venue, raceNumber) !== raceKey) continue;
+    stages.add(article.predictStage);
+  }
+  return (["before", "just"] as PredictStage[]).filter((stage) => stages.has(stage));
+}
+
+function isDefaultPredictArticle(article: Article): boolean {
+  if (article.category !== "predict" || !article.predictDate || !article.predictStage) {
+    return true;
+  }
+  const compact = compactDate(article.predictDate);
+  const venue = article.frontMatter.venue;
+  const raceNumber = article.frontMatter.raceNumber;
+  if (!compact || !venue || !raceNumber) return true;
+  const raceKey = raceSegment(venue, raceNumber);
+  if (!raceKey) return true;
+  return defaultPredictStage(predictStagesForRace(compact, raceKey)) === article.predictStage;
+}
 
 export function getAllArticles(): Article[] {
   if (cachedArticles) return cachedArticles;
@@ -275,7 +316,7 @@ export function getAllArticles(): Article[] {
       .map(([path, raw]) => parseArticle(path, raw))
       .filter((article): article is Article => article !== null)
       .filter((article) => article.slug !== "template"),
-    ...articlesFromPredictYaml(),
+    ...getAllPredictArticles().filter(isDefaultPredictArticle),
   ];
 
   return cachedArticles;
@@ -317,12 +358,28 @@ export function getArticlePath(article: Article): string {
   return `${CATEGORY_CONFIG[article.category].path}/${article.slug}`;
 }
 
+export function getPredictArticleStages(
+  compact: string,
+  raceKey: string,
+): PredictStage[] {
+  return predictStagesForRace(compact, raceKey);
+}
+
 export function getPredictArticle(
   compact: string,
   raceKey: string,
+  requestedStage?: PredictStageQuery,
 ): Article | undefined {
-  return getAllArticles().find((article) => {
+  const stages = predictStagesForRace(compact, raceKey);
+  const stage =
+    requestedStage && stages.includes(requestedStage)
+      ? requestedStage
+      : defaultPredictStage(stages);
+  if (!stage) return undefined;
+
+  return getAllPredictArticles().find((article) => {
     if (article.category !== "predict" || !article.predictDate) return false;
+    if (article.predictStage !== stage) return false;
     if (compactDate(article.predictDate) !== compact) return false;
     const venue = article.frontMatter.venue;
     const raceNumber = article.frontMatter.raceNumber;

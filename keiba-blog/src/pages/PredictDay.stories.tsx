@@ -44,6 +44,13 @@ export const SelectedVenue: Story = {
   },
 };
 
+export const BeforeStage: Story = {
+  name: "事前タブ",
+  parameters: {
+    initialEntries: ["/race-predict/20250719?stage=before"],
+  },
+};
+
 export const NotFoundDay: Story = {
   name: "開催日なし（404）",
   parameters: {

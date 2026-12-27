@@ -68,7 +68,7 @@
 #### 2.2.1 記事表示
 
 - 概要：MarkdownをHTMLへ変換し表示する
-- 入力：blog / study / analysis は Markdown（`src/articles/{category}/{article_name}/index.md`）。predict の詳細は `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` の各レース（`article` は本文の任意上書き）
+- 入力：blog / study / analysis は Markdown（`src/articles/{category}/{article_name}/index.md`）。predict の詳細は `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` / `-just.yaml` の各レース（`article` は本文の任意上書き）
 - 出力：記事詳細画面
 - 処理内容：
   1. `import.meta.glob` でビルド時に Markdown と predict YAML を収集
@@ -86,7 +86,7 @@
 #### 2.2.2 記事一覧表示
 
 - 概要：カテゴリ別に記事・開催日を一覧表示する
-- 入力：該当カテゴリ（blog / study / analysis）配下の Markdown 一覧。predict の開催データは `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`（読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`）
+- 入力：該当カテゴリ（blog / study / analysis）配下の Markdown 一覧。predict の開催データは `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` / `-just.yaml`（読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`）
 - 出力：一覧画面
 - 処理内容：
   - **blog / study / analysis**（カード一覧）
@@ -101,7 +101,7 @@
     3. 開催データが 0 件のときは「開催データはまだありません。」を表示
   - **predict の開催日ページ**（`PredictDay`）
     1. URL の `YYYYMMDD` に対応する開催データを読む
-    2. 競馬場タブで場を切り替える。選択は `?venue={venueSlug}` に載せ、詳細からのブラウザ戻るで復元する。レース行にステータス（事前 / 直前）・確信度・番号・クラス・レース名・コース・頭数・予想印・買い目（1行サマリ）を表示する。ステータスと確信度はレース名の上に出す
+    2. 事前と直前の両方があるときは時点タブで切り替える。選択は `?stage=before` / `?stage=just`。初期表示は直前。競馬場タブで場を切り替える。選択は `?venue={venueSlug}` に載せ、詳細からのブラウザ戻るで復元する。レース行にステータス（事前 / 直前）・確信度・番号・クラス・レース名・コース・頭数・予想印・買い目（1行サマリ）を表示する。ステータスと確信度はレース名の上に出す
     3. カード全体から `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` へ遷移する
     4. 該当日が無いときは `NotFound` を表示する
 
@@ -311,7 +311,7 @@ App
 | frontMatter（utils） | YAML Front Matter 解析（`js-yaml`） | 記事表示、記事一覧表示 |
 | site（utils） | サイト名・説明・カテゴリ設定・絶対URL | OGP表示、全画面 |
 | routes（utils） | 公開ルート一覧（プリレンダー・sitemap 用） | ビルド、SEO |
-| predictYaml（data） | レース予想 YAML 正本（`articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）の読込。受け渡しは `incoming/predict/`（事前 `-before`、直前 `-just`） | レース予想一覧、開催日、詳細 |
+| predictYaml（data） | レース予想 YAML 正本（`articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` / `-just.yaml`）の読込。受け渡しは `incoming/predict/`（事前 `-before`、直前 `-just`） | レース予想一覧、開催日、詳細 |
 | predictMeetings（data） | YAML から開催日カード用データを組み立てる | レース予想一覧、レース予想ページ |
 | hitokuchiHorses（data） | クラブ定義と出資馬記事の読込 | 一口馬主ポートフォリオ、愛馬日記 |
 | bakenPortfolio（data） | 月次 article の読込・集計 | 馬券ポートフォリオ、月次馬券成績 |
@@ -381,6 +381,7 @@ App
 | 2026-12-27 | 2.32 | 出馬表（`PredictEntryTable`）に調教スコアを追加 | βshort |
 | 2026-12-27 | 2.33 | 予想 YAML の inbox ファイル名を、事前は `-before`、直前は `-just` にする | βshort |
 | 2026-12-27 | 2.34 | 出馬表（`PredictEntryTable`）のスコア列を、列ごとにローズ濃淡で示す | βshort |
+| 2026-12-27 | 2.36 | 正本にも `-before` / `-just` を残し、両方ある日は時点タブで切り替える | βshort |
 | 2026-12-27 | 2.35 | 出馬表（`PredictEntryTable`）の狭い画面表示を、見出し短縮・余白詰め・左3列固定にする | βshort |
 | 2026-12-06 | 2.30 | 確信度（`PredictConfidence`）を追加。開催日の買い目は1行サマリ | βshort |
 | 2026-11-23 | 2.21 | 愛馬日記の末尾の目次へをやめ、画面外では下中央に追尾する目次を出す | βshort |

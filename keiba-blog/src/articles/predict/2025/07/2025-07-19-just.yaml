@@ -5,8 +5,8 @@ meetings:
   - venue: 福島
     races:
       - number: 1
-        status: 事前
-        confidence: 0.58
+        status: 直前
+        confidence: 0.62
         className: 未勝利
         name: 3歳未勝利
         course: 芝1200m

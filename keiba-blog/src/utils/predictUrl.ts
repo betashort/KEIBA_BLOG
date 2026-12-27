@@ -52,13 +52,40 @@ export function raceSegment(venue: string, raceNumber: number): string | undefin
   return `${slug}-${raceNumber}R`;
 }
 
-/** 開催日ページ。`venue` を渡すとその競馬場タブを `?venue={slug}` で選ぶ */
-export function predictDayPath(compact: string, venue?: string): string {
-  const path = `/race-predict/${compact}`;
-  const slug = venue ? venueSlug(venue) : undefined;
-  return slug ? `${path}?venue=${slug}` : path;
+export type PredictStageQuery = "before" | "just";
+
+export function parsePredictStage(
+  value: string | null | undefined,
+): PredictStageQuery | undefined {
+  if (value === "before" || value === "just") return value;
+  return undefined;
 }
 
-export function predictRacePath(compact: string, segment: string): string {
-  return `/race-predict/${compact}/${segment}`;
+function withPredictQuery(
+  path: string,
+  query: { venue?: string; stage?: PredictStageQuery },
+): string {
+  const params = new URLSearchParams();
+  if (query.venue) params.set("venue", query.venue);
+  if (query.stage) params.set("stage", query.stage);
+  const search = params.toString();
+  return search ? `${path}?${search}` : path;
+}
+
+/** 開催日ページ。`venue` は `?venue={slug}`、事前・直前の両方があるときは `?stage={before|just}` */
+export function predictDayPath(
+  compact: string,
+  venue?: string,
+  stage?: PredictStageQuery,
+): string {
+  const slug = venue ? venueSlug(venue) : undefined;
+  return withPredictQuery(`/race-predict/${compact}`, { venue: slug, stage });
+}
+
+export function predictRacePath(
+  compact: string,
+  segment: string,
+  stage?: PredictStageQuery,
+): string {
+  return withPredictQuery(`/race-predict/${compact}/${segment}`, { stage });
 }

@@ -9,10 +9,10 @@
 | 役割 | パス | Git |
 | ---- | ---- | --- |
 | 受け渡し（inbox） | 事前 `incoming/predict/{YYYY-MM-DD}-before.yaml`、直前 `incoming/predict/{YYYY-MM-DD}-just.yaml` | 入れない |
-| 正本 | `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` | コミットする |
+| 正本 | 事前 `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml`、直前 `{YYYY-MM-DD}-just.yaml` | コミットする |
 | 雛形 | `keiba-blog/src/articles/predict/template.yaml` | 読み込まない |
 
-inbox はフラットにする。`{YYYY}/{MM}/` はブログ側が `date` から決める。正本のファイル名から `-before` / `-just` は外す。
+inbox はフラットにする。`{YYYY}/{MM}/` はブログ側が `date` から決める。正本のファイル名にも `-before` / `-just` を残す。
 
 ## 2. 手順
 
@@ -27,18 +27,18 @@ inbox はフラットにする。`{YYYY}/{MM}/` はブログ側が `date` から
 docker compose exec node sh -c "cd keiba-blog && npm run ingest-predict"
 ```
 
-inbox が空なら何もしない。同じ開催日は事前を先に取り込み、直前で上書きする。
+inbox が空なら何もしない。同じ開催日でも事前と直前は別の正本として残す。同じ時点のファイルは上書きする。
 
 ## 3. 取り込みがすること
 
 1. ファイル名が `{YYYY-MM-DD}-before.yaml` または `{YYYY-MM-DD}-just.yaml` であること
 2. `version` が整数 `2`、`date` がファイル名の日付と一致、`meetings` が 1 件以上
 3. `$schema` を正本からの相対パスに書き換える
-4. `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へコピーする
+4. `{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` または `{YYYY-MM-DD}-just.yaml` へ、inbox と同じファイル名でコピーする
 5. 成功したファイルだけ inbox から削除する
 
 失敗したファイルは inbox に残し、コマンドは失敗する。`.yml` やサブフォルダ、README / `.gitkeep` 以外の非 YAML は受け付けない。接尾辞なしの `{YYYY-MM-DD}.yaml` も受け付けない。
 
 ## 4. 画面への反映
 
-取り込み後、`src/data/predictYaml.ts` が正本を読む。開催日ページは YAML があれば必ず、詳細ページは各レースで作る。`article` は本文・注目馬コメントの上書き。
+取り込み後、`src/data/predictYaml.ts` が正本を読む。開催日ページは YAML があれば必ず、詳細ページは各レースで作る。同じ開催日に事前と直前の両方があるときは、開催日ページと詳細ページでタブ切り替えする。初期表示は直前。選択は `?stage=before` / `?stage=just` に載せる。`article` は本文・注目馬コメントの上書き。

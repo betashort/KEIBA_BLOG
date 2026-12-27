@@ -1,10 +1,11 @@
-/** レース予想の正本。`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読む。受け渡しは `incoming/predict/`（事前 `-before`、直前 `-just`） */
+/** レース予想の正本。`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` と `-just.yaml` を読む。受け渡しは `incoming/predict/`（事前 `-before`、直前 `-just`） */
 
 import yaml from "js-yaml";
 import { compactDate, predictRacePath, raceSegment } from "../utils/predictUrl";
 
 export type PredictMark = "◎" | "〇" | "▲" | "△" | "★";
 export type PredictStatus = "事前" | "直前";
+export type PredictStage = "before" | "just";
 
 const PREDICT_MARKS: PredictMark[] = ["◎", "〇", "▲", "△", "★"];
 const PREDICT_STATUSES: PredictStatus[] = ["事前", "直前"];
@@ -16,7 +17,14 @@ const yamlModules = import.meta.glob("../articles/predict/*/*/*.yaml", {
 }) as Record<string, string>;
 
 const DATE_FILE_RE =
-  /articles\/predict\/(\d{4})\/(\d{2})\/(\d{4}-\d{2}-\d{2})\.yaml$/;
+  /articles\/predict\/(\d{4})\/(\d{2})\/(\d{4}-\d{2}-\d{2})-(before|just)\.yaml$/;
+
+export const PREDICT_STAGE_LABEL: Record<PredictStage, PredictStatus> = {
+  before: "事前",
+  just: "直前",
+};
+
+export const PREDICT_STAGE_ORDER: PredictStage[] = ["before", "just"];
 
 export interface PredictYamlHorse {
   number: number;
@@ -68,6 +76,7 @@ export interface PredictYamlMeeting {
 
 export interface PredictYamlDay {
   isoDate: string;
+  stage: PredictStage;
   meetings: PredictYamlMeeting[];
 }
 
@@ -217,7 +226,7 @@ function parseRace(value: unknown): PredictYamlRace | null {
 function parseDay(path: string, raw: string): PredictYamlDay | null {
   const match = path.match(DATE_FILE_RE);
   if (!match) return null;
-  const [, yearDir, monthDir, isoDate] = match;
+  const [, yearDir, monthDir, isoDate, stage] = match;
   if (
     !compactDate(isoDate) ||
     isoDate.slice(0, 4) !== yearDir ||
@@ -248,14 +257,24 @@ function parseDay(path: string, raw: string): PredictYamlDay | null {
     return [{ venue: meeting.venue, races }];
   });
 
-  return { isoDate, meetings };
+  return { isoDate, stage: stage as PredictStage, meetings };
 }
 
 function loadDays(): PredictYamlDay[] {
   return Object.entries(yamlModules)
     .map(([path, raw]) => parseDay(path, raw))
     .filter((day): day is PredictYamlDay => day !== null)
-    .sort((a, b) => b.isoDate.localeCompare(a.isoDate));
+    .sort((a, b) => {
+      const byDate = b.isoDate.localeCompare(a.isoDate);
+      if (byDate !== 0) return byDate;
+      return PREDICT_STAGE_ORDER.indexOf(a.stage) - PREDICT_STAGE_ORDER.indexOf(b.stage);
+    });
+}
+
+export function defaultPredictStage(stages: PredictStage[]): PredictStage | undefined {
+  if (stages.includes("just")) return "just";
+  if (stages.includes("before")) return "before";
+  return undefined;
 }
 
 export const PREDICT_YAML_DAYS: PredictYamlDay[] = loadDays();
@@ -264,9 +283,10 @@ export function predictDetailPath(
   isoDate: string,
   venue: string,
   raceNumber: number,
+  stage?: PredictStage,
 ): string | undefined {
   const compact = compactDate(isoDate);
   const segment = raceSegment(venue, raceNumber);
   if (!compact || !segment) return undefined;
-  return predictRacePath(compact, segment);
+  return predictRacePath(compact, segment, stage);
 }

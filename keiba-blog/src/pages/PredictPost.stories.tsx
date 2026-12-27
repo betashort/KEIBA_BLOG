@@ -36,6 +36,13 @@ export const Default: Story = {
   },
 };
 
+export const BeforeStage: Story = {
+  name: "事前タブ",
+  parameters: {
+    initialEntries: ["/race-predict/20250719/kokura-11R?stage=before"],
+  },
+};
+
 export const WithoutArticleBlock: Story = {
   name: "article なし（開催データから生成）",
   parameters: {

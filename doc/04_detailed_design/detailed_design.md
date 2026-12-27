@@ -121,7 +121,8 @@ keiba-blog/
 │  │  ├─ blog/{slug}/index.md
 │  │  ├─ study/{slug}/index.md
 │  │  ├─ analysis/{slug}/index.md
-│  │  ├─ predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml  # 正本。inbox からコピー
+│  │  ├─ predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml  # 正本（事前）。inbox からコピー
+│  │  ├─ predict/{YYYY}/{MM}/{YYYY-MM-DD}-just.yaml    # 正本（直前）。inbox からコピー
 │  │  ├─ hitokuchi/{birthYear}/{clubId}/{bamei}/index.md  # 出資馬データ + 紹介（表）
 │  │  ├─ hitokuchi/{birthYear}/{clubId}/{bamei}/{YYYY-MM-DD}-{slug}.md  # 日記（埋め込み）
 │  │  ├─ hitokuchi/template/  # 雛形（読込対象外）
@@ -151,10 +152,10 @@ keiba-blog/
 
 | 項目 | 規則 |
 | ---- | ---- |
-| パス | 正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`。受け渡しはリポジトリルート `incoming/predict/`。事前は `{YYYY-MM-DD}-before.yaml`、直前は `{YYYY-MM-DD}-just.yaml` |
-| 読込 | `scripts/ingest-predict.ts` がビルド前にコピー。`src/data/predictYaml.ts` が正本を読む（`template.yaml` 除外。年・月フォルダは `date` と一致） |
-| 開催日 URL | `/race-predict/{YYYYMMDD}`。選択中の競馬場は `?venue={venueSlug}` |
-| 詳細 URL | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`（各レース） |
+| パス | 正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` と `-just.yaml`。受け渡しはリポジトリルート `incoming/predict/`。事前は `{YYYY-MM-DD}-before.yaml`、直前は `{YYYY-MM-DD}-just.yaml` |
+| 読込 | `scripts/ingest-predict.ts` がビルド前に同じファイル名でコピー。`src/data/predictYaml.ts` が正本を読む（`template.yaml` 除外。年・月フォルダは `date` と一致） |
+| 開催日 URL | `/race-predict/{YYYYMMDD}`。選択中の競馬場は `?venue={venueSlug}`。事前・直前の両方があるときは `?stage={before\|just}` |
+| 詳細 URL | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`（各レース）。事前・直前の両方があるときは `?stage={before\|just}` |
 
 愛馬日記は4カテゴリとは別系統とする。
 
@@ -295,7 +296,7 @@ interface Article {
 
 | ステップ | 処理 |
 | -------- | ---- |
-| 1 | `import.meta.glob` で `blog` / `study` / `analysis` の `index.md` と `predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読込 |
+| 1 | `import.meta.glob` で `blog` / `study` / `analysis` の `index.md` と `predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` / `-just.yaml` を読込 |
 | 2 | パスから `category`・`slug` を正規表現抽出 |
 | 3 | `parseFrontMatter` でメタ情報と本文分離 |
 | 4 | `normalizeFrontMatter` で必須項目補完 |
@@ -621,5 +622,6 @@ docker compose exec node sh -c "cd keiba-blog && npm run build"
 | 2026-12-06 | 1.14 | レース予想 YAML の置き場を `{YYYY}/{MM}/{YYYY-MM-DD}.yaml` に変更 | βshort |
 | 2026-12-06 | 1.15 | 予想 YAML は `incoming/predict/` からビルド前に正本へコピーする | βshort |
 | 2026-12-07 | 1.17 | 開催日の競馬場タブを `?venue={venueSlug}` に載せ、詳細からのブラウザ戻るで選択を復元する | βshort |
+| 2026-12-27 | 1.19 | 正本にも `-before` / `-just` を残し、両方ある日は時点タブで切り替える | βshort |
 | 2026-12-27 | 1.18 | 予想 YAML の inbox ファイル名を、事前は `-before`、直前は `-just` にする | βshort |
 | 2026-12-06 | 1.16 | レース予想詳細は全レースで生成する | βshort |

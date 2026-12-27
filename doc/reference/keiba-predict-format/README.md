@@ -26,7 +26,7 @@
 | 単位 | **1 開催日・1 時点 = 1 ファイル**。その日の全場・全レースを 1 本に入れる。事前と直前は別ファイル |
 | ファイル名 | 事前は `{YYYY-MM-DD}-before.yaml`、直前は `{YYYY-MM-DD}-just.yaml`（中身の `date` と一致。例: `2025-07-19-before.yaml`） |
 | 置き場 | `incoming/predict/`（フラット。年・月フォルダは作らない） |
-| 正本 | 取り込み後 `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`。`{YYYY}` と `{MM}` は `date` と一致。月は 2 桁 |
+| 正本 | 取り込み後 `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` または `{YYYY-MM-DD}-just.yaml`。`{YYYY}` と `{MM}` は `date` と一致。月は 2 桁。接尾辞は inbox と同じ |
 | `$schema` | inbox では `../../doc/reference/keiba-predict-format/schema.json`（任意）。取り込みが正本側の `../../../../../../doc/reference/keiba-predict-format/schema.json` に書き換える |
 | 文字コード | UTF-8（BOM なし） |
 | ルートの `version` | 整数 `2`（これ以外は受け付けない） |
@@ -271,13 +271,13 @@ meetings:
 予想プロジェクトは、事前なら `incoming/predict/{YYYY-MM-DD}-before.yaml`、直前なら `incoming/predict/{YYYY-MM-DD}-just.yaml` に置く。`npm run ingest-predict`（`dev` / `build` / `storybook` の前処理）が次を行う。
 
 1. ファイル名・`version: 2`・`date`・`meetings` を検証する
-2. `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へコピーする（接尾辞は外す。同日は事前を先に取り込み、直前で上書き）
+2. `src/articles/predict/{YYYY}/{MM}/` へ同じファイル名でコピーする（事前と直前は別ファイル。同じ時点は上書き）
 3. `$schema` を正本からの相対パスに書き換える
 4. 成功したファイルだけ inbox から削除する
 
 inbox が空なら何もしない。失敗したファイルは残し、取り込みは失敗する。inbox の YAML は Git に入れない。正本をコミットする。
 
-`src/data/predictYaml.ts` が正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` を読む。年・月フォルダとファイル名、`date` が一致するものだけ対象。`template.yaml` は直下に置き、読み込まない。
+`src/data/predictYaml.ts` が正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` と `{YYYY-MM-DD}-just.yaml` を読む。年・月フォルダとファイル名の日付、`date` が一致するものだけ対象。`template.yaml` は直下に置き、読み込まない。同じ開催日に両方あるときは、画面で事前 / 直前を切り替える。初期表示は直前。
 
 | YAML | 画面 |
 | ---- | ---- |
@@ -302,3 +302,4 @@ inbox が空なら何もしない。失敗したファイルは残し、取り�
 | 2026-12-06 | 2.5 | レースに予想確信度 `confidence`（0 以上 1 以下）を追加 |
 | 2026-12-27 | 2.6 | 馬に調教スコア `trainingScore` を追加。パラメータは小数・負数・項目ごとの省略を許可 |
 | 2026-12-27 | 2.7 | inbox のファイル名を、事前は `{YYYY-MM-DD}-before.yaml`、直前は `{YYYY-MM-DD}-just.yaml` にする |
+| 2026-12-27 | 2.8 | 正本にも `-before` / `-just` を残す。両方ある日は画面で切り替える |

@@ -1,22 +1,25 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import AdUnit from "../component/AdUnit";
 import Breadcrumb from "../component/Breadcrumb";
 import MetaTags from "../component/MetaTags";
 import PredictBets from "../component/PredictBets";
 import PredictConfidence from "../component/PredictConfidence";
 import PredictEntryTable from "../component/PredictEntryTable";
+import PredictStageTabs from "../component/PredictStageTabs";
 import PredictStatusBadge from "../component/PredictStatusBadge";
 import NotFound from "./NotFound";
-import { getPredictRace } from "../data/predictMeetings";
+import { getPredictRace, getPredictStages } from "../data/predictMeetings";
 import {
   formatDate,
   getPredictArticle,
+  getPredictArticleStages,
   type PredictArticleMark,
   type PredictFeaturedHorse,
 } from "../utils/markdown";
 import {
   displaySlashDate,
   isoDateFromCompact,
+  parsePredictStage,
   predictDayPath,
   predictRacePath,
 } from "../utils/predictUrl";
@@ -88,21 +91,33 @@ function FeaturedHorses({ horses }: { horses?: PredictFeaturedHorse[] }) {
 
 export default function PredictPost() {
   const { date, race } = useParams<{ date: string; race: string }>();
+  const [searchParams] = useSearchParams();
   const config = CATEGORY_CONFIG.predict;
   const isoDate = date ? isoDateFromCompact(date) : undefined;
-  const article = date && race ? getPredictArticle(date, race) : undefined;
+  const requestedStage = parsePredictStage(searchParams.get("stage"));
+  const article =
+    date && race ? getPredictArticle(date, race, requestedStage) : undefined;
 
   if (!date || !race || !isoDate || !article) {
     return <NotFound />;
   }
 
   const { frontMatter, contentHtml } = article;
-  const articlePath = predictRacePath(date, race);
+  const raceStages = getPredictArticleStages(date, race);
+  const dayStages = getPredictStages(date);
+  const activeStage = article.predictStage ?? raceStages[0];
+  const stageQuery = dayStages.length > 1 ? activeStage : undefined;
+  const articlePath = predictRacePath(date, race, stageQuery);
   const ogImage = frontMatter.ogImage ?? DEFAULT_OG_IMAGE;
   const dayLabel = displaySlashDate(isoDate);
   const predictRace =
     frontMatter.venue && frontMatter.raceNumber
-      ? getPredictRace(date, frontMatter.venue, frontMatter.raceNumber)
+      ? getPredictRace(
+          date,
+          frontMatter.venue,
+          frontMatter.raceNumber,
+          activeStage,
+        )
       : undefined;
 
   return (
@@ -122,11 +137,19 @@ export default function PredictPost() {
             { label: config.label, path: config.path },
             {
               label: dayLabel,
-              path: predictDayPath(date, frontMatter.venue),
+              path: predictDayPath(date, frontMatter.venue, stageQuery),
             },
             { label: frontMatter.title },
           ]}
         />
+        {activeStage && (
+          <PredictStageTabs
+            stages={dayStages}
+            activeStage={activeStage}
+            hrefForStage={(stage) => predictRacePath(date, race, stage)}
+            isStageAvailable={(stage) => raceStages.includes(stage)}
+          />
+        )}
         <header className="mb-6 border-b border-gray-200 pb-4">
           {predictRace && (
             <p className="mb-1 flex flex-wrap items-center gap-2">

@@ -1,8 +1,8 @@
 /**
  * 予想プロジェクトが置いた YAML を、公開用の年・月フォルダへコピーする。
  * inbox のファイル名は事前 `{YYYY-MM-DD}-before.yaml`、直前 `{YYYY-MM-DD}-just.yaml`。
- * 正本は接尾辞なしの `{YYYY-MM-DD}.yaml`。移動はしない。成功したファイルだけ inbox から消す。
- * inbox が空なら何もしない。同日は事前を先に取り込み、直前で上書きする。
+ * 正本も同じ接尾辞を残す。移動はしない。成功したファイルだけ inbox から消す。
+ * inbox が空なら何もしない。同じ時点は上書きする。事前と直前は別ファイルのまま残す。
  */
 import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -123,7 +123,7 @@ async function ingestOne(inbox: InboxFile): Promise<string> {
   validateInboxYaml(inbox, raw);
   const year = isoDate.slice(0, 4);
   const month = isoDate.slice(5, 7);
-  const destName = `${isoDate}.yaml`;
+  const destName = filename;
   const destDir = path.join(destRoot, year, month);
   const destPath = path.join(destDir, destName);
 

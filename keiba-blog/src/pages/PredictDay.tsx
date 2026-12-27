@@ -4,13 +4,18 @@ import MetaTags from "../component/MetaTags";
 import NotFound from "./NotFound";
 import PredictBets from "../component/PredictBets";
 import PredictConfidence from "../component/PredictConfidence";
+import PredictStageTabs from "../component/PredictStageTabs";
 import PredictStatusBadge from "../component/PredictStatusBadge";
 import {
   getPredictDay,
   type PredictMark,
   type PredictRace,
 } from "../data/predictMeetings";
-import { predictDayPath, venueFromSlug } from "../utils/predictUrl";
+import {
+  parsePredictStage,
+  predictDayPath,
+  venueFromSlug,
+} from "../utils/predictUrl";
 import { CATEGORY_CONFIG, SITE_DESCRIPTION } from "../utils/site";
 
 const MARK_ORDER: PredictMark[] = ["◎", "〇", "▲", "△", "★"];
@@ -49,7 +54,8 @@ function RaceSummary({ race }: { race: PredictRace }) {
 export default function PredictDay() {
   const { date } = useParams<{ date: string }>();
   const [searchParams] = useSearchParams();
-  const day = date ? getPredictDay(date) : undefined;
+  const requestedStage = parsePredictStage(searchParams.get("stage"));
+  const day = date ? getPredictDay(date, requestedStage) : undefined;
   const config = CATEGORY_CONFIG.predict;
 
   if (!date || !day) {
@@ -66,6 +72,7 @@ export default function PredictDay() {
       ? requestedVenue
       : day.meetings[0].venue;
   const meeting = day.meetings.find((item) => item.venue === activeVenue);
+  const stageQuery = day.stages.length > 1 ? day.stage : undefined;
 
   return (
     <>
@@ -84,6 +91,12 @@ export default function PredictDay() {
         />
         <h1 className="mb-6 text-2xl font-bold text-gray-900">{day.label}</h1>
 
+        <PredictStageTabs
+          stages={day.stages}
+          activeStage={day.stage}
+          hrefForStage={(stage) => predictDayPath(date, activeVenue, stage)}
+        />
+
         <div
           role="tablist"
           aria-label="競馬場"
@@ -94,7 +107,7 @@ export default function PredictDay() {
             return (
               <Link
                 key={item.venue}
-                to={predictDayPath(date, item.venue)}
+                to={predictDayPath(date, item.venue, stageQuery)}
                 role="tab"
                 aria-selected={selected}
                 className={`px-3 py-2 text-sm ${

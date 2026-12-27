@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../../../doc/reference/keiba-predict-format/schema.json
 version: 2
 date: "2026-12-27"
-generatedAt: "2026-12-27T07:13:05+09:00"
+generatedAt: "2026-12-27T10:00:11+09:00"
 meetings:
   - venue: "中山"
     races:
@@ -19,7 +19,7 @@ meetings:
             placeProb: 0.056
             speed: 40.8
             intelligence: 39
-            rating: 27.5
+            rating: 34.7
             trainingScore: 48.1
           - number: 2
             name: "アイファーティアラ"
@@ -27,7 +27,7 @@ meetings:
             placeProb: 0.042
             speed: 46
             intelligence: 53.4
-            rating: 30.8
+            rating: 39.6
             trainingScore: 35.3
           - number: 3
             name: "シルバータイガー"
@@ -38,7 +38,7 @@ meetings:
             power: 42
             guts: 34.7
             intelligence: 44.8
-            rating: 29.1
+            rating: 37.1
             trainingScore: 68.2
           - number: 4
             name: "モリノヤマセミ"
@@ -47,7 +47,7 @@ meetings:
             speed: 45.5
             guts: 66
             intelligence: 62.2
-            rating: 43.4
+            rating: 58
             trainingScore: 52.8
           - number: 5
             name: "ナナレイ"
@@ -58,7 +58,7 @@ meetings:
             power: 58.6
             guts: 44.6
             intelligence: 27
-            rating: 40.2
+            rating: 53.3
             trainingScore: 48.7
           - number: 6
             name: "ルナディアナ"
@@ -68,7 +68,7 @@ meetings:
             power: 35.7
             guts: 39.8
             intelligence: 43.6
-            rating: 41.9
+            rating: 55.9
             trainingScore: 60.4
           - number: 7
             name: "エクセルスカイ"
@@ -76,7 +76,7 @@ meetings:
             placeProb: 0.128
             speed: 40.9
             intelligence: 53.4
-            rating: 38.6
+            rating: 51
             trainingScore: 56.5
           - number: 8
             name: "フルールブランシュ"
@@ -84,7 +84,7 @@ meetings:
             placeProb: 0.118
             speed: 69.6
             intelligence: 53.4
-            rating: 43.4
+            rating: 58.1
             trainingScore: 42.7
           - number: 9
             name: "レイロウレンズ"
@@ -92,7 +92,7 @@ meetings:
             placeProb: 0.101
             speed: 63.2
             intelligence: 53.4
-            rating: 42.7
+            rating: 57.1
             trainingScore: 39.7
           - number: 10
             name: "キタノレイナ"
@@ -100,7 +100,7 @@ meetings:
             placeProb: 0.043
             speed: 55.5
             intelligence: 54.7
-            rating: 34.8
+            rating: 45.5
             trainingScore: 33.6
           - number: 11
             name: "フロッピーディスク"
@@ -108,7 +108,7 @@ meetings:
             placeProb: 0.085
             speed: 39
             intelligence: 39
-            rating: 29.9
+            rating: 38.3
             trainingScore: 52.9
           - number: 12
             name: "エレクトス"
@@ -117,7 +117,7 @@ meetings:
             speed: 58.7
             power: 43.4
             intelligence: 54.7
-            rating: 43.6
+            rating: 58.3
             trainingScore: 45.9
           - number: 13
             name: "フェスティヴガッツ"
@@ -127,7 +127,7 @@ meetings:
             power: 58.8
             guts: 56.1
             intelligence: 56
-            rating: 46.9
+            rating: 63.2
             trainingScore: 38.1
           - number: 14
             name: "ソラニワラエバ"
@@ -137,7 +137,7 @@ meetings:
             power: 61.6
             guts: 54.2
             intelligence: 65.5
-            rating: 42.7
+            rating: 57.1
             trainingScore: 57.2
           - number: 15
             name: "ベアフラッシュ"
@@ -146,7 +146,7 @@ meetings:
             speed: 50
             guts: 54.7
             intelligence: 60.9
-            rating: 45
+            rating: 60.4
             trainingScore: 64.7
           - number: 16
             name: "アヘッドオブオール"
@@ -154,7 +154,7 @@ meetings:
             placeProb: 0.045
             speed: 29.7
             intelligence: 39
-            rating: 26
+            rating: 32.6
             trainingScore: 55.1
         marks:
           "◎": "13 フェスティヴガッツ"
@@ -211,7 +211,7 @@ meetings:
             speed: 50.1
             guts: 48.5
             intelligence: 51.6
-            rating: 42.5
+            rating: 54.7
             trainingScore: 51.5
           - number: 3
             name: "キョウエイシャトル"
@@ -220,7 +220,7 @@ meetings:
             speed: 61.9
             power: 50.1
             intelligence: 54.1
-            rating: 40.9
+            rating: 50.4
             trainingScore: 44.2
           - number: 4
             name: "サスケソルトバーン"
@@ -229,7 +229,7 @@ meetings:
             speed: 51.1
             power: 59
             intelligence: 65.8
-            rating: 42.2
+            rating: 54.1
             trainingScore: 34.2
           - number: 5
             name: "ウインドピット"
@@ -238,7 +238,7 @@ meetings:
             speed: 48.8
             guts: 52.5
             intelligence: 54.1
-            rating: 42.3
+            rating: 54.2
             trainingScore: 57.6
           - number: 6
             name: "プッシュザボタン"
@@ -247,7 +247,7 @@ meetings:
             speed: 62.6
             power: 51.1
             intelligence: 54.1
-            rating: 35.8
+            rating: 36.5
             trainingScore: 48.6
           - number: 7
             name: "ジェイエルバージ"
@@ -255,7 +255,7 @@ meetings:
             placeProb: 0.299
             speed: 54.3
             intelligence: 29.7
-            rating: 45.3
+            rating: 62.5
             trainingScore: 64
           - number: 8
             name: "サイモントレノ"
@@ -264,7 +264,7 @@ meetings:
             speed: 46.6
             power: 53
             intelligence: 34.6
-            rating: 41.5
+            rating: 52.2
             trainingScore: 40.7
           - number: 9
             name: "ニシノツムジカゼ"
@@ -274,7 +274,7 @@ meetings:
             power: 29.9
             guts: 59.1
             intelligence: 49.9
-            rating: 36.9
+            rating: 39.5
             trainingScore: 57.7
           - number: 10
             name: "イチロケンソウ"
@@ -283,7 +283,7 @@ meetings:
             speed: 48.1
             guts: 58.3
             intelligence: 54.1
-            rating: 41.9
+            rating: 53.1
             trainingScore: 52.3
           - number: 11
             name: "マイネルユンフェン"
@@ -292,7 +292,7 @@ meetings:
             speed: 56.2
             power: 64.8
             intelligence: 29.7
-            rating: 37.2
+            rating: 40.3
             trainingScore: 60.9
           - number: 12
             name: "ナックドリーム"
@@ -300,7 +300,7 @@ meetings:
             placeProb: 0.351
             speed: 50.2
             intelligence: 54.1
-            rating: 47
+            rating: 67.1
             trainingScore: 52.2
           - number: 13
             name: "ニシノイブシギン"
@@ -308,7 +308,7 @@ meetings:
             placeProb: 0.32
             speed: 57
             intelligence: 51.6
-            rating: 44.9
+            rating: 61.5
             trainingScore: 50.4
           - number: 14
             name: "ルミエールノット"
@@ -317,7 +317,7 @@ meetings:
             speed: 55.7
             power: 51.2
             intelligence: 55.9
-            rating: 39.9
+            rating: 47.9
             trainingScore: 46.3
           - number: 15
             name: "キャミソール"
@@ -325,7 +325,7 @@ meetings:
             placeProb: 0.077
             speed: 18.8
             intelligence: 54.1
-            rating: 33
+            rating: 28.8
             trainingScore: 58.5
           - number: 16
             name: "ポッドトリガー"
@@ -335,7 +335,7 @@ meetings:
             power: 40.9
             guts: 31.6
             intelligence: 56.7
-            rating: 39.8
+            rating: 47.4
             trainingScore: 56.6
         marks:
           "◎": "12 ナックドリーム"
@@ -386,7 +386,7 @@ meetings:
             placeProb: 0.023
             speed: 25.7
             intelligence: 46.3
-            rating: 33.7
+            rating: 31.4
             trainingScore: 39.9
           - number: 2
             name: "ゼーゲルン"
@@ -394,7 +394,7 @@ meetings:
             placeProb: 0.317
             speed: 56.1
             intelligence: 46.3
-            rating: 54
+            rating: 62.6
             trainingScore: 55
           - number: 3
             name: "ソーンブッシュ"
@@ -402,7 +402,7 @@ meetings:
             placeProb: 0.162
             guts: 59.4
             intelligence: 46.3
-            rating: 47.5
+            rating: 52.6
             trainingScore: 34.4
           - number: 4
             name: "ジョワリヴレ"
@@ -412,7 +412,7 @@ meetings:
             power: 52.1
             guts: 57.8
             intelligence: 74.2
-            rating: 53.7
+            rating: 62.2
             trainingScore: 57.2
           - number: 5
             name: "マホロ"
@@ -422,7 +422,7 @@ meetings:
             power: 44.4
             guts: 25.5
             intelligence: 52.7
-            rating: 36.8
+            rating: 36.2
             trainingScore: 33.3
           - number: 6
             name: "ハットキャッツアイ"
@@ -430,7 +430,7 @@ meetings:
             placeProb: 0.207
             speed: 54
             intelligence: 46.3
-            rating: 51.6
+            rating: 59
             trainingScore: 48.7
           - number: 7
             name: "ブランカバローズ"
@@ -440,7 +440,7 @@ meetings:
             power: 43.2
             guts: 40.7
             intelligence: 29.7
-            rating: 43.8
+            rating: 46.9
             trainingScore: 56.4
           - number: 8
             name: "サンヴァンガード"
@@ -448,7 +448,7 @@ meetings:
             placeProb: 0.23
             speed: 52.8
             intelligence: 46.3
-            rating: 51.7
+            rating: 59.1
             trainingScore: 34.1
           - number: 9
             name: "ファイナルチューブ"
@@ -456,7 +456,7 @@ meetings:
             placeProb: 0.057
             speed: 48.4
             intelligence: 46.3
-            rating: 42.6
+            rating: 45
             trainingScore: 68.8
           - number: 10
             name: "パーフェクトゲーム"
@@ -465,7 +465,7 @@ meetings:
             speed: 57
             guts: 57.6
             intelligence: 49.9
-            rating: 43.5
+            rating: 46.5
             trainingScore: 55.1
           - number: 11
             name: "フェロックス"
@@ -474,7 +474,7 @@ meetings:
             speed: 56.4
             guts: 54
             intelligence: 52.7
-            rating: 50.4
+            rating: 57.1
             trainingScore: 53.9
           - number: 12
             name: "メジェグレイス"
@@ -484,7 +484,7 @@ meetings:
             power: 68.6
             guts: 58.6
             intelligence: 52.7
-            rating: 53.7
+            rating: 62.2
             trainingScore: 44.7
           - number: 13
             name: "エリーオブロンドン"
@@ -492,7 +492,7 @@ meetings:
             placeProb: 0.11
             guts: 47.4
             intelligence: 46.3
-            rating: 44.1
+            rating: 47.4
             trainingScore: 51.4
           - number: 14
             name: "シーラーステート"
@@ -502,7 +502,7 @@ meetings:
             power: 41.6
             guts: 47.2
             intelligence: 71.4
-            rating: 47.2
+            rating: 52.1
             trainingScore: 61.2
           - number: 15
             name: "キャリングユー"
@@ -510,7 +510,7 @@ meetings:
             placeProb: 0.106
             guts: 51.7
             intelligence: 46.3
-            rating: 44.1
+            rating: 47.4
             trainingScore: 57.1
           - number: 16
             name: "ラスティレッド"
@@ -518,7 +518,7 @@ meetings:
             placeProb: 0.042
             speed: 42.5
             intelligence: 46.3
-            rating: 34.2
+            rating: 32.1
             trainingScore: 49
         marks:
           "◎": "4 ジョワリヴレ"
@@ -571,7 +571,7 @@ meetings:
             power: 59.1
             guts: 42
             intelligence: 47
-            rating: 48.2
+            rating: 43.5
             trainingScore: 68.8
           - number: 2
             name: "スマートポーション"
@@ -582,7 +582,7 @@ meetings:
             power: 49.6
             guts: 59.7
             intelligence: 45.6
-            rating: 57.6
+            rating: 63.9
             trainingScore: 48.3
           - number: 3
             name: "フィリップヴィル"
@@ -592,7 +592,7 @@ meetings:
             power: 43
             guts: 53.7
             intelligence: 53.1
-            rating: 54.9
+            rating: 57.9
             trainingScore: 57.8
           - number: 4
             name: "ブルドッグドン"
@@ -602,7 +602,7 @@ meetings:
             power: 48.9
             guts: 58.8
             intelligence: 43.7
-            rating: 46.3
+            rating: 39.4
             trainingScore: 58.2
           - number: 5
             name: "モミスケ"
@@ -613,7 +613,7 @@ meetings:
             power: 80
             guts: 60.6
             intelligence: 29
-            rating: 40.9
+            rating: 27.7
             trainingScore: 34.6
           - number: 6
             name: "スマートブライド"
@@ -623,7 +623,7 @@ meetings:
             power: 38.6
             guts: 54.2
             intelligence: 61.1
-            rating: 57.6
+            rating: 63.9
             trainingScore: 38.5
           - number: 7
             name: "ライフイズアソング"
@@ -633,7 +633,7 @@ meetings:
             power: 47.4
             guts: 55.8
             intelligence: 56.8
-            rating: 55.3
+            rating: 58.8
             trainingScore: 40.3
           - number: 8
             name: "ユウライクスター"
@@ -643,7 +643,7 @@ meetings:
             power: 43.6
             guts: 47.1
             intelligence: 45.8
-            rating: 56.3
+            rating: 61.1
             trainingScore: 48.9
           - number: 9
             name: "リコルディオーロ"
@@ -653,7 +653,7 @@ meetings:
             power: 38.2
             guts: 44.4
             intelligence: 58.5
-            rating: 45.7
+            rating: 38.2
             trainingScore: 62.7
           - number: 10
             name: "ジゼルアリーナ"
@@ -663,7 +663,7 @@ meetings:
             power: 58.5
             guts: 19.1
             intelligence: 45.8
-            rating: 46.7
+            rating: 40.2
             trainingScore: 43.8
           - number: 11
             name: "ポッドビート"
@@ -673,7 +673,7 @@ meetings:
             power: 49.5
             guts: 53.7
             intelligence: 52.3
-            rating: 52.7
+            rating: 53.3
             trainingScore: 63.8
           - number: 12
             name: "スクワミッシュ"
@@ -684,7 +684,7 @@ meetings:
             power: 39.4
             guts: 58.9
             intelligence: 45.8
-            rating: 52.4
+            rating: 52.6
             trainingScore: 48.1
           - number: 13
             name: "サザンマキシム"
@@ -694,7 +694,7 @@ meetings:
             power: 49.7
             guts: 51.2
             intelligence: 67.9
-            rating: 50.9
+            rating: 49.3
             trainingScore: 50.1
           - number: 14
             name: "マリノエスプレッソ"
@@ -704,7 +704,7 @@ meetings:
             power: 46.9
             guts: 51.5
             intelligence: 46.5
-            rating: 49.7
+            rating: 46.7
             trainingScore: 41.4
           - number: 15
             name: "ナイトパイロット"
@@ -714,7 +714,7 @@ meetings:
             power: 57.4
             guts: 48.9
             intelligence: 35.5
-            rating: 53.7
+            rating: 55.5
             trainingScore: 56.5
           - number: 16
             name: "アレックスケー"
@@ -725,7 +725,7 @@ meetings:
             power: 50.1
             guts: 40.3
             intelligence: 65.4
-            rating: 50.3
+            rating: 48
             trainingScore: 38.3
         marks:
           "◎": "8 ユウライクスター"
@@ -1010,7 +1010,7 @@ meetings:
             power: 55.1
             guts: 65.3
             intelligence: 52.7
-            rating: 57.1
+            rating: 66.4
             trainingScore: 57.5
           - number: 2
             name: "シュヴァルツシルト"
@@ -1021,7 +1021,7 @@ meetings:
             power: 45.7
             guts: 44.6
             intelligence: 49.2
-            rating: 49.3
+            rating: 49.5
             trainingScore: 42.8
           - number: 3
             name: "トモジャシーマ"
@@ -1032,7 +1032,7 @@ meetings:
             power: 52.3
             guts: 59.8
             intelligence: 70.7
-            rating: 56.9
+            rating: 65.9
             trainingScore: 53.9
           - number: 4
             name: "スタームーンナイト"
@@ -1043,7 +1043,7 @@ meetings:
             power: 61.4
             guts: 42.8
             intelligence: 42.7
-            rating: 49.3
+            rating: 49.5
             trainingScore: 55.9
           - number: 5
             name: "グレーターバーチュ"
@@ -1054,7 +1054,7 @@ meetings:
             power: 49.1
             guts: 36.7
             intelligence: 40.9
-            rating: 48.7
+            rating: 48.3
             trainingScore: 59.7
           - number: 6
             name: "ナインオブレター"
@@ -1065,7 +1065,7 @@ meetings:
             power: 57.9
             guts: 49.2
             intelligence: 61.9
-            rating: 46.8
+            rating: 44.3
             trainingScore: 47.1
           - number: 7
             name: "トップマジシャン"
@@ -1075,7 +1075,7 @@ meetings:
             stamina: 48
             power: 60.7
             intelligence: 44.8
-            rating: 43.6
+            rating: 37.3
             trainingScore: 49.3
           - number: 8
             name: "ゲームカレンダー"
@@ -1086,7 +1086,7 @@ meetings:
             power: 50.9
             guts: 63.2
             intelligence: 54
-            rating: 53.2
+            rating: 57.9
             trainingScore: 53.9
           - number: 9
             name: "アンプイットアップ"
@@ -1097,7 +1097,7 @@ meetings:
             power: 52.2
             guts: 35.6
             intelligence: 42.1
-            rating: 46.2
+            rating: 42.9
             trainingScore: 44.8
           - number: 10
             name: "ロードトライデント"
@@ -1108,7 +1108,7 @@ meetings:
             power: 41
             guts: 48.7
             intelligence: 45.4
-            rating: 51.3
+            rating: 54
             trainingScore: 56.3
           - number: 11
             name: "スペルビア"
@@ -1118,7 +1118,7 @@ meetings:
             stamina: 60.3
             power: 61.2
             intelligence: 42.9
-            rating: 47.3
+            rating: 45.2
             trainingScore: 54.4
           - number: 12
             name: "ホウオウザロイヤル"
@@ -1128,7 +1128,7 @@ meetings:
             power: 36.9
             guts: 58.5
             intelligence: 44.9
-            rating: 52.7
+            rating: 57
             trainingScore: 46.7
           - number: 13
             name: "ミスタートントン"
@@ -1139,7 +1139,7 @@ meetings:
             power: 45.6
             guts: 59.3
             intelligence: 72.8
-            rating: 47.9
+            rating: 46.6
             trainingScore: 26.6
           - number: 14
             name: "ケイツープラ"
@@ -1150,7 +1150,7 @@ meetings:
             power: 64.5
             guts: 57.1
             intelligence: 51.5
-            rating: 49.1
+            rating: 49.2
             trainingScore: 70
           - number: 15
             name: "ノボリフジ"
@@ -1161,7 +1161,7 @@ meetings:
             power: 28.8
             guts: 41.2
             intelligence: 45
-            rating: 54
+            rating: 59.7
             trainingScore: 33.5
           - number: 16
             name: "カップッチョ"
@@ -1172,7 +1172,7 @@ meetings:
             power: 36.7
             guts: 38
             intelligence: 38.5
-            rating: 38.4
+            rating: 26.1
             trainingScore: 47.5
         marks:
           "◎": "1 アイアンパイク"
@@ -1226,7 +1226,7 @@ meetings:
             power: 41
             guts: 54.1
             intelligence: 57.8
-            rating: 62.2
+            rating: 58.7
             trainingScore: 38.4
           - number: 2
             name: "バートラガッツ"
@@ -1236,7 +1236,7 @@ meetings:
             power: 32.1
             guts: 49.2
             intelligence: 35.4
-            rating: 59.5
+            rating: 51.4
             trainingScore: 55.6
           - number: 3
             name: "ホウキボシ"
@@ -1247,7 +1247,7 @@ meetings:
             power: 34.1
             guts: 49.6
             intelligence: 61
-            rating: 60.4
+            rating: 53.8
             trainingScore: 51.1
           - number: 4
             name: "ファンタイムギフト"
@@ -1258,7 +1258,7 @@ meetings:
             power: 53.8
             guts: 35.9
             intelligence: 49.4
-            rating: 59.6
+            rating: 51.6
             trainingScore: 52.2
           - number: 5
             name: "タイヨウフレア"
@@ -1269,7 +1269,7 @@ meetings:
             power: 45.7
             guts: 60.1
             intelligence: 56.1
-            rating: 52
+            rating: 31.4
             trainingScore: 48.3
           - number: 6
             name: "ユイノマチブセ"
@@ -1280,7 +1280,7 @@ meetings:
             power: 59.7
             guts: 39.4
             intelligence: 44.9
-            rating: 59.4
+            rating: 51.2
             trainingScore: 54.9
           - number: 7
             name: "ウリズンベー"
@@ -1291,7 +1291,7 @@ meetings:
             power: 53.1
             guts: 65.5
             intelligence: 65.3
-            rating: 62.6
+            rating: 59.6
             trainingScore: 49.7
           - number: 8
             name: "アイファーシャドー"
@@ -1302,7 +1302,7 @@ meetings:
             power: 50.3
             guts: 56.4
             intelligence: 36.6
-            rating: 58.1
+            rating: 47.6
             trainingScore: 60.5
           - number: 9
             name: "アオハルブルース"
@@ -1313,7 +1313,7 @@ meetings:
             power: 65.1
             guts: 50.7
             intelligence: 28.4
-            rating: 58.3
+            rating: 48
             trainingScore: 54.2
           - number: 10
             name: "ステラスペース"
@@ -1324,7 +1324,7 @@ meetings:
             power: 47.9
             guts: 26.2
             intelligence: 43.8
-            rating: 48.8
+            rating: 22.7
             trainingScore: 56.1
           - number: 11
             name: "フクチャントウメイ"
@@ -1335,7 +1335,7 @@ meetings:
             power: 42.8
             guts: 60.2
             intelligence: 57.7
-            rating: 58.8
+            rating: 49.4
             trainingScore: 45.7
           - number: 12
             name: "レッドベルダンス"
@@ -1346,7 +1346,7 @@ meetings:
             power: 56
             guts: 55.9
             intelligence: 59.9
-            rating: 60.7
+            rating: 54.7
             trainingScore: 46.3
           - number: 13
             name: "コンティオ"
@@ -1356,7 +1356,7 @@ meetings:
             power: 68.7
             guts: 48.2
             intelligence: 44.9
-            rating: 57.1
+            rating: 44.9
             trainingScore: 25.1
           - number: 14
             name: "カゼノタカトシ"
@@ -1367,7 +1367,7 @@ meetings:
             power: 42.9
             guts: 46.8
             intelligence: 50.3
-            rating: 60.9
+            rating: 55.2
             trainingScore: 48.5
           - number: 15
             name: "バードウォッチャー"
@@ -1378,7 +1378,7 @@ meetings:
             power: 59.3
             guts: 41.7
             intelligence: 53.5
-            rating: 61.1
+            rating: 55.5
             trainingScore: 41.2
           - number: 16
             name: "ハクシンブライアン"
@@ -1389,7 +1389,7 @@ meetings:
             power: 47.5
             guts: 60.1
             intelligence: 55
-            rating: 64.4
+            rating: 64.3
             trainingScore: 72.4
         marks:
           "◎": "2 バートラガッツ"
@@ -1443,7 +1443,7 @@ meetings:
             power: 49.7
             guts: 47.8
             intelligence: 38.6
-            rating: 59
+            rating: 56.3
             trainingScore: 45.4
           - number: 2
             name: "ビップチェイス"
@@ -1454,7 +1454,7 @@ meetings:
             power: 37.7
             guts: 37
             intelligence: 33
-            rating: 49.2
+            rating: 33.8
             trainingScore: 57.4
           - number: 3
             name: "ピックデムッシュ"
@@ -1465,7 +1465,7 @@ meetings:
             power: 47.3
             guts: 61.1
             intelligence: 43.8
-            rating: 58.4
+            rating: 55
             trainingScore: 57.7
           - number: 4
             name: "レイヤードレッド"
@@ -1476,7 +1476,7 @@ meetings:
             power: 55.7
             guts: 47
             intelligence: 49.5
-            rating: 55.5
+            rating: 48.3
             trainingScore: 45.9
           - number: 5
             name: "エーデルゼーレ"
@@ -1487,7 +1487,7 @@ meetings:
             power: 64.6
             guts: 60.5
             intelligence: 53
-            rating: 59.5
+            rating: 57.6
             trainingScore: 49.5
           - number: 6
             name: "カレンラップスター"
@@ -1498,7 +1498,7 @@ meetings:
             power: 49.9
             guts: 41.2
             intelligence: 44.9
-            rating: 60
+            rating: 58.6
             trainingScore: 46.8
           - number: 7
             name: "ウインマイルート"
@@ -1509,7 +1509,7 @@ meetings:
             power: 48.8
             guts: 52.8
             intelligence: 44.4
-            rating: 56.6
+            rating: 51
             trainingScore: 52.5
           - number: 8
             name: "イブキ"
@@ -1520,7 +1520,7 @@ meetings:
             power: 36.6
             guts: 54.2
             intelligence: 66.8
-            rating: 59.5
+            rating: 57.7
             trainingScore: 40
           - number: 9
             name: "シャドウマスター"
@@ -1531,7 +1531,7 @@ meetings:
             power: 47
             guts: 26.6
             intelligence: 66.5
-            rating: 48.4
+            rating: 31.8
             trainingScore: 66
           - number: 10
             name: "セイウンパシュート"
@@ -1542,7 +1542,7 @@ meetings:
             power: 51.9
             guts: 42
             intelligence: 62.1
-            rating: 49.7
+            rating: 34.9
             trainingScore: 25.8
           - number: 11
             name: "ヴァイザーバルコ"
@@ -1553,7 +1553,7 @@ meetings:
             power: 57.6
             guts: 55.3
             intelligence: 53.2
-            rating: 60
+            rating: 58.8
             trainingScore: 61.7
           - number: 12
             name: "ジュンライデン"
@@ -1564,7 +1564,7 @@ meetings:
             power: 56.2
             guts: 56.2
             intelligence: 41.2
-            rating: 58.7
+            rating: 55.7
             trainingScore: 58.6
           - number: 13
             name: "ハイラント"
@@ -1575,7 +1575,7 @@ meetings:
             power: 29.7
             guts: 55
             intelligence: 45.2
-            rating: 51.9
+            rating: 40
             trainingScore: 51.5
           - number: 14
             name: "ヤマニンヘルシェ"
@@ -1586,7 +1586,7 @@ meetings:
             power: 67.2
             guts: 63.4
             intelligence: 57.9
-            rating: 60.8
+            rating: 60.5
             trainingScore: 41.1
         marks:
           "◎": "5 エーデルゼーレ"
@@ -1640,7 +1640,7 @@ meetings:
             power: 66.6
             guts: 44
             intelligence: 45.1
-            rating: 64.1
+            rating: 58.7
             trainingScore: 63.3
           - number: 2
             name: "パルデンス"
@@ -1651,7 +1651,7 @@ meetings:
             power: 59.3
             guts: 47.1
             intelligence: 48.3
-            rating: 54.4
+            rating: 37.9
             trainingScore: 48.7
           - number: 3
             name: "ハードセルツァー"
@@ -1662,7 +1662,7 @@ meetings:
             power: 55.9
             guts: 64.3
             intelligence: 64.8
-            rating: 66.5
+            rating: 63.7
             trainingScore: 40.8
           - number: 4
             name: "スプランドゥール"
@@ -1673,7 +1673,7 @@ meetings:
             power: 30.6
             guts: 53.1
             intelligence: 58
-            rating: 60.2
+            rating: 50.3
             trainingScore: 49.3
           - number: 5
             name: "ウィステリアリヴァ"
@@ -1684,7 +1684,7 @@ meetings:
             power: 53.2
             guts: 31.5
             intelligence: 56.4
-            rating: 58.3
+            rating: 46.3
             trainingScore: 31.1
           - number: 6
             name: "イノセントキャット"
@@ -1695,7 +1695,7 @@ meetings:
             power: 46.5
             guts: 59.4
             intelligence: 51
-            rating: 69.1
+            rating: 69.3
             trainingScore: 69.1
           - number: 7
             name: "キャリーグレイス"
@@ -1706,7 +1706,7 @@ meetings:
             power: 44.3
             guts: 58.6
             intelligence: 43.1
-            rating: 60.2
+            rating: 50.3
             trainingScore: 58.2
           - number: 8
             name: "ロサンゼルス"
@@ -1717,7 +1717,7 @@ meetings:
             power: 38.4
             guts: 44.8
             intelligence: 40.7
-            rating: 50.8
+            rating: 30.3
             trainingScore: 46.5
           - number: 9
             name: "ビルカール"
@@ -1728,7 +1728,7 @@ meetings:
             power: 52.4
             guts: 42.9
             intelligence: 25.9
-            rating: 56
+            rating: 41.5
             trainingScore: 50.6
           - number: 10
             name: "ショウナンハクウン"
@@ -1739,7 +1739,7 @@ meetings:
             power: 52.8
             guts: 56
             intelligence: 47.7
-            rating: 58
+            rating: 45.7
             trainingScore: 43.1
           - number: 11
             name: "タイセイジャスパー"
@@ -1750,7 +1750,7 @@ meetings:
             power: 64.6
             guts: 37.6
             intelligence: 49.1
-            rating: 59.7
+            rating: 49.3
             trainingScore: 39.1
           - number: 12
             name: "フウセツ"
@@ -1761,7 +1761,7 @@ meetings:
             power: 44.6
             guts: 45
             intelligence: 55.8
-            rating: 61.1
+            rating: 52.2
             trainingScore: 52.1
           - number: 13
             name: "ワンダラー"
@@ -1772,7 +1772,7 @@ meetings:
             power: 40.8
             guts: 65.7
             intelligence: 63.9
-            rating: 62.1
+            rating: 54.5
             trainingScore: 58.1
         marks:
           "◎": "3 ハードセルツァー"
@@ -1826,7 +1826,7 @@ meetings:
             power: 50.3
             guts: 62.5
             intelligence: 56.7
-            rating: 84.9
+            rating: 59.8
             trainingScore: 38.8
           - number: 2
             name: "ダノンデサイル"
@@ -1837,7 +1837,7 @@ meetings:
             power: 46.8
             guts: 58.4
             intelligence: 50.6
-            rating: 88.2
+            rating: 64.3
             trainingScore: 54.4
           - number: 3
             name: "エコロディノス"
@@ -1848,7 +1848,7 @@ meetings:
             power: 42.3
             guts: 49.3
             intelligence: 37.1
-            rating: 76.1
+            rating: 47.7
             trainingScore: 46.8
           - number: 4
             name: "アドマイヤテラ"
@@ -1859,7 +1859,7 @@ meetings:
             power: 56.5
             guts: 48
             intelligence: 39.8
-            rating: 84.3
+            rating: 59
             trainingScore: 64.6
           - number: 5
             name: "ファミリータイム"
@@ -1870,7 +1870,7 @@ meetings:
             power: 55.1
             guts: 57.7
             intelligence: 55.3
-            rating: 76.8
+            rating: 48.6
             trainingScore: 55.5
           - number: 6
             name: "ヴェルテンベルク"
@@ -1881,7 +1881,7 @@ meetings:
             power: 50.3
             guts: 42.5
             intelligence: 67.8
-            rating: 74.7
+            rating: 45.6
             trainingScore: 63.3
           - number: 7
             name: "コスモキュランダ"
@@ -1892,7 +1892,7 @@ meetings:
             power: 43.3
             guts: 31.4
             intelligence: 43.9
-            rating: 73.3
+            rating: 43.8
             trainingScore: 57.6
           - number: 8
             name: "メイショウタバル"
@@ -1903,7 +1903,7 @@ meetings:
             power: 78.8
             guts: 37.6
             intelligence: 25.1
-            rating: 82.9
+            rating: 57
             trainingScore: 26.8
           - number: 9
             name: "スティンガーグラス"
@@ -1914,7 +1914,7 @@ meetings:
             power: 44.6
             guts: 62.7
             intelligence: 41.5
-            rating: 76.1
+            rating: 47.6
             trainingScore: 44.5
           - number: 10
             name: "マスカレードボール"
@@ -1925,7 +1925,7 @@ meetings:
             power: 40.7
             guts: 55.9
             intelligence: 52.7
-            rating: 84.7
+            rating: 59.5
             trainingScore: 60
           - number: 11
             name: "レガレイラ"
@@ -1936,7 +1936,7 @@ meetings:
             power: 40.2
             guts: 46
             intelligence: 53.3
-            rating: 80.1
+            rating: 53.1
             trainingScore: 45.9
           - number: 12
             name: "ヘデントール"
@@ -1947,7 +1947,7 @@ meetings:
             power: 52.8
             guts: 63.3
             intelligence: 53.5
-            rating: 79.8
+            rating: 52.7
             trainingScore: 42.3
           - number: 13
             name: "ロブチェン"
@@ -1958,7 +1958,7 @@ meetings:
             power: 58.4
             guts: 42.4
             intelligence: 52.3
-            rating: 63.4
+            rating: 30
             trainingScore: 53.4
           - number: 14
             name: "ジュウリョクピエロ"
@@ -1969,7 +1969,7 @@ meetings:
             power: 53.3
             guts: 57
             intelligence: 56.5
-            rating: 68.7
+            rating: 37.3
             trainingScore: 55.2
           - number: 15
             name: "バステール"
@@ -1980,7 +1980,7 @@ meetings:
             power: 36.4
             guts: 51.5
             intelligence: 61.4
-            rating: 65.3
+            rating: 32.6
             trainingScore: 40.7
           - number: 16
             name: "ゴリアット"
@@ -1989,7 +1989,7 @@ meetings:
             speed: 58.6
             guts: 34
             intelligence: 52.3
-            rating: 86
+            rating: 61.3
         marks:
           "◎": "2 ダノンデサイル"
           "〇": "10 マスカレードボール"
@@ -2042,7 +2042,7 @@ meetings:
             power: 50.3
             guts: 52.8
             intelligence: 34.6
-            rating: 62.4
+            rating: 51
             trainingScore: 48.2
           - number: 2
             name: "コートアリシアン"
@@ -2053,7 +2053,7 @@ meetings:
             power: 51
             guts: 60.5
             intelligence: 62.7
-            rating: 66.9
+            rating: 63.4
             trainingScore: 53.3
           - number: 3
             name: "マクリール"
@@ -2064,7 +2064,7 @@ meetings:
             power: 57.1
             guts: 66.3
             intelligence: 63.6
-            rating: 65.1
+            rating: 58.5
             trainingScore: 40
           - number: 4
             name: "レオアジャイル"
@@ -2075,7 +2075,7 @@ meetings:
             power: 55.9
             guts: 52.8
             intelligence: 55.7
-            rating: 67
+            rating: 63.4
             trainingScore: 58.1
           - number: 5
             name: "ロンドボス"
@@ -2086,7 +2086,7 @@ meetings:
             power: 60.3
             guts: 42.9
             intelligence: 52.6
-            rating: 60.4
+            rating: 45.5
             trainingScore: 50.9
           - number: 6
             name: "コスモアンソロジー"
@@ -2097,7 +2097,7 @@ meetings:
             power: 50.2
             guts: 48.1
             intelligence: 49.7
-            rating: 58
+            rating: 39
             trainingScore: 41.2
           - number: 7
             name: "フライングブレード"
@@ -2108,7 +2108,7 @@ meetings:
             power: 57.8
             guts: 38.4
             intelligence: 64.5
-            rating: 58.3
+            rating: 39.7
             trainingScore: 32.3
           - number: 8
             name: "ジャサルディア"
@@ -2119,7 +2119,7 @@ meetings:
             power: 52.5
             guts: 62.4
             intelligence: 47.8
-            rating: 67.2
+            rating: 64
             trainingScore: 44
           - number: 9
             name: "ショーマンフリート"
@@ -2130,7 +2130,7 @@ meetings:
             power: 16.1
             guts: 47.8
             intelligence: 35
-            rating: 55.9
+            rating: 33.4
             trainingScore: 52.6
           - number: 10
             name: "グラニット"
@@ -2141,7 +2141,7 @@ meetings:
             power: 50
             guts: 33.6
             intelligence: 44.1
-            rating: 56.6
+            rating: 35.1
             trainingScore: 36.4
           - number: 11
             name: "クールデイトナ"
@@ -2151,7 +2151,7 @@ meetings:
             power: 60.6
             guts: 44.3
             intelligence: 44.4
-            rating: 62.5
+            rating: 51.3
             trainingScore: 55
           - number: 12
             name: "クレパスキュラー"
@@ -2162,7 +2162,7 @@ meetings:
             power: 44.3
             guts: 56.8
             intelligence: 49.8
-            rating: 63.8
+            rating: 54.9
             trainingScore: 70.4
           - number: 13
             name: "インパクトシー"
@@ -2173,7 +2173,7 @@ meetings:
             power: 52.6
             guts: 65.2
             intelligence: 44.5
-            rating: 66.5
+            rating: 62.1
             trainingScore: 63.3
           - number: 14
             name: "マテンロウブラボー"
@@ -2184,7 +2184,7 @@ meetings:
             power: 44.2
             guts: 51.5
             intelligence: 36.8
-            rating: 61
+            rating: 47.1
             trainingScore: 49.7
           - number: 15
             name: "アルデトップガン"
@@ -2195,7 +2195,7 @@ meetings:
             power: 47.6
             guts: 38.2
             intelligence: 66.2
-            rating: 61.3
+            rating: 48
             trainingScore: 61.6
           - number: 16
             name: "ブランデーロック"
@@ -2206,7 +2206,7 @@ meetings:
             power: 49.6
             guts: 38.3
             intelligence: 48
-            rating: 59.7
+            rating: 43.6
             trainingScore: 43
         marks:
           "◎": "12 クレパスキュラー"
@@ -2261,7 +2261,7 @@ meetings:
             power: 44.6
             guts: 30.3
             intelligence: 64.1
-            rating: 29.9
+            rating: 24.1
             trainingScore: 55.5
           - number: 2
             name: "ソウカイファンキー"
@@ -2271,7 +2271,7 @@ meetings:
             power: 65.6
             guts: 52
             intelligence: 52.5
-            rating: 43.1
+            rating: 49.8
             trainingScore: 61.2
           - number: 3
             name: "ヴァルクシェル"
@@ -2279,7 +2279,7 @@ meetings:
             placeProb: 0.086
             speed: 47.3
             intelligence: 48.2
-            rating: 42.5
+            rating: 48.7
             trainingScore: 53.8
           - number: 4
             name: "コトテーラー"
@@ -2287,14 +2287,14 @@ meetings:
             placeProb: 0.274
             speed: 55.3
             intelligence: 50.7
-            rating: 44.5
+            rating: 52.6
             trainingScore: 55
           - number: 5
             name: "ソメデイストワール"
             finishRank: 12
             placeProb: 0.093
             intelligence: 48.2
-            rating: 46.8
+            rating: 57
             trainingScore: 24.9
           - number: 6
             name: "オウゴンノヤ"
@@ -2302,7 +2302,7 @@ meetings:
             placeProb: 0.131
             speed: 53.1
             intelligence: 48.2
-            rating: 46.9
+            rating: 57.2
             trainingScore: 48.1
           - number: 7
             name: "ピコジャック"
@@ -2313,7 +2313,7 @@ meetings:
             power: 40.1
             guts: 57.1
             intelligence: 51.8
-            rating: 41.6
+            rating: 46.9
             trainingScore: 48.2
           - number: 8
             name: "アワジシマ"
@@ -2323,7 +2323,7 @@ meetings:
             power: 60.7
             guts: 46
             intelligence: 17.6
-            rating: 37.3
+            rating: 38.5
             trainingScore: 62.1
           - number: 9
             name: "フィエラヴィータ"
@@ -2331,7 +2331,7 @@ meetings:
             placeProb: 0.3
             guts: 54.8
             intelligence: 48.2
-            rating: 45.6
+            rating: 54.8
             trainingScore: 45.6
           - number: 10
             name: "タイドビート"
@@ -2340,7 +2340,7 @@ meetings:
             speed: 53
             guts: 32.5
             intelligence: 50.7
-            rating: 39.8
+            rating: 43.5
             trainingScore: 67.5
           - number: 11
             name: "ゲームイズマイン"
@@ -2350,7 +2350,7 @@ meetings:
             power: 39.3
             guts: 54.1
             intelligence: 65.2
-            rating: 41.7
+            rating: 47
             trainingScore: 41.4
           - number: 12
             name: "リムリックアイル"
@@ -2359,7 +2359,7 @@ meetings:
             speed: 52
             guts: 46.4
             intelligence: 48.2
-            rating: 43.1
+            rating: 49.7
             trainingScore: 51.5
           - number: 13
             name: "グランヴァレイ"
@@ -2368,7 +2368,7 @@ meetings:
             speed: 68.8
             guts: 62.8
             intelligence: 48.2
-            rating: 51.6
+            rating: 66.3
             trainingScore: 40.7
           - number: 14
             name: "ホウオウテンノージ"
@@ -2377,7 +2377,7 @@ meetings:
             speed: 55.3
             guts: 60.2
             intelligence: 48.2
-            rating: 52.2
+            rating: 67.6
             trainingScore: 54.9
           - number: 15
             name: "ウィザードシチー"
@@ -2388,7 +2388,7 @@ meetings:
             power: 49.8
             guts: 53.9
             intelligence: 59.3
-            rating: 43.9
+            rating: 51.4
             trainingScore: 49.9
           - number: 16
             name: "ブラックパンツァー"
@@ -2396,7 +2396,7 @@ meetings:
             placeProb: 0.123
             speed: 61.1
             intelligence: 50.7
-            rating: 40.6
+            rating: 44.9
             trainingScore: 39.6
         marks:
           "◎": "14 ホウオウテンノージ"
@@ -2447,7 +2447,7 @@ meetings:
             placeProb: 0.064
             speed: 40.1
             intelligence: 57.4
-            rating: 37.8
+            rating: 47.6
             trainingScore: 42
           - number: 2
             name: "ボビーザグレート"
@@ -2456,7 +2456,7 @@ meetings:
             speed: 60.7
             power: 56.9
             intelligence: 41
-            rating: 44.7
+            rating: 59.5
             trainingScore: 48.1
           - number: 3
             name: "ダノンフィガロ"
@@ -2470,7 +2470,7 @@ meetings:
             speed: 49.1
             power: 45.8
             intelligence: 44.7
-            rating: 42.1
+            rating: 55.1
             trainingScore: 50.6
           - number: 5
             name: "ボーオーブ"
@@ -2480,7 +2480,7 @@ meetings:
             power: 33.8
             guts: 63.7
             intelligence: 62.2
-            rating: 47.5
+            rating: 64.3
             trainingScore: 38.9
           - number: 6
             name: "バンペイユ"
@@ -2488,7 +2488,7 @@ meetings:
             placeProb: 0.066
             speed: 44.7
             intelligence: 57.4
-            rating: 26.2
+            rating: 27.7
             trainingScore: 67
           - number: 7
             name: "アルピグレン"
@@ -2497,7 +2497,7 @@ meetings:
             speed: 55.8
             power: 50.3
             intelligence: 60.2
-            rating: 41.3
+            rating: 53.7
             trainingScore: 65.4
           - number: 8
             name: "アラパリパリョー"
@@ -2506,7 +2506,7 @@ meetings:
             speed: 31.3
             guts: 46.1
             intelligence: 33.7
-            rating: 39.7
+            rating: 50.8
             trainingScore: 44.4
           - number: 9
             name: "ハクサンゲント"
@@ -2515,7 +2515,7 @@ meetings:
             speed: 59.4
             power: 63.1
             intelligence: 60.2
-            rating: 40.3
+            rating: 51.9
             trainingScore: 58.8
           - number: 10
             name: "ザキノシュガー"
@@ -2524,7 +2524,7 @@ meetings:
             speed: 56.8
             guts: 40.2
             intelligence: 38.4
-            rating: 40.2
+            rating: 51.7
             trainingScore: 48
           - number: 11
             name: "ジュンアマンドラ"
@@ -2532,7 +2532,7 @@ meetings:
             placeProb: 0.151
             speed: 40.2
             intelligence: 44.7
-            rating: 32
+            rating: 37.6
             trainingScore: 33.8
         marks:
           "◎": "5 ボーオーブ"
@@ -2585,7 +2585,7 @@ meetings:
             power: 56.6
             guts: 48.8
             intelligence: 53.5
-            rating: 45.3
+            rating: 55.6
             trainingScore: 47.5
           - number: 2
             name: "ノトコンゴウ"
@@ -2593,7 +2593,7 @@ meetings:
             placeProb: 0.056
             speed: 45.2
             intelligence: 53.5
-            rating: 39.1
+            rating: 38.3
             trainingScore: 31.6
           - number: 3
             name: "ルージュアルシーヴ"
@@ -2602,7 +2602,7 @@ meetings:
             speed: 45.3
             guts: 66
             intelligence: 47.5
-            rating: 47
+            rating: 60.3
             trainingScore: 54.5
           - number: 4
             name: "キャナルタウン"
@@ -2610,7 +2610,7 @@ meetings:
             placeProb: 0.61
             speed: 50.5
             intelligence: 47.5
-            rating: 44.2
+            rating: 52.5
             trainingScore: 67.8
           - number: 5
             name: "エコロリンド"
@@ -2619,7 +2619,7 @@ meetings:
             speed: 53.3
             guts: 36.9
             intelligence: 53.5
-            rating: 45.8
+            rating: 57.1
             trainingScore: 47.7
           - number: 6
             name: "サイトゥン"
@@ -2628,7 +2628,7 @@ meetings:
             speed: 28.7
             power: 57
             intelligence: 53.5
-            rating: 37.3
+            rating: 33.3
             trainingScore: 57.7
           - number: 7
             name: "ピーターバローズ"
@@ -2637,7 +2637,7 @@ meetings:
             speed: 53.3
             guts: 42.2
             intelligence: 47.5
-            rating: 43.3
+            rating: 50.1
             trainingScore: 57.2
           - number: 8
             name: "トレヴァンクール"
@@ -2645,7 +2645,7 @@ meetings:
             placeProb: 0.312
             speed: 64.8
             intelligence: 47.5
-            rating: 47
+            rating: 60.2
             trainingScore: 44.6
           - number: 9
             name: "ジョン"
@@ -2654,7 +2654,7 @@ meetings:
             speed: 37.4
             power: 43.6
             intelligence: 24.6
-            rating: 39.2
+            rating: 38.7
             trainingScore: 42.8
           - number: 10
             name: "シャーロットタウン"
@@ -2663,7 +2663,7 @@ meetings:
             speed: 64.8
             power: 59.5
             intelligence: 53.5
-            rating: 45.6
+            rating: 56.5
             trainingScore: 44
           - number: 11
             name: "エコロゼノ"
@@ -2671,7 +2671,7 @@ meetings:
             placeProb: 0.059
             speed: 36.7
             intelligence: 47.5
-            rating: 36.1
+            rating: 30.1
             trainingScore: 44.5
           - number: 12
             name: "マサノブルスカイ"
@@ -2680,7 +2680,7 @@ meetings:
             speed: 56.1
             power: 33.4
             intelligence: 75.5
-            rating: 45.3
+            rating: 55.5
             trainingScore: 37.7
           - number: 13
             name: "アンドロニクス"
@@ -2689,7 +2689,7 @@ meetings:
             speed: 54.7
             guts: 59.8
             intelligence: 47.5
-            rating: 46.5
+            rating: 58.9
             trainingScore: 69.3
           - number: 14
             name: "ヴェレアモー"
@@ -2703,7 +2703,7 @@ meetings:
             speed: 55.7
             guts: 46.3
             intelligence: 47.5
-            rating: 44.3
+            rating: 52.8
             trainingScore: 55.3
         marks:
           "◎": "4 キャナルタウン"
@@ -2988,7 +2988,7 @@ meetings:
             power: 30.1
             guts: 46.5
             intelligence: 35.8
-            rating: 48.6
+            rating: 41.5
             trainingScore: 43.8
           - number: 2
             name: "ジャスパーノベル"
@@ -2999,7 +2999,7 @@ meetings:
             power: 52.6
             guts: 37.8
             intelligence: 45.3
-            rating: 44.9
+            rating: 33.6
             trainingScore: 47.8
           - number: 3
             name: "ヴァージル"
@@ -3010,7 +3010,7 @@ meetings:
             power: 38.6
             guts: 51.5
             intelligence: 53.3
-            rating: 55.1
+            rating: 55.5
             trainingScore: 65.2
           - number: 4
             name: "モンスエ"
@@ -3021,7 +3021,7 @@ meetings:
             power: 40.6
             guts: 46.1
             intelligence: 44.9
-            rating: 51.4
+            rating: 47.5
             trainingScore: 44.2
           - number: 5
             name: "カフジクロミエ"
@@ -3032,7 +3032,7 @@ meetings:
             power: 36.9
             guts: 54.8
             intelligence: 37.6
-            rating: 56.6
+            rating: 58.8
             trainingScore: 54.7
           - number: 6
             name: "フレッチャアズーラ"
@@ -3042,7 +3042,7 @@ meetings:
             power: 52.3
             guts: 60.1
             intelligence: 59.3
-            rating: 52.9
+            rating: 50.8
             trainingScore: 53.9
           - number: 7
             name: "マイコンチェルト"
@@ -3053,7 +3053,7 @@ meetings:
             power: 61.7
             guts: 39.2
             intelligence: 55
-            rating: 43.1
+            rating: 29.7
             trainingScore: 55.4
           - number: 8
             name: "ムテキシャチョウ"
@@ -3064,7 +3064,7 @@ meetings:
             power: 51.2
             guts: 59.6
             intelligence: 65.6
-            rating: 52.2
+            rating: 49.3
             trainingScore: 39.7
           - number: 9
             name: "ジョードリウム"
@@ -3075,7 +3075,7 @@ meetings:
             power: 58.9
             guts: 40.4
             intelligence: 35.7
-            rating: 45.6
+            rating: 35
             trainingScore: 35.4
           - number: 10
             name: "ハグレジョー"
@@ -3085,7 +3085,7 @@ meetings:
             power: 53.7
             guts: 61.8
             intelligence: 57.4
-            rating: 55.8
+            rating: 56.9
             trainingScore: 57.6
           - number: 11
             name: "チリーゴールド"
@@ -3096,7 +3096,7 @@ meetings:
             power: 57.6
             guts: 29.4
             intelligence: 51.3
-            rating: 52.1
+            rating: 49
             trainingScore: 61.1
           - number: 12
             name: "セッシュウ"
@@ -3106,7 +3106,7 @@ meetings:
             power: 51.2
             guts: 62.3
             intelligence: 71.3
-            rating: 59.4
+            rating: 64.9
             trainingScore: 41.4
           - number: 13
             name: "モズジェネラル"
@@ -3116,7 +3116,7 @@ meetings:
             power: 68
             guts: 55.2
             intelligence: 52.8
-            rating: 57.3
+            rating: 60.3
             trainingScore: 28.2
           - number: 14
             name: "イーブンベター"
@@ -3127,7 +3127,7 @@ meetings:
             power: 38.9
             guts: 64.6
             intelligence: 49.2
-            rating: 53.2
+            rating: 51.4
             trainingScore: 58.5
           - number: 15
             name: "オリビアサンライズ"
@@ -3138,7 +3138,7 @@ meetings:
             power: 49.4
             guts: 46.3
             intelligence: 41.7
-            rating: 56.1
+            rating: 57.7
             trainingScore: 59.7
           - number: 16
             name: "メイショウサトノヒ"
@@ -3149,7 +3149,7 @@ meetings:
             power: 58.3
             guts: 44.5
             intelligence: 43.7
-            rating: 56.3
+            rating: 58.1
             trainingScore: 53.3
         marks:
           "◎": "10 ハグレジョー"
@@ -3203,7 +3203,7 @@ meetings:
             power: 51
             guts: 39
             intelligence: 50.8
-            rating: 55.7
+            rating: 47.7
             trainingScore: 55.4
           - number: 2
             name: "ジェルブロア"
@@ -3214,7 +3214,7 @@ meetings:
             power: 50
             guts: 49.8
             intelligence: 45.7
-            rating: 57.7
+            rating: 54.7
             trainingScore: 54.6
           - number: 3
             name: "ホウオウタイタン"
@@ -3225,7 +3225,7 @@ meetings:
             power: 40.9
             guts: 62.9
             intelligence: 29.8
-            rating: 60.3
+            rating: 63.5
             trainingScore: 45
           - number: 4
             name: "マテンロウシルビア"
@@ -3236,7 +3236,7 @@ meetings:
             power: 47.4
             guts: 48.6
             intelligence: 54.8
-            rating: 55.6
+            rating: 47.4
             trainingScore: 64
           - number: 5
             name: "エボルヴィング"
@@ -3247,7 +3247,7 @@ meetings:
             power: 35.6
             guts: 39.6
             intelligence: 39.9
-            rating: 50.5
+            rating: 30.1
             trainingScore: 48.8
           - number: 6
             name: "ジョイエッロ"
@@ -3258,7 +3258,7 @@ meetings:
             power: 62.9
             guts: 54.7
             intelligence: 61.1
-            rating: 57.9
+            rating: 55.5
             trainingScore: 40.9
           - number: 7
             name: "ディーリライズ"
@@ -3269,7 +3269,7 @@ meetings:
             power: 51.9
             guts: 53.8
             intelligence: 50.1
-            rating: 54.3
+            rating: 43.1
             trainingScore: 41.6
           - number: 8
             name: "ビップヴォルフ"
@@ -3280,7 +3280,7 @@ meetings:
             power: 67.7
             guts: 53
             intelligence: 47.6
-            rating: 55.2
+            rating: 46.2
             trainingScore: 69.4
           - number: 9
             name: "メイショウピリカ"
@@ -3291,7 +3291,7 @@ meetings:
             power: 56.1
             guts: 32.6
             intelligence: 52.6
-            rating: 55
+            rating: 45.4
             trainingScore: 38.6
           - number: 10
             name: "フウセン"
@@ -3302,7 +3302,7 @@ meetings:
             power: 36.5
             guts: 66
             intelligence: 67.7
-            rating: 61.2
+            rating: 66.5
             trainingScore: 41.8
         marks:
           "◎": "10 フウセン"
@@ -3355,7 +3355,7 @@ meetings:
             stamina: 54.1
             power: 42.2
             intelligence: 54
-            rating: 60.7
+            rating: 67.3
             trainingScore: 25.6
           - number: 2
             name: "リカントロポ"
@@ -3366,7 +3366,7 @@ meetings:
             power: 58.4
             guts: 50.6
             intelligence: 55.8
-            rating: 55.4
+            rating: 50.2
             trainingScore: 44.8
           - number: 3
             name: "メイショウミリオレ"
@@ -3377,7 +3377,7 @@ meetings:
             power: 50.9
             guts: 62.2
             intelligence: 68.2
-            rating: 48.2
+            rating: 27.3
             trainingScore: 47.2
           - number: 4
             name: "アンダーザライト"
@@ -3388,7 +3388,7 @@ meetings:
             power: 47.4
             guts: 53.8
             intelligence: 61.1
-            rating: 58.2
+            rating: 59
             trainingScore: 53.3
           - number: 5
             name: "イージーライダー"
@@ -3399,7 +3399,7 @@ meetings:
             power: 53.6
             guts: 59.3
             intelligence: 34.3
-            rating: 57.4
+            rating: 56.6
             trainingScore: 60.8
           - number: 6
             name: "ミッキースターダム"
@@ -3410,7 +3410,7 @@ meetings:
             power: 43
             guts: 38.9
             intelligence: 39.3
-            rating: 51.2
+            rating: 36.9
             trainingScore: 66.7
           - number: 7
             name: "クイックバイオ"
@@ -3421,7 +3421,7 @@ meetings:
             power: 57
             guts: 33.6
             intelligence: 62.2
-            rating: 55.1
+            rating: 49.3
             trainingScore: 40.9
           - number: 8
             name: "アジュマン"
@@ -3432,7 +3432,7 @@ meetings:
             power: 55
             guts: 47.7
             intelligence: 40
-            rating: 54.9
+            rating: 48.5
             trainingScore: 41.1
           - number: 9
             name: "レッドフェルメール"
@@ -3443,7 +3443,7 @@ meetings:
             power: 34.9
             guts: 54.5
             intelligence: 57.4
-            rating: 55.6
+            rating: 50.9
             trainingScore: 57.5
           - number: 10
             name: "サーディンラン"
@@ -3454,7 +3454,7 @@ meetings:
             power: 46.5
             guts: 55.1
             intelligence: 45.2
-            rating: 59.4
+            rating: 63.1
             trainingScore: 47.9
           - number: 11
             name: "ホーリーブラッサム"
@@ -3465,7 +3465,7 @@ meetings:
             power: 51
             guts: 41.1
             intelligence: 41.8
-            rating: 55.1
+            rating: 49.2
             trainingScore: 47.2
           - number: 12
             name: "セルズパワー"
@@ -3476,7 +3476,7 @@ meetings:
             power: 61.5
             guts: 32.3
             intelligence: 38.6
-            rating: 55.1
+            rating: 49.4
             trainingScore: 54.9
           - number: 13
             name: "キスアンドクライ"
@@ -3487,7 +3487,7 @@ meetings:
             power: 29.9
             guts: 61.1
             intelligence: 48.7
-            rating: 56.1
+            rating: 52.6
             trainingScore: 60.2
           - number: 14
             name: "アロンソア"
@@ -3498,7 +3498,7 @@ meetings:
             power: 68.6
             guts: 59.6
             intelligence: 53.3
-            rating: 52.1
+            rating: 39.6
             trainingScore: 51.8
         marks:
           "◎": "10 サーディンラン"
@@ -3552,7 +3552,7 @@ meetings:
             power: 66.7
             guts: 49.6
             intelligence: 57.3
-            rating: 65.4
+            rating: 57.8
             trainingScore: 49.1
           - number: 2
             name: "ピンクジン"
@@ -3563,7 +3563,7 @@ meetings:
             power: 55.7
             guts: 37.1
             intelligence: 31.5
-            rating: 59.6
+            rating: 42.8
             trainingScore: 45.2
           - number: 3
             name: "スウィートハピネス"
@@ -3574,7 +3574,7 @@ meetings:
             power: 29.6
             guts: 62.1
             intelligence: 63.7
-            rating: 60.4
+            rating: 44.9
             trainingScore: 63.6
           - number: 4
             name: "メイショウオーロラ"
@@ -3584,7 +3584,7 @@ meetings:
             power: 36.5
             guts: 27.7
             intelligence: 53.8
-            rating: 57.5
+            rating: 37.4
             trainingScore: 57.1
           - number: 5
             name: "テーオーダグラス"
@@ -3595,7 +3595,7 @@ meetings:
             power: 42.1
             guts: 49.9
             intelligence: 41.5
-            rating: 56.8
+            rating: 35.5
             trainingScore: 45.8
           - number: 6
             name: "レジェンドシップ"
@@ -3606,7 +3606,7 @@ meetings:
             power: 48
             guts: 38.4
             intelligence: 39.8
-            rating: 61.2
+            rating: 47
             trainingScore: 47.9
           - number: 7
             name: "ゴッドエスパーダ"
@@ -3617,7 +3617,7 @@ meetings:
             power: 46.2
             guts: 54.4
             intelligence: 68.6
-            rating: 68
+            rating: 64.8
             trainingScore: 46.4
           - number: 8
             name: "ミュージシャン"
@@ -3628,7 +3628,7 @@ meetings:
             power: 56
             guts: 60
             intelligence: 52.3
-            rating: 69
+            rating: 67.4
             trainingScore: 54.7
           - number: 9
             name: "パフュームセント"
@@ -3639,7 +3639,7 @@ meetings:
             power: 53.8
             guts: 56.5
             intelligence: 52.3
-            rating: 64.3
+            rating: 55
             trainingScore: 50.9
           - number: 10
             name: "イケイケドンドン"
@@ -3650,7 +3650,7 @@ meetings:
             power: 61.8
             guts: 51
             intelligence: 50.3
-            rating: 59.7
+            rating: 43.1
             trainingScore: 66.9
           - number: 11
             name: "ピンキープロミス"
@@ -3661,7 +3661,7 @@ meetings:
             power: 54.5
             guts: 57.5
             intelligence: 42.6
-            rating: 60.8
+            rating: 45.9
             trainingScore: 25.8
           - number: 12
             name: "クルミナーレ"
@@ -3672,7 +3672,7 @@ meetings:
             power: 49.1
             guts: 55.9
             intelligence: 46.2
-            rating: 65.5
+            rating: 58.3
             trainingScore: 46.5
         marks:
           "◎": "9 パフュームセント"
@@ -3726,7 +3726,7 @@ meetings:
             power: 44.1
             guts: 29.7
             intelligence: 33.2
-            rating: 74.6
+            rating: 59
             trainingScore: 62.4
           - number: 2
             name: "ナイトアクアリウム"
@@ -3737,7 +3737,7 @@ meetings:
             power: 51.4
             guts: 60.7
             intelligence: 49.8
-            rating: 73.4
+            rating: 56.6
             trainingScore: 45.8
           - number: 3
             name: "ヴィヴァン"
@@ -3748,7 +3748,7 @@ meetings:
             power: 48.5
             guts: 58.6
             intelligence: 51.2
-            rating: 72
+            rating: 53.8
             trainingScore: 41.2
           - number: 4
             name: "バトゥーキ"
@@ -3759,7 +3759,7 @@ meetings:
             power: 51.8
             guts: 62.8
             intelligence: 63
-            rating: 72
+            rating: 53.9
             trainingScore: 59.9
           - number: 5
             name: "トウカイマシェリ"
@@ -3769,7 +3769,7 @@ meetings:
             power: 61.9
             guts: 52.9
             intelligence: 44
-            rating: 68.9
+            rating: 47.7
             trainingScore: 52.6
           - number: 6
             name: "タガノエルピーダ"
@@ -3780,7 +3780,7 @@ meetings:
             power: 38.9
             guts: 49
             intelligence: 57.7
-            rating: 73.1
+            rating: 56
             trainingScore: 37.6
           - number: 7
             name: "スリーピース"
@@ -3791,7 +3791,7 @@ meetings:
             power: 68.8
             guts: 43.9
             intelligence: 51.2
-            rating: 69.6
+            rating: 49
             trainingScore: 37.6
           - number: 8
             name: "ニシキギミッチー"
@@ -3802,7 +3802,7 @@ meetings:
             power: 34.9
             guts: 48.1
             intelligence: 47.1
-            rating: 75.7
+            rating: 61.2
             trainingScore: 46.3
           - number: 9
             name: "ドンレパルス"
@@ -3813,7 +3813,7 @@ meetings:
             power: 49.1
             guts: 52.2
             intelligence: 50.3
-            rating: 71.4
+            rating: 52.6
             trainingScore: 38.3
           - number: 10
             name: "ヨリノレジェンド"
@@ -3824,7 +3824,7 @@ meetings:
             power: 49.5
             guts: 53.8
             intelligence: 61
-            rating: 74.4
+            rating: 58.6
             trainingScore: 60.8
           - number: 11
             name: "エストレヤデベレン"
@@ -3835,7 +3835,7 @@ meetings:
             power: 45.7
             guts: 61.1
             intelligence: 65.9
-            rating: 70.9
+            rating: 51.5
             trainingScore: 47.2
           - number: 12
             name: "メイショウシンタケ"
@@ -3846,7 +3846,7 @@ meetings:
             power: 41.7
             guts: 47.9
             intelligence: 35.4
-            rating: 55.7
+            rating: 21.2
             trainingScore: 49.8
           - number: 13
             name: "ヒルノドゴール"
@@ -3857,7 +3857,7 @@ meetings:
             power: 41.6
             guts: 54.5
             intelligence: 60.7
-            rating: 71.1
+            rating: 52
             trainingScore: 53.6
           - number: 14
             name: "アドマイヤデイトナ"
@@ -3867,7 +3867,7 @@ meetings:
             power: 71.3
             guts: 47.3
             intelligence: 35.7
-            rating: 64.6
+            rating: 39
             trainingScore: 44.1
           - number: 15
             name: "スリールミニョン"
@@ -3878,7 +3878,7 @@ meetings:
             power: 50.8
             guts: 27.4
             intelligence: 44
-            rating: 64.1
+            rating: 37.9
             trainingScore: 72.7
         marks:
           "◎": "5 トウカイマシェリ"
@@ -3932,7 +3932,7 @@ meetings:
             power: 58.9
             guts: 36.7
             intelligence: 25.3
-            rating: 58.6
+            rating: 49
             trainingScore: 46.2
           - number: 2
             name: "ルーフ"
@@ -3943,7 +3943,7 @@ meetings:
             power: 56
             guts: 56
             intelligence: 51.2
-            rating: 60.4
+            rating: 54
             trainingScore: 45.5
           - number: 3
             name: "トーホウディアス"
@@ -3954,7 +3954,7 @@ meetings:
             power: 48.1
             guts: 49.7
             intelligence: 60.2
-            rating: 59.8
+            rating: 52.1
             trainingScore: 69.3
           - number: 4
             name: "ディアドコス"
@@ -3965,7 +3965,7 @@ meetings:
             power: 58.6
             guts: 53.7
             intelligence: 40.8
-            rating: 63.2
+            rating: 61.5
             trainingScore: 34.3
           - number: 5
             name: "ジュンヴァンケット"
@@ -3976,7 +3976,7 @@ meetings:
             power: 70.2
             guts: 48.5
             intelligence: 50.4
-            rating: 57.5
+            rating: 46.1
             trainingScore: 39.8
           - number: 6
             name: "シカゴスティング"
@@ -3987,7 +3987,7 @@ meetings:
             power: 45.6
             guts: 61.8
             intelligence: 55.3
-            rating: 67.1
+            rating: 71.9
             trainingScore: 60.9
           - number: 7
             name: "モーデン"
@@ -3998,7 +3998,7 @@ meetings:
             power: 46.5
             guts: 38.8
             intelligence: 58.8
-            rating: 58.8
+            rating: 49.5
             trainingScore: 44.6
           - number: 8
             name: "モンシュマン"
@@ -4009,7 +4009,7 @@ meetings:
             power: 43.4
             guts: 43.8
             intelligence: 49.9
-            rating: 54
+            rating: 36.6
             trainingScore: 39.3
           - number: 9
             name: "ゼロヴィジビリティ"
@@ -4020,7 +4020,7 @@ meetings:
             power: 53.8
             guts: 56.2
             intelligence: 48
-            rating: 58.5
+            rating: 48.8
             trainingScore: 60.3
           - number: 10
             name: "ライトトラック"
@@ -4031,7 +4031,7 @@ meetings:
             power: 31.1
             guts: 31.5
             intelligence: 41.3
-            rating: 52.7
+            rating: 32.8
             trainingScore: 48.2
           - number: 11
             name: "ビーコング"
@@ -4042,7 +4042,7 @@ meetings:
             power: 37.6
             guts: 58.4
             intelligence: 54.8
-            rating: 60.7
+            rating: 54.8
             trainingScore: 56.3
           - number: 12
             name: "モジャーリオ"
@@ -4053,7 +4053,7 @@ meetings:
             power: 50.4
             guts: 64.7
             intelligence: 63.9
-            rating: 56.3
+            rating: 42.8
             trainingScore: 55.3
         marks:
           "◎": "9 ゼロヴィジビリティ"

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../doc/reference/keiba-predict-format/schema.json
-# コピーして {YYYY}/{MM}/{YYYY-MM-DD}.yaml として使う。このファイルは読み込まない。
-# 予想プロジェクトは incoming/predict/ に、事前は {YYYY-MM-DD}-before.yaml、直前は {YYYY-MM-DD}-just.yaml として置き、取り込みが年・月フォルダへコピーする。
+# コピーして {YYYY}/{MM}/{YYYY-MM-DD}-before.yaml または {YYYY-MM-DD}-just.yaml として使う。このファイルは読み込まない。
+# 予想プロジェクトは incoming/predict/ に、事前は {YYYY-MM-DD}-before.yaml、直前は {YYYY-MM-DD}-just.yaml として置き、取り込みが年・月フォルダへ同じファイル名でコピーする。
 # コピー後の $schema は ../../../../../../doc/reference/keiba-predict-format/schema.json
 # 仕様: doc/reference/keiba-predict-format/README.md
 #

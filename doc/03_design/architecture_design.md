@@ -273,8 +273,8 @@ ingest-predict      # incoming/predict → articles/predict/{YYYY}/{MM}（空な
 | 種別 | 対象 | 生成元 |
 | ---- | ---- | ------ |
 | 固定ページ | `/`, `/blog`, `/study`, `/analysis`, `/race-predict`, `/profile`, `/profile/hitokuchi-portfolio`, `/profile/baken-portfolio` | ルート定義 |
-| 記事詳細 | `/blog/{article_name}` 等（blog / study / analysis）。レース予想詳細は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `src/articles/{blog,study,analysis}/**/index.md` と `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` の各レース（`template.yaml` 除外） |
-| レース予想の開催日 | `/race-predict/{YYYYMMDD}` | `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`（`template.yaml` 除外） |
+| 記事詳細 | `/blog/{article_name}` 等（blog / study / analysis）。レース予想詳細は `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `src/articles/{blog,study,analysis}/**/index.md` と `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` / `-just.yaml` の各レース（`template.yaml` 除外） |
+| レース予想の開催日 | `/race-predict/{YYYYMMDD}` | `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` / `-just.yaml`（`template.yaml` 除外） |
 | 愛馬日記 | `/profile/hitokuchi-portfolio/{bamei}` | `src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md` と `{YYYY-MM-DD}-{slug}.md`（`template` 除外）。日記は個別 URL にしない |
 | 月次馬券成績 | `/profile/baken-portfolio/{YYYY-MM}` | `src/articles/baken/{YYYY-MM}/index.md`（`template` 除外） |
 
@@ -388,7 +388,7 @@ stop
 - 記事データは Markdown ファイルで管理
 - 一口馬主の出資馬データは Markdown（`src/articles/hitokuchi/{出生年度}/{clubId}/{bamei}/index.md`）で管理する。`{出生年度}` は `birthDate` の年、`{clubId}` は所属クラブ ID。愛馬日記の各投稿は同フォルダの `{YYYY-MM-DD}-{slug}.md`。所属クラブ定義のみ `src/data/hitokuchiHorses.ts` に置く。表示は愛馬日記1ページに埋め込む
 - 馬券成績は月次 Markdown（`src/articles/baken/{YYYY-MM}/index.md`）で管理する。ポートフォリオ画面はこれを集計する
-- レース予想は YAML で日ごとに管理する。予想プロジェクトは、事前なら `incoming/predict/{YYYY-MM-DD}-before.yaml`、直前なら `incoming/predict/{YYYY-MM-DD}-just.yaml` に置く。ビルド前の取り込みが正本 `src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へコピーする（移動しない。接尾辞は外す。同日は事前を先に取り込み、直前で上書き。成功分だけ inbox から削除）。公開 URL は `/race-predict/{YYYYMMDD}`。各レースの詳細は同じ YAML から作る。`article` は本文の上書き。型と読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`。フォーマットは [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。手順は [レース予想 YAML の取り込み](../manual/predict-yaml.md)
+- レース予想は YAML で日ごとに管理する。予想プロジェクトは、事前なら `incoming/predict/{YYYY-MM-DD}-before.yaml`、直前なら `incoming/predict/{YYYY-MM-DD}-just.yaml` に置く。ビルド前の取り込みが正本 `src/articles/predict/{YYYY}/{MM}/` へ同じファイル名でコピーする（移動しない。事前と直前は別ファイル。同じ時点は上書き。成功分だけ inbox から削除）。公開 URL は `/race-predict/{YYYYMMDD}`。各レースの詳細は同じ YAML から作る。同じ開催日に両方あるときは画面で事前 / 直前を切り替え、初期表示は直前。`article` は本文の上書き。型と読込は `src/data/predictYaml.ts` / `src/data/predictMeetings.ts`。フォーマットは [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。手順は [レース予想 YAML の取り込み](../manual/predict-yaml.md)
 - 記事画像は `public/images/` に置く。愛馬日記の写真はマスターを `media-master/hitokuchi/` に置き、ビルドが公開用 WebP を `public/images/hitokuchi/` に書く（§4.4）
 - ビルド時にファイルを読み込み、ランタイムでは静的データとして扱う
 - 公開ドメインは `SITE_ORIGIN`（`src/utils/site.ts`）に定数として持ち、OGP・sitemap・robots.txt の絶対 URL に使う。`window.location.origin` には依存しない
@@ -504,15 +504,15 @@ noindex: false                  # 任意
 
 本文は当月の振り返り（Markdown）。`baken/template/` は読み込み対象外。
 
-レース予想の正本は YAML（`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml`）である。開催日ページ（`/race-predict/{YYYYMMDD}`）と、各レースの詳細（`/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`）を同じファイルから作る。`article` は本文・注目馬コメントの任意上書き。Markdown は置かない。`template.yaml` は `predict/` 直下に置き、読み込み対象外。年・月フォルダは `date` と一致させる（月は 2 桁）。予想プロジェクトは `incoming/predict/` にフラットに置き、取り込みが年・月フォルダへコピーする。フィールド定義は [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。
+レース予想の正本は YAML（`src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}-before.yaml` と `{YYYY-MM-DD}-just.yaml`）である。開催日ページ（`/race-predict/{YYYYMMDD}`）と、各レースの詳細（`/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`）を同じファイルから作る。同じ開催日に両方あるときは時点タブで切り替え、選択は `?stage=before` / `?stage=just`。初期表示は直前。`article` は本文・注目馬コメントの任意上書き。Markdown は置かない。`template.yaml` は `predict/` 直下に置き、読み込み対象外。年・月フォルダは `date` と一致させる（月は 2 桁）。予想プロジェクトは `incoming/predict/` にフラットに置き、取り込みが年・月フォルダへ同じファイル名でコピーする。フィールド定義は [競馬予想フォーマット定義書](../reference/keiba-predict-format/README.md)。
 
 #### レース予想の URL
 
 | 画面 | URL | 例 |
 | ---- | --- | -- |
 | 一覧 | `/race-predict` | `/race-predict` |
-| 開催日 | `/race-predict/{YYYYMMDD}`。選択中の競馬場は `?venue={venueSlug}` | `/race-predict/20261025?venue=kyoto` |
-| 詳細 | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R` | `/race-predict/20261025/kyoto-11R` |
+| 開催日 | `/race-predict/{YYYYMMDD}`。選択中の競馬場は `?venue={venueSlug}`。事前・直前の両方があるときは `?stage={before\|just}` | `/race-predict/20261025?venue=kyoto` |
+| 詳細 | `/race-predict/{YYYYMMDD}/{venueSlug}-{number}R`。事前・直前の両方があるときは `?stage={before\|just}` | `/race-predict/20261025/kyoto-11R` |
 
 ファイル名の日付は `{YYYY-MM-DD}`。公開 URL の日付セグメントはハイフンを除いた `YYYYMMDD`。
 
@@ -533,7 +533,7 @@ noindex: false                  # 任意
 
 ```yaml
 version: 2
-date: "2025-07-19"              # 必須。パス {YYYY}/{MM}/{YYYY-MM-DD}.yaml と一致
+date: "2025-07-19"              # 必須。パス {YYYY}/{MM}/{YYYY-MM-DD}-before.yaml または -just.yaml の日付と一致
 meetings:
   - venue: "福島"               # 必須。競馬場タブ。上表の日本語名のみ
     races:
@@ -590,7 +590,8 @@ keiba-blog/
 │  │  │     ├─ index.md
 │  │  │     └─ hero.png
 │  │  ├─ predict/
-│  │  │  ├─ {YYYY}/{MM}/{YYYY-MM-DD}.yaml  # その日の開催・レース（詳細も同じファイル）
+│  │  │  ├─ {YYYY}/{MM}/{YYYY-MM-DD}-before.yaml  # 事前。詳細も同じファイル
+│  │  │  ├─ {YYYY}/{MM}/{YYYY-MM-DD}-just.yaml    # 直前。詳細も同じファイル
 │  │  │  └─ template.yaml                  # 雛形（読込対象外）
 │  │  ├─ hitokuchi/
 │  │  │  └─ {出生年度}/{clubId}/{bamei}/
@@ -860,6 +861,7 @@ RewriteRule ^(.*)$ /$1/index.html [L]
 | 2026-12-06 | 2.26 | 予想プロジェクトは `incoming/predict/` に置き、ビルド前に正本へコピーする | βshort |
 | 2026-12-06 | 2.27 | レース予想詳細は全レースで生成。`article` は本文の任意上書き | βshort |
 | 2026-12-07 | 2.29 | 開催日の競馬場タブを `?venue={venueSlug}` に載せ、詳細からのブラウザ戻るで選択を復元する | βshort |
+| 2026-12-27 | 2.31 | 正本にも `-before` / `-just` を残し、両方ある日は時点タブで切り替える | βshort |
 | 2026-12-27 | 2.30 | 予想 YAML の inbox ファイル名を、事前は `-before`、直前は `-just` にする | βshort |
 | 2026-12-06 | 2.28 | レース予想 YAML に確信度 `confidence`（0〜1）を追加 | βshort |
 | 2026-11-23 | 2.19 | 公開用 WebP を Git 管理外にする | βshort |

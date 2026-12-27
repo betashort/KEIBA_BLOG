@@ -11,7 +11,7 @@
 このフォルダの YAML は Git に入れない。`npm run dev` / `npm run build` / `npm run storybook` の前に取り込みが走る。
 
 1. ファイル名・`version: 2`・`date` を検証する
-2. `keiba-blog/src/articles/predict/{YYYY}/{MM}/{YYYY-MM-DD}.yaml` へ **コピー**する（接尾辞は外す。同日は事前を先に取り込み、直前で上書き）
+2. `keiba-blog/src/articles/predict/{YYYY}/{MM}/` へ **同じファイル名でコピー**する（事前と直前は別ファイルのまま残す。同じ時点は上書き）
 3. 成功したファイルだけ、ここから削除する
 
 inbox が空なら何もしない。失敗したファイルは残し、取り込みは失敗する。正本の YAML をコミットする。
